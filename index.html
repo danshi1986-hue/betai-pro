@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BetAI Pro</title>
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="BetAI Pro – persönliche KI-Wett-Tipps als PWA. Virtuelles Guthaben, keine echten Wetten.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="logo">🎯 <span>BetAI <em>Pro</em></span></div>
+  <div class="guthaben-chip">💶 <span id="chip-guthaben">–</span></div>
+</header>
+
+<main>
+  <!-- Tab: Heute -->
+  <section id="tab-heute" class="tab aktiv">
+    <h2>Heutige KI-Tipps <span id="heute-datum" class="zaehler"></span></h2>
+    <div id="heute-karten" class="karten"></div>
+    <p id="heute-leer" class="leer" hidden>Für heute sind noch keine Tipps eingetragen. Die tägliche Aktualisierung um 09:00 Uhr trägt neue Tipps ein.</p>
+  </section>
+
+  <!-- Tab: Statistik -->
+  <section id="tab-statistik" class="tab" hidden>
+    <h2>Statistik</h2>
+    <div class="kennzahlen">
+      <div class="kennzahl gross"><span class="wert" id="st-guthaben">–</span><span class="name">Virtuelles Guthaben (Start: 1.000 €)</span></div>
+      <div class="kennzahl"><span class="wert" id="st-gewinn">–</span><span class="name">Reingewinn</span></div>
+      <div class="kennzahl"><span class="wert" id="st-treffer">–</span><span class="name">Trefferquote</span></div>
+      <div class="kennzahl"><span class="wert" id="st-roi">–</span><span class="name">ROI</span></div>
+      <div class="kennzahl"><span class="wert" id="st-tipps">–</span><span class="name">Tipps entschieden / gesamt</span></div>
+    </div>
+    <p class="fussnote">Alle Werte werden aus der <code>predictions.json</code> berechnet: Gewinn pro gewonnenem Tipp = Einsatz × Quote − Einsatz, verlorene Tipps zählen mit vollem Einsatz als Verlust. Virtuelles Guthaben – keine echten Wetten.</p>
+  </section>
+
+  <!-- Tab: Verlauf -->
+  <section id="tab-verlauf" class="tab" hidden>
+    <h2>Verlauf</h2>
+    <div id="verlauf-liste" class="karten"></div>
+    <p id="verlauf-leer" class="leer" hidden>Noch keine vergangenen Tipps vorhanden.</p>
+  </section>
+</main>
+
+<nav class="unten-nav" aria-label="Hauptnavigation">
+  <button type="button" data-tab="heute" class="aktiv"><span class="nav-icon">⚽</span>Heute</button>
+  <button type="button" data-tab="statistik"><span class="nav-icon">📊</span>Statistik</button>
+  <button type="button" data-tab="verlauf"><span class="nav-icon">🕘</span>Verlauf</button>
+</nav>
+
+<footer class="fuss">
+  <p>Beispieldaten · Virtuelles Guthaben, keine echten Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

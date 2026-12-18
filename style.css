@@ -1,0 +1,138 @@
+:root {
+  --bg: #0d1117;
+  --flaeche: #161b22;
+  --flaeche-2: #1e2635;
+  --rand: #2a3242;
+  --text: #e8edf4;
+  --gedaempft: #9aa7b8;
+  --akzent: #22c55e;
+  --akzent-dunkel: #14532d;
+  --blau: #4da3ff;
+  --gelb: #e3b341;
+  --rot: #e5534b;
+  --radius: 16px;
+  --nav-hoehe: 64px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  padding-bottom: calc(var(--nav-hoehe) + 18px);
+}
+
+/* Kopf */
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rand);
+}
+.logo { font-size: 1.25rem; font-weight: 800; }
+.logo em { color: var(--akzent); font-style: normal; }
+.guthaben-chip {
+  background: var(--flaeche-2);
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 16px 14px 8px; }
+h2 { margin: 6px 0 14px; font-size: 1.15rem; }
+.zaehler { color: var(--gedaempft); font-weight: normal; font-size: 0.9rem; }
+.leer { color: var(--gedaempft); }
+code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
+
+/* Karten */
+.karten { display: flex; flex-direction: column; gap: 12px; }
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.karte-kopf { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.liga { color: var(--gedaempft); font-size: 0.84rem; }
+.teams { font-size: 1.05rem; font-weight: 700; }
+.anstoss { color: var(--gedaempft); font-size: 0.88rem; margin-bottom: 10px; }
+.tipp-box { background: var(--flaeche-2); border-radius: 12px; padding: 10px 12px; }
+.tipp-box .tipp { font-weight: 700; display: block; margin-bottom: 8px; }
+.kennzahlen-zeile { display: flex; gap: 16px; flex-wrap: wrap; }
+.kz .wert { font-weight: 750; font-size: 1.05rem; display: block; }
+.kz .name { color: var(--gedaempft); font-size: 0.76rem; }
+
+.balken { height: 7px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.balken > div { height: 100%; background: linear-gradient(90deg, var(--blau), var(--akzent)); }
+
+.begruendung-toggle {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: var(--blau);
+  font-size: 0.92rem;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.begruendung { color: var(--gedaempft); font-size: 0.92rem; margin: 6px 0 0; }
+
+.abzeichen { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.status-gewonnen { background: rgba(34, 197, 94, 0.18); color: var(--akzent); }
+.status-verloren { background: rgba(229, 83, 75, 0.16); color: var(--rot); }
+.status-offen { background: rgba(77, 163, 255, 0.15); color: var(--blau); }
+
+/* Statistik */
+.kennzahlen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kennzahl {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+.kennzahl.gross { grid-column: 1 / -1; }
+.kennzahl .wert { font-size: 1.5rem; font-weight: 800; display: block; }
+.kennzahl.gross .wert { font-size: 2rem; }
+.kennzahl .name { color: var(--gedaempft); font-size: 0.84rem; }
+.positiv { color: var(--akzent); }
+.negativ { color: var(--rot); }
+.fussnote { color: var(--gedaempft); font-size: 0.87rem; margin-top: 14px; }
+
+/* Untere Navigation */
+.unten-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: var(--nav-hoehe);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(22, 27, 34, 0.97);
+  border-top: 1px solid var(--rand);
+  display: flex;
+  z-index: 20;
+}
+.unten-nav button {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--gedaempft);
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.unten-nav button .nav-icon { font-size: 1.25rem; }
+.unten-nav button.aktiv { color: var(--akzent); font-weight: 700; }
+
+.fuss { max-width: 640px; margin: 0 auto; padding: 10px 16px 0; color: var(--gedaempft); font-size: 0.82rem; }
