@@ -1,1 +1,32 @@
-{"background_color":"#0d1117","description":"Persönliche KI-Wett-Tipps mit virtuellem Guthaben. Keine echten Wetten.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"}],"lang":"de","name":"BetAI Pro","orientation":"portrait","scope":"./","short_name":"BetAI Pro","start_url":"./index.html","theme_color":"#0d1117"}
+{
+  "background_color": "#0d1117",
+  "description": "Chanti's Wettlounge – persönliche KI-Wett-Tipps mit virtuellem Guthaben. Keine echten Wetten.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "de",
+  "name": "Chanti's Wettlounge",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Wettlounge",
+  "start_url": "./index.html",
+  "theme_color": "#0d1117"
+}
