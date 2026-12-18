@@ -401,8 +401,13 @@ body.passwort-modus #login-schirm { display: block; }
   padding: .55rem .9rem; border-radius: .6rem; font-size: .95rem;
 }
 .kopieren-btn {
-  background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand);
+  background: #dc2626; color: #fff; border: none; font-weight: 700;
   padding: .55rem .9rem; border-radius: .6rem; font-size: .95rem; cursor: pointer;
+}
+.kopieren-btn.ok { background: #16a34a; }
+#kopie-text {
+  width: 100%; box-sizing: border-box; background: var(--flaeche-2); color: var(--text);
+  border: 1px solid var(--rand); border-radius: .5rem; padding: .6rem; font-size: .9rem;
 }
 
 /* Bestenliste */

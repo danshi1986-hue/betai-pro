@@ -1532,6 +1532,8 @@ document.getElementById("scheine-karten").addEventListener("click", (e) => {
 document.getElementById("scheine-karten").addEventListener("click", async (e) => {
   const btn = e.target.closest(".kopieren-btn");
   if (!btn || !DATEN) return;
+  // Sofort-Feedback: Button wird grün, sobald der Klick ankommt (vorher rot).
+  btn.classList.add("ok");
   const kombi = (DATEN.kombis || []).find(k => einsatzSchluessel(k) === btn.dataset.kopieren);
   if (!kombi) return;
   const zeilen = [kombi.name + " (Kombi, " + kombi.beine.length + " Spiele)"];
@@ -1555,8 +1557,21 @@ document.getElementById("scheine-karten").addEventListener("click", async (e) =>
     try { kopiert = document.execCommand("copy") === true; } catch (e2) { kopiert = false; }
     ta.remove();
   }
-  btn.textContent = kopiert ? "✓ Kopiert" : "❌ Kopieren wurde blockiert";
-  setTimeout(() => { btn.textContent = "📋 Schein kopieren"; }, 2500);
+  if (kopiert) {
+    btn.textContent = "✓ Kopiert – jetzt einfügen";
+  } else {
+    // Letzter Ausweg: Text in einem Fenster zeigen, dort manuell markieren/kopieren.
+    btn.textContent = "Text anzeigen";
+    const feld = document.getElementById("kopie-text");
+    feld.value = text;
+    document.getElementById("kopie-overlay").hidden = false;
+    feld.focus();
+    feld.select();
+  }
+  setTimeout(() => { btn.textContent = "📋 Schein kopieren"; btn.classList.remove("ok"); }, 4000);
+});
+document.getElementById("kopie-schliessen").addEventListener("click", () => {
+  document.getElementById("kopie-overlay").hidden = true;
 });
 
 // Tab-Navigation
