@@ -137,6 +137,36 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
 
 .fuss { max-width: 640px; margin: 0 auto; padding: 10px 16px 0; color: var(--gedaempft); font-size: 0.82rem; }
 
+.setzen-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gruen);
+  color: #06130a;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.setzen-btn:active { transform: scale(0.98); }
+.zurueck-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--rand);
+  background: transparent;
+  color: var(--gedaempft);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.schein-status { margin-top: 12px; font-weight: 700; }
+.schein-status.gewonnen { color: var(--gruen); }
+.schein-status.verloren { color: var(--rot); }
+
 .einsatz-feld {
   display: flex;
   flex-wrap: wrap;

@@ -32,6 +32,14 @@
     <p id="kombi-leer" class="leer" hidden>Für heute ist keine Kombi eingetragen.</p>
   </section>
 
+  <!-- Tab: Meine Scheine -->
+  <section id="tab-scheine" class="tab" hidden>
+    <h2>Meine Scheine</h2>
+    <p class="zaehler">Hier landen deine gesetzten Kombis. Der Einsatz ist virtuell vom Guthaben abgezogen.</p>
+    <div id="scheine-karten" class="karten"></div>
+    <p id="scheine-leer" class="leer" hidden>Noch keine Scheine gesetzt. Tippe bei einer Kombi im Heute-Tab auf „Setzen“.</p>
+  </section>
+
   <!-- Tab: Statistik -->
   <section id="tab-statistik" class="tab" hidden>
     <h2>Statistik</h2>
@@ -65,6 +73,7 @@
 
 <nav class="unten-nav" aria-label="Hauptnavigation">
   <button type="button" data-tab="heute" class="aktiv"><span class="nav-icon">⚽</span>Heute</button>
+  <button type="button" data-tab="scheine"><span class="nav-icon">🧾</span>Meine Scheine</button>
   <button type="button" data-tab="statistik"><span class="nav-icon">📊</span>Statistik</button>
   <button type="button" data-tab="verlauf"><span class="nav-icon">🕘</span>Verlauf</button>
 </nav>

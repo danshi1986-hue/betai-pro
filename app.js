@@ -20,6 +20,18 @@ function einsatzVon(kombi) {
 function speichereEinsaetze() {
   try { localStorage.setItem("wl-einsaetze", JSON.stringify(MEINE_EINSAETZE)); } catch (e) { /* ignorieren */ }
 }
+
+// Gesetzte Scheine: per „Setzen“-Button wandert eine Kombi in „Meine Scheine“
+// und ihr Einsatz wird virtuell vom Guthaben abgezogen (lokal gespeichert).
+let GESETZT = {};
+try { GESETZT = JSON.parse(localStorage.getItem("wl-gesetzt") || "{}"); } catch (e) { GESETZT = {}; }
+function istGesetzt(kombi) { return !!GESETZT[einsatzSchluessel(kombi)]; }
+function speichereGesetzt() {
+  try { localStorage.setItem("wl-gesetzt", JSON.stringify(GESETZT)); } catch (e) { /* ignorieren */ }
+}
+// Auszahlung nach Abzug der 5,3 % Gebühr auf die gesamte Auszahlung
+// und möglicher Gewinn nach Gebühr und Einsatz.
+function auszahlungNachGebuehr(einsatz, gesamtquote) { return einsatz * gesamtquote * 0.947; }
 const FALLBACK = {
   "meta": {
     "app": "Chanti's Wettlounge",
@@ -282,7 +294,11 @@ function formatAnstoss(iso) {
 }
 
 function tippBilanz(t) {
-  if (t.status === "gewonnen") return t.einsatz * t.quote - t.einsatz;
+  if (t.status === "gewonnen") {
+    // Kombis werden netto abgerechnet: Auszahlung nach 5,3 % Gebühr minus Einsatz.
+    if (t.istKombi) return auszahlungNachGebuehr(t.einsatz, t.quote) - t.einsatz;
+    return t.einsatz * t.quote - t.einsatz;
+  }
   if (t.status === "verloren") return -t.einsatz;
   return 0;
 }
@@ -319,7 +335,7 @@ function kombiAlsTipp(k) {
 function simuliereKonto() {
   const start = (DATEN.meta && DATEN.meta.startguthaben) || 50;
   const grenze = (DATEN.meta && DATEN.meta.auszahlGrenze) || 70;
-  const kombisAlsTipps = (DATEN.kombis || []).map(kombiAlsTipp);
+  const kombisAlsTipps = (DATEN.kombis || []).filter(istGesetzt).map(kombiAlsTipp);
   const entschieden = DATEN.tipps.concat(kombisAlsTipps)
     .filter(t => t.status === "gewonnen" || t.status === "verloren")
     .sort((a, b) => (a.datum + a.anstoss).localeCompare(b.datum + b.anstoss));
@@ -344,7 +360,7 @@ function simuliereKonto() {
   // damit die Summe der Empfehlungen nie das Guthaben übersteigt.
   const offeneEinsaetze =
     DATEN.tipps.filter(t => t.status === "offen").reduce((s, t) => s + t.einsatz, 0) +
-    (DATEN.kombis || []).filter(k => k.status === "offen").reduce((s, k) => s + einsatzVon(k), 0);
+    (DATEN.kombis || []).filter(k => k.status === "offen" && istGesetzt(k)).reduce((s, k) => s + einsatzVon(k), 0);
   return {
     start, grenze, guthaben: konto, ausgezahlt, auszahlungen, verlauf,
     reingewinn,
@@ -381,8 +397,11 @@ function karteHeute(t) {
   </article>`;
 }
 
-function karteKombi(k) {
+function karteKombi(k, modus) {
   const gq = kombiGesamtquote(k);
+  const meinEinsatz = einsatzVon(k);
+  const auszahlung = auszahlungNachGebuehr(meinEinsatz, gq);
+  const moeglicherGewinn = auszahlung - meinEinsatz;
   const chance = kombiChance(k);
   const ev = (chance / 100) * gq - 1;
   const prozent = (ev * 100).toFixed(1).replace(".", ",");
@@ -411,11 +430,20 @@ function karteKombi(k) {
         <div class="kz"><span class="wert">${chance.toFixed(1).replace(".", ",")} %</span><span class="name">Kombi-Chance (Schätzung)</span></div>
         <div class="kz"><span class="wert">${euro(k.einsatz)}</span><span class="name">Empf. Einsatz</span></div>
       </div>
+      <div class="kennzahlen-zeile">
+        <div class="kz"><span class="wert">${euro(auszahlung)}</span><span class="name">Auszahlung (nach 5,3 % Gebühr)</span></div>
+        <div class="kz"><span class="wert ${moeglicherGewinn >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(moeglicherGewinn)}</span><span class="name">Möglicher Gewinn (nach Gebühr & Einsatz)</span></div>
+      </div>
       <label class="einsatz-feld">Mein Einsatz:
         <input type="number" class="einsatz-input" min="1" step="1" inputmode="numeric"
-               value="${einsatzVon(k)}" data-kombi-schluessel="${einsatzSchluessel(k)}" data-kombi-id="${k.id}"> €
-        <span class="einsatz-hinweis">${einsatzVon(k) !== k.einsatz ? "von dir geändert – wird virtuell abgezogen" : "Standard: empfohlener Einsatz – wird virtuell abgezogen"}</span>
+               value="${meinEinsatz}" data-kombi-schluessel="${einsatzSchluessel(k)}" data-kombi-id="${k.id}"> €
+        <span class="einsatz-hinweis">${meinEinsatz !== k.einsatz ? "von dir geändert" : "Standard: empfohlener Einsatz"} – wird beim Setzen virtuell abgezogen</span>
       </label>
+      ${modus === "scheine"
+        ? (k.status === "offen"
+            ? `<button type="button" class="zurueck-btn" data-kombi-schluessel="${einsatzSchluessel(k)}">↩ Zurücknehmen (Einsatz wird wieder frei)</button>`
+            : `<p class="schein-status ${k.status}">${k.status === "gewonnen" ? "✓ Gewonnen" : "✗ Verloren"}${k.ergebnis ? " · Ergebnis: " + k.ergebnis : ""}</p>`)
+        : `<button type="button" class="setzen-btn" data-kombi-schluessel="${einsatzSchluessel(k)}">🎯 Setzen</button>`}
       <div class="balken" aria-hidden="true"><div style="width:${Math.min(100, chance).toFixed(0)}%"></div></div>
     </div>
     <button type="button" class="begruendung-toggle" aria-expanded="false">Begründung anzeigen ▾</button>
@@ -520,8 +548,8 @@ function zeichneAlles() {
   freiEl.classList.toggle("negativ", sim.frei < 0);
   const budgetEl = document.getElementById("budget-zeile");
   budgetEl.innerHTML = sim.frei < 0
-    ? `Offene Einsätze: <strong>${euro(sim.offeneEinsaetze)}</strong> von ${euro(sim.guthaben)} Guthaben – <span class="warnung">über dem Guthaben! Einsätze bitte kürzen.</span>`
-    : `Offene Einsätze: <strong>${euro(sim.offeneEinsaetze)}</strong> von ${euro(sim.guthaben)} Guthaben · Frei verfügbar: <strong>${euro(sim.frei)}</strong>`;
+    ? `Gesetzte Einsätze: <strong>${euro(sim.offeneEinsaetze)}</strong> von ${euro(sim.guthaben)} Guthaben – <span class="warnung">über dem Guthaben! Einsätze bitte kürzen.</span>`
+    : `Gesetzte Einsätze: <strong>${euro(sim.offeneEinsaetze)}</strong> von ${euro(sim.guthaben)} Guthaben · Frei verfügbar: <strong>${euro(sim.frei)}</strong> · Tippe auf „Setzen“, um eine Kombi zu übernehmen.`;
   document.getElementById("st-treffer").textContent =
     sim.entschieden ? sim.treffer + " %" : "–";
   const roiEl = document.getElementById("st-roi");
@@ -545,16 +573,24 @@ function zeichneAlles() {
 
   zeichneKurve(sim);
 
-  // Kombis von heute (Sport-Filter: Kombi zählt, wenn ein Bein passt)
+  // Kombis von heute (Sport-Filter: Kombi zählt, wenn ein Bein passt).
+  // Gesetzte Kombis sind hier raus – sie stehen unter „Meine Scheine“.
   const kombisHeute = (DATEN.kombis || []).filter(k =>
-    k.datum === heute && k.status === "offen" &&
+    k.datum === heute && k.status === "offen" && !istGesetzt(k) &&
     (filterSport === "Alle" || k.beine.some(b => b.sportart === filterSport)));
   document.getElementById("kombi-leer").hidden = kombisHeute.length > 0;
-  document.getElementById("kombi-karten").innerHTML = kombisHeute.map(karteKombi).join("");
+  document.getElementById("kombi-karten").innerHTML = kombisHeute.map(k => karteKombi(k, "heute")).join("");
   document.getElementById("kombi-karten").onclick = begruendungUmschalten;
 
+  // Tab Meine Scheine: alle gesetzten Kombis, offene zuerst
+  const meineScheine = (DATEN.kombis || []).filter(istGesetzt)
+    .sort((a, b) => (a.status === "offen" ? 0 : 1) - (b.status === "offen" ? 0 : 1) || b.datum.localeCompare(a.datum));
+  document.getElementById("scheine-leer").hidden = meineScheine.length > 0;
+  document.getElementById("scheine-karten").innerHTML = meineScheine.map(k => karteKombi(k, "scheine")).join("");
+  document.getElementById("scheine-karten").onclick = begruendungUmschalten;
+
   // Tab Verlauf
-  const vergangene = DATEN.tipps.concat((DATEN.kombis || []).map(kombiAlsTipp))
+  const vergangene = DATEN.tipps.concat((DATEN.kombis || []).filter(istGesetzt).map(kombiAlsTipp))
     .filter(t => t.status === "gewonnen" || t.status === "verloren")
     .sort((a, b) => b.datum.localeCompare(a.datum));
   document.getElementById("verlauf-leer").hidden = vergangene.length > 0;
@@ -565,7 +601,7 @@ function zeichneAlles() {
 // Eigener Einsatz pro Kombi: wird gespeichert, virtuell abgezogen und durch
 // eine Schutz-Regel begrenzt – die offenen Einsätze dürfen das Guthaben nie
 // übersteigen, damit das verfügbare Geld nicht unter 0 fällt.
-document.getElementById("kombi-karten").addEventListener("change", (e) => {
+function einsatzAenderung(e) {
   const inp = e.target.closest(".einsatz-input");
   if (!inp || !DATEN) return;
   const kombi = (DATEN.kombis || []).find(k => einsatzSchluessel(k) === inp.dataset.kombiSchluessel);
@@ -573,12 +609,40 @@ document.getElementById("kombi-karten").addEventListener("change", (e) => {
   let wert = parseFloat(String(inp.value).replace(",", "."));
   if (isNaN(wert) || wert < 1) wert = kombi.einsatz;
   const sim = simuliereKonto();
-  const andereOffene = sim.offeneEinsaetze - einsatzVon(kombi);
+  const andereOffene = sim.offeneEinsaetze - (istGesetzt(kombi) && kombi.status === "offen" ? einsatzVon(kombi) : 0);
   const maxErlaubt = Math.max(1, Math.floor(sim.guthaben - andereOffene));
   if (wert > maxErlaubt) wert = maxErlaubt;
   MEINE_EINSAETZE[einsatzSchluessel(kombi)] = wert;
   speichereEinsaetze();
   zeichneAlles();
+}
+document.getElementById("kombi-karten").addEventListener("change", einsatzAenderung);
+document.getElementById("scheine-karten").addEventListener("change", einsatzAenderung);
+
+// „Setzen“: Kombi wandert in „Meine Scheine“, Einsatz wird virtuell abgezogen.
+document.getElementById("kombi-karten").addEventListener("click", (e) => {
+  const btn = e.target.closest(".setzen-btn");
+  if (!btn || !DATEN) return;
+  const kombi = (DATEN.kombis || []).find(k => einsatzSchluessel(k) === btn.dataset.kombiSchluessel);
+  if (!kombi) return;
+  // Schutz: nur setzen, wenn das freie Guthaben den Einsatz deckt.
+  const sim = simuliereKonto();
+  if (einsatzVon(kombi) > sim.guthaben - sim.offeneEinsaetze) {
+    btn.textContent = "Nicht genug freies Guthaben";
+    return;
+  }
+  GESETZT[einsatzSchluessel(kombi)] = true;
+  speichereGesetzt();
+  zeichneAlles();
+});
+
+// „Zurücknehmen“: Schein geht zurück in die Empfehlungen, Einsatz wird frei.
+document.getElementById("scheine-karten").addEventListener("click", (e) => {
+  const btn = e.target.closest(".zurueck-btn");
+  if (!btn) return;
+  delete GESETZT[btn.dataset.kombiSchluessel];
+  speichereGesetzt();
+  if (DATEN) zeichneAlles();
 });
 
 document.getElementById("sport-filter").addEventListener("click", (e) => {
