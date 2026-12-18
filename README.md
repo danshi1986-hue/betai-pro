@@ -1,8 +1,9 @@
 # Chanti's Wettlounge (PWA)
 
 Mobilfreundliche Progressive Web App im Dark Mode mit unterer Navigation
-(Heute · Statistik · Verlauf). Alle Daten kommen aus der `predictions.json`.
-Virtuelles Guthaben (Start: 1.000 €) – keine echten Wetten.
+(Heute · Meine Scheine · Statistik · Verlauf, plus Admin-Tab nur für den
+Admin). Alle Daten kommen aus der `predictions.json`.
+Virtuelles Guthaben (Start: 50 €, Auszahl-Grenze: 70 €) – keine echten Wetten.
 
 ## Auf dem Smartphone installieren
 
@@ -24,27 +25,32 @@ Eine PWA braucht eine Auslieferung über http(s) oder localhost. Wege:
 
 ## Dateien
 
-- `index.html` – App-Gerüst mit den 3 Tabs
+- `index.html` – App-Gerüst mit den Tabs
 - `style.css` – Dark-Mode, Mobile-First, untere Navigationsleiste
 - `app.js` – Tabs, Karten, Statistik-Berechnung, Service-Worker-Registrierung
 - `sw.js` – Service Worker: App-Shell offline, `predictions.json` network-first
-- `manifest.json` – PWA-Manifest inkl. Icons (`icons/icon-192.png`, `icons/icon-512.png`)
+- `manifest.json` – PWA-Manifest inkl. Icons (`icons/icon-192-v3.png`, `icons/icon-512-v3.png`)
 - `predictions.json` – Datenquelle (Tipps + Startguthaben in `meta`)
 
-## Datenformat pro Tipp
+## Datenformat
 
-`id, datum (YYYY-MM-DD), sportart, liga, heim, gast, anstoss (ISO), tipp,
-wahrscheinlichkeit (%), quote, einsatz (€), begruendung,
-status (offen|gewonnen|verloren), ergebnis`
+`predictions.json` enthält `meta` (startguthaben 50, auszahlGrenze 70,
+stand) und `kombis` (Einzel-Tipps gibt es nicht mehr, `tipps` bleibt leer).
+Jede Kombi: `id, datum, name, einsatz, begruendung, status, ergebnis,
+beine[]` mit je `sportart, liga, spiel, anstoss, tipp, wahrscheinlichkeit,
+quote, status, ergebnis` und optional `quoteSchluss, quoteVerlauf, form,
+warnung, fehler`.
 
-Statistik: Guthaben = Startguthaben + Summe aller entschiedenen Tipps
-(gewonnen: Einsatz × Quote − Einsatz; verloren: −Einsatz).
-ROI = Reingewinn ÷ entschiedene Einsätze.
+Statistik: Das Konto wird chronologisch simuliert, Kombi-Gewinne netto
+nach 5,3 % Gebühr (Auszahlung = Einsatz × Gesamtquote × 0,947). Steigt
+das Guthaben über 70 €, wird der Überschuss über 50 € als Auszahlung
+verbucht und das Konto startet wieder bei 50 €.
 
 ## Tägliche Aktualisierung
 
-Eine Hintergrundaufgabe prüft jeden Morgen um 09:00 Uhr (Europe/Berlin)
-die Ergebnisse von gestern, rechnet offene Tipps in der `predictions.json`
-ab und trägt 3–5 neue KI-Value-Tipps für den heutigen Tag ein
-(Fußball & Tennis). Danach einfach die App neu öffnen – sie lädt die
+Eine Hintergrundaufgabe rechnet jeden Morgen um 09:00 Uhr (Europe/Berlin)
+die Kombis von gestern mit exakten Ergebnissen ab und trägt genau 5 neue
+Kombis für den heutigen Tag ein (alle Sportarten weltweit, Betano als
+Referenz). Ergebnis-Updates laufen zusätzlich je Spieltag gruppiert zu
+Anstoß + 120 Minuten. Danach einfach die App neu öffnen – sie lädt die
 `predictions.json` immer frisch.
