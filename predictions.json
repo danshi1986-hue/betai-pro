@@ -90,9 +90,10 @@
           "quote": 1.4,
           "spiel": "CFR Cluj – Corvinul Hunedoara",
           "sportart": "Fußball",
-          "status": "offen",
+          "status": "gewonnen",
           "tipp": "Doppelte Chance X2: Corvinul Hunedoara oder Unentschieden",
-          "wahrscheinlichkeit": 67
+          "wahrscheinlichkeit": 67,
+          "ergebnis": "1:1"
         }
       ],
       "datum": "2026-12-18",
