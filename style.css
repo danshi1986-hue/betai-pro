@@ -171,6 +171,22 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
 }
 .auszahlung-banner em { color: var(--akzent); }
 
+/* Kombi-Wetten */
+.kombi-titel { margin-top: 26px; }
+.beine { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.beine li {
+  background: var(--flaeche-2);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.9rem;
+}
+.beine .bein-spiel { font-weight: 650; display: block; }
+.beine .bein-meta { color: var(--gedaempft); font-size: 0.82rem; }
+.bein-status { float: right; font-size: 0.78rem; font-weight: 700; }
+.bein-status.gewonnen { color: var(--akzent); }
+.bein-status.verloren { color: var(--rot); }
+.bein-status.offen { color: var(--blau); }
+
 /* Guthaben-Kurve */
 .kurven-titel { margin: 20px 0 8px; font-size: 1rem; }
 .kurve-box {

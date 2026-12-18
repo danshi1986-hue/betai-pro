@@ -79,6 +79,111 @@ const FALLBACK = {
       "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
       "wahrscheinlichkeit": 68
     }
+  ],
+  "kombis": [
+    {
+      "id": 1,
+      "datum": "2026-12-16",
+      "name": "Kombi vom 16.12.",
+      "einsatz": 10,
+      "begruendung": "Zwei Favoriten-/Tor-Tipps kombiniert. Die Kombi ist nur so stark wie ihr schwächstes Bein – das Arsenal-Torbein ist gerissen, damit war die ganze Kombi verloren.",
+      "status": "verloren",
+      "ergebnis": "Arsenal – Man City nur 1:1, Bein 1 verloren",
+      "beine": [
+        {
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "spiel": "FC Arsenal – Manchester City",
+          "anstoss": "2026-12-16T21:00:00",
+          "tipp": "Über 2,5 Tore",
+          "wahrscheinlichkeit": 61,
+          "quote": 1.95,
+          "status": "verloren"
+        },
+        {
+          "sportart": "Tennis",
+          "liga": "ATP Indoor Series",
+          "spiel": "Jannik Sinner – Daniil Medvedev",
+          "anstoss": "2026-12-16T19:00:00",
+          "tipp": "Sieg Jannik Sinner",
+          "wahrscheinlichkeit": 66,
+          "quote": 1.55,
+          "status": "gewonnen"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "datum": "2026-12-18",
+      "name": "Tages-Kombi",
+      "einsatz": 10,
+      "begruendung": "Drei Beine, Gesamtquote über 2,50. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, der Erwartungswert ist leicht negativ – deshalb nur kleiner Einsatz und als Kombi des Tages gekennzeichnet, nicht als Value-Tipp.",
+      "status": "offen",
+      "ergebnis": null,
+      "beine": [
+        {
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "spiel": "FC Bayern München – Werder Bremen",
+          "anstoss": "2026-12-18T20:30:00",
+          "tipp": "Sieg FC Bayern München",
+          "wahrscheinlichkeit": 74,
+          "quote": 1.36,
+          "status": "offen"
+        },
+        {
+          "sportart": "Fußball",
+          "liga": "2. Bundesliga",
+          "spiel": "1. FC Nürnberg – VfL Osnabrück",
+          "anstoss": "2026-12-18T18:30:00",
+          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
+          "wahrscheinlichkeit": 68,
+          "quote": 1.31,
+          "status": "offen"
+        },
+        {
+          "sportart": "Tennis",
+          "liga": "ATP Finals",
+          "spiel": "Carlos Alcaraz – Alex de Minaur",
+          "anstoss": "2026-12-18T21:00:00",
+          "tipp": "Sieg Carlos Alcaraz",
+          "wahrscheinlichkeit": 69,
+          "quote": 1.45,
+          "status": "offen"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "datum": "2026-12-18",
+      "name": "Tor-Kombi",
+      "einsatz": 5,
+      "begruendung": "Zwei Beine mit Tor-Fokus. Auch hier gilt ehrlich: Die kombinierte Trefferchance liegt deutlich unter den Einzelwerten, die Quote über 2,50 erkauft man sich mit Risiko.",
+      "status": "offen",
+      "ergebnis": null,
+      "beine": [
+        {
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "spiel": "FC Bayern München – Werder Bremen",
+          "anstoss": "2026-12-18T20:30:00",
+          "tipp": "Über 2,5 Tore",
+          "wahrscheinlichkeit": 68,
+          "quote": 1.52,
+          "status": "offen"
+        },
+        {
+          "sportart": "Fußball",
+          "liga": "Eredivisie",
+          "spiel": "Telstar – Willem II",
+          "anstoss": "2026-12-18T20:00:00",
+          "tipp": "Draw No Bet: Sieg Telstar",
+          "wahrscheinlichkeit": 70,
+          "quote": 1.7,
+          "status": "offen"
+        }
+      ]
+    }
   ]
 };
 
@@ -120,6 +225,22 @@ function valueInfo(t) {
   return { klasse: "value-nein", text: "Kein Value " + prozent + " %" };
 }
 
+// Kombi-Helfer: Gesamtquote = Produkt der Bein-Quoten,
+// Kombi-Chance = Produkt der Bein-Wahrscheinlichkeiten (Näherung).
+function kombiGesamtquote(k) {
+  return k.beine.reduce((p, b) => p * b.quote, 1);
+}
+function kombiChance(k) {
+  return k.beine.reduce((p, b) => p * (b.wahrscheinlichkeit / 100), 1) * 100;
+}
+function kombiAlsTipp(k) {
+  // Für Bilanz/Verlauf wird eine Kombi wie ein Tipp mit Gesamtquote behandelt.
+  return {
+    id: "K" + k.id, datum: k.datum, anstoss: k.beine[0].anstoss,
+    einsatz: k.einsatz, quote: kombiGesamtquote(k), status: k.status, istKombi: true, kombi: k
+  };
+}
+
 // Simuliert das Konto chronologisch und wendet die Auszahl-Regel an:
 // Steigt das Guthaben nach einer Abrechnung über die Grenze (Standard 70 €),
 // wird der Überschuss über das Startguthaben (50 €) als Auszahlung verbucht
@@ -127,7 +248,8 @@ function valueInfo(t) {
 function simuliereKonto() {
   const start = (DATEN.meta && DATEN.meta.startguthaben) || 50;
   const grenze = (DATEN.meta && DATEN.meta.auszahlGrenze) || 70;
-  const entschieden = DATEN.tipps
+  const kombisAlsTipps = (DATEN.kombis || []).map(kombiAlsTipp);
+  const entschieden = DATEN.tipps.concat(kombisAlsTipps)
     .filter(t => t.status === "gewonnen" || t.status === "verloren")
     .sort((a, b) => (a.datum + a.anstoss).localeCompare(b.datum + b.anstoss));
   let konto = start;
@@ -153,7 +275,7 @@ function simuliereKonto() {
     roi: einsaetze > 0 ? (reingewinn / einsaetze) * 100 : 0,
     treffer: entschieden.length ? Math.round((gewonnen.length / entschieden.length) * 100) : 0,
     entschieden: entschieden.length,
-    gesamt: DATEN.tipps.length
+    gesamt: DATEN.tipps.length + (DATEN.kombis || []).length
   };
 }
 
@@ -181,8 +303,62 @@ function karteHeute(t) {
   </article>`;
 }
 
+function karteKombi(k) {
+  const gq = kombiGesamtquote(k);
+  const chance = kombiChance(k);
+  const ev = (chance / 100) * gq - 1;
+  const prozent = (ev * 100).toFixed(1).replace(".", ",");
+  const v = ev >= 0.05
+    ? { klasse: "value-ja", text: "Value +" + prozent + " %" }
+    : ev >= 0
+      ? { klasse: "value-knapp", text: "Grenzwertig +" + prozent + " %" }
+      : { klasse: "value-nein", text: "Kein Value " + prozent + " %" };
+  const beineHTML = k.beine.map(b => `
+    <li>
+      <span class="bein-status ${b.status}">${b.status === "gewonnen" ? "✓" : b.status === "verloren" ? "✗" : "•"}</span>
+      <span class="bein-spiel">${b.spiel}</span>
+      <span class="bein-meta">${b.sportart} · ${b.liga} · ${formatAnstoss(b.anstoss)}<br>Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)} · ${b.wahrscheinlichkeit} %</span>
+    </li>`).join("");
+  return `
+  <article class="karte">
+    <div class="karte-kopf">
+      <span class="liga">🧾 Kombi · ${k.beine.length} Beine</span>
+      <span class="abzeichen ${v.klasse}">${v.text}</span>
+    </div>
+    <div class="teams">${k.name}</div>
+    <ul class="beine">${beineHTML}</ul>
+    <div class="tipp-box">
+      <div class="kennzahlen-zeile">
+        <div class="kz"><span class="wert">${quoteFormat(gq)}</span><span class="name">Gesamtquote</span></div>
+        <div class="kz"><span class="wert">${chance.toFixed(1).replace(".", ",")} %</span><span class="name">Kombi-Chance (Schätzung)</span></div>
+        <div class="kz"><span class="wert">${euro(k.einsatz)}</span><span class="name">Empf. Einsatz</span></div>
+      </div>
+      <div class="balken" aria-hidden="true"><div style="width:${Math.min(100, chance).toFixed(0)}%"></div></div>
+    </div>
+    <button type="button" class="begruendung-toggle" aria-expanded="false">Begründung anzeigen ▾</button>
+    <p class="begruendung" hidden>${k.begruendung}</p>
+  </article>`;
+}
+
 function karteVerlauf(t) {
   const bilanz = tippBilanz(t);
+  if (t.istKombi) {
+    const k = t.kombi;
+    return `
+  <article class="karte">
+    <div class="karte-kopf">
+      <span class="liga">🧾 Kombi · ${k.beine.length} Beine · ${new Date(t.datum + "T00:00:00").toLocaleDateString("de-DE")}</span>
+      <span class="abzeichen status-${t.status}">${t.status === "gewonnen" ? "✓ Gewonnen" : "✗ Verloren"}</span>
+    </div>
+    <div class="teams">${k.name}</div>
+    <div class="anstoss">${k.beine.map(b => b.spiel + ": " + b.tipp).join(" · ")}<br>Ergebnis: ${k.ergebnis || "–"}</div>
+    <div class="kennzahlen-zeile">
+      <div class="kz"><span class="wert">${quoteFormat(t.quote)}</span><span class="name">Gesamtquote</span></div>
+      <div class="kz"><span class="wert">${euro(t.einsatz)}</span><span class="name">Einsatz</span></div>
+      <div class="kz"><span class="wert ${bilanz >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(bilanz)}</span><span class="name">Bilanz</span></div>
+    </div>
+  </article>`;
+  }
   return `
   <article class="karte">
     <div class="karte-kopf">
@@ -282,8 +458,16 @@ function zeichneAlles() {
 
   zeichneKurve(sim);
 
+  // Kombis von heute (Sport-Filter: Kombi zählt, wenn ein Bein passt)
+  const kombisHeute = (DATEN.kombis || []).filter(k =>
+    k.datum === heute && k.status === "offen" &&
+    (filterSport === "Alle" || k.beine.some(b => b.sportart === filterSport)));
+  document.getElementById("kombi-leer").hidden = kombisHeute.length > 0;
+  document.getElementById("kombi-karten").innerHTML = kombisHeute.map(karteKombi).join("");
+  document.getElementById("kombi-karten").onclick = document.getElementById("heute-karten").onclick;
+
   // Tab Verlauf
-  const vergangene = DATEN.tipps
+  const vergangene = DATEN.tipps.concat((DATEN.kombis || []).map(kombiAlsTipp))
     .filter(t => t.status === "gewonnen" || t.status === "verloren")
     .sort((a, b) => b.datum.localeCompare(a.datum));
   document.getElementById("verlauf-leer").hidden = vergangene.length > 0;

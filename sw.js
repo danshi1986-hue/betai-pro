@@ -3,7 +3,7 @@
 // BetAI Pro Service Worker – App-Shell offline verfügbar machen.
 // predictions.json wird immer frisch aus dem Netz geladen (network-first),
 // damit die tägliche 09:00-Aktualisierung sofort sichtbar ist.
-const CACHE = "betai-pro-v2";
+const CACHE = "betai-pro-v3";
 const SHELL = [
   "./",
   "./index.html",

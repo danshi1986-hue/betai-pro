@@ -71,5 +71,110 @@
       "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
       "wahrscheinlichkeit": 68
     }
+  ],
+  "kombis": [
+    {
+      "id": 1,
+      "datum": "2026-12-16",
+      "name": "Kombi vom 16.12.",
+      "einsatz": 10,
+      "begruendung": "Zwei Favoriten-/Tor-Tipps kombiniert. Die Kombi ist nur so stark wie ihr schwächstes Bein – das Arsenal-Torbein ist gerissen, damit war die ganze Kombi verloren.",
+      "status": "verloren",
+      "ergebnis": "Arsenal – Man City nur 1:1, Bein 1 verloren",
+      "beine": [
+        {
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "spiel": "FC Arsenal – Manchester City",
+          "anstoss": "2026-12-16T21:00:00",
+          "tipp": "Über 2,5 Tore",
+          "wahrscheinlichkeit": 61,
+          "quote": 1.95,
+          "status": "verloren"
+        },
+        {
+          "sportart": "Tennis",
+          "liga": "ATP Indoor Series",
+          "spiel": "Jannik Sinner – Daniil Medvedev",
+          "anstoss": "2026-12-16T19:00:00",
+          "tipp": "Sieg Jannik Sinner",
+          "wahrscheinlichkeit": 66,
+          "quote": 1.55,
+          "status": "gewonnen"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "datum": "2026-12-18",
+      "name": "Tages-Kombi",
+      "einsatz": 10,
+      "begruendung": "Drei Beine, Gesamtquote über 2,50. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, der Erwartungswert ist leicht negativ – deshalb nur kleiner Einsatz und als Kombi des Tages gekennzeichnet, nicht als Value-Tipp.",
+      "status": "offen",
+      "ergebnis": null,
+      "beine": [
+        {
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "spiel": "FC Bayern München – Werder Bremen",
+          "anstoss": "2026-12-18T20:30:00",
+          "tipp": "Sieg FC Bayern München",
+          "wahrscheinlichkeit": 74,
+          "quote": 1.36,
+          "status": "offen"
+        },
+        {
+          "sportart": "Fußball",
+          "liga": "2. Bundesliga",
+          "spiel": "1. FC Nürnberg – VfL Osnabrück",
+          "anstoss": "2026-12-18T18:30:00",
+          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
+          "wahrscheinlichkeit": 68,
+          "quote": 1.31,
+          "status": "offen"
+        },
+        {
+          "sportart": "Tennis",
+          "liga": "ATP Finals",
+          "spiel": "Carlos Alcaraz – Alex de Minaur",
+          "anstoss": "2026-12-18T21:00:00",
+          "tipp": "Sieg Carlos Alcaraz",
+          "wahrscheinlichkeit": 69,
+          "quote": 1.45,
+          "status": "offen"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "datum": "2026-12-18",
+      "name": "Tor-Kombi",
+      "einsatz": 5,
+      "begruendung": "Zwei Beine mit Tor-Fokus. Auch hier gilt ehrlich: Die kombinierte Trefferchance liegt deutlich unter den Einzelwerten, die Quote über 2,50 erkauft man sich mit Risiko.",
+      "status": "offen",
+      "ergebnis": null,
+      "beine": [
+        {
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "spiel": "FC Bayern München – Werder Bremen",
+          "anstoss": "2026-12-18T20:30:00",
+          "tipp": "Über 2,5 Tore",
+          "wahrscheinlichkeit": 68,
+          "quote": 1.52,
+          "status": "offen"
+        },
+        {
+          "sportart": "Fußball",
+          "liga": "Eredivisie",
+          "spiel": "Telstar – Willem II",
+          "anstoss": "2026-12-18T20:00:00",
+          "tipp": "Draw No Bet: Sieg Telstar",
+          "wahrscheinlichkeit": 70,
+          "quote": 1.7,
+          "status": "offen"
+        }
+      ]
+    }
   ]
 }
