@@ -108,10 +108,17 @@
 </nav>
 
 <footer class="fuss">
-  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 36</span></p>
+  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 37</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="ev-overlay" class="anim-overlay" hidden>
+  <div class="anim-box ev-box">
+    <h3 class="ev-titel">Was bedeutet das Abzeichen?</h3>
+    <div id="ev-inhalt" class="ev-inhalt"></div>
+    <button id="ev-schliessen" class="setzen-knopf" type="button">Verstanden</button>
+  </div>
+</div>
 <div id="willkommen-overlay" class="anim-overlay" hidden>
   <div class="anim-box">
     <video id="willkommen-video" playsinline preload="none" src="media/phoenix-willkommen.mp4"></video>

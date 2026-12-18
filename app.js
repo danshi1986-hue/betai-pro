@@ -544,6 +544,43 @@ function valueInfo(t) {
 
 // Kombi-Helfer: Gesamtquote = Produkt der Bein-Quoten,
 // Kombi-Chance = Produkt der Bein-Wahrscheinlichkeiten (Näherung).
+// Mehrwert-Erklärung: Klick aufs Abzeichen zeigt die kleine Rechnung dazu.
+function zeigeEvErklaerung(key) {
+  if (!DATEN) return;
+  const k = (DATEN.kombis || []).find(x => einsatzSchluessel(x) === key);
+  if (!k) return;
+  const gq = kombiGesamtquote(k);
+  const chance = kombiChance(k);
+  const ev = (chance / 100) * gq - 1;
+  const evProzent = (ev * 100).toFixed(1).replace(".", ",");
+  const noetig = (100 / gq).toFixed(1).replace(".", ",");
+  const chanceTxt = chance.toFixed(1).replace(".", ",");
+  const kette = k.beine.map(b => b.wahrscheinlichkeit + " %").join(" × ");
+  const pro10 = Math.abs(ev * 10).toFixed(2).replace(".", ",");
+  let fazit;
+  if (ev >= 0.05) {
+    fazit = "✅ <strong>Mehrwert:</strong> Die Quote ist höher, als die Chance rechtfertigt. Auf lange Sicht würdest du mit solchen Scheinen im Schnitt gewinnen – pro 10 € Einsatz etwa +" + pro10 + " €.";
+  } else if (ev >= 0) {
+    fazit = "🟡 <strong>Grenzwertig:</strong> Chance und Quote sind fast ausgeglichen. Auf lange Sicht bleibt pro 10 € Einsatz nur etwa +" + pro10 + " € übrig – kaum Puffer.";
+  } else {
+    fazit = "🔴 <strong>Kein Mehrwert:</strong> Die Quote ist zu klein für die Chance. Damit der Schein fair wäre, bräuchte er eine Chance von mindestens " + noetig + " % – geschätzt sind es nur " + chanceTxt + " %. Der Buchmacher hat seine Marge schon eingerechnet: Auf lange Sicht verlierst du mit solchen Scheinen im Schnitt " + pro10 + " € pro 10 € Einsatz.";
+  }
+  document.getElementById("ev-inhalt").innerHTML = `
+    <p><strong>Mehrwert</strong> heißt: Die Quote ist höher, als die echte Treffer-Chance rechtfertigt. Dann lohnt sich ein Schein auf lange Sicht. Ist die Quote zu klein für die Chance, heißt es <strong>Kein Mehrwert</strong>.</p>
+    <p class="ev-zeile">Chancen der Beine: ${kette}<br>= Kombi-Chance: <strong>${chanceTxt} %</strong></p>
+    <p class="ev-zeile">Rechnung: Chance als Zahl ${(chance / 100).toFixed(3).replace(".", ",")} × Gesamtquote ${quoteFormat(gq)} − 1<br>= <strong>${evProzent} %</strong> Erwartungswert</p>
+    <p>${fazit}</p>
+    <p class="ev-klein">So wird eingeteilt: ab +5 % = Mehrwert · 0 % bis +5 % = Grenzwertig · unter 0 % = Kein Mehrwert.</p>`;
+  document.getElementById("ev-overlay").hidden = false;
+}
+document.addEventListener("click", (e) => {
+  const knopf = e.target.closest("[data-ev-key]");
+  if (knopf) { zeigeEvErklaerung(knopf.dataset.evKey); return; }
+  if (e.target.id === "ev-schliessen" || e.target.id === "ev-overlay") {
+    document.getElementById("ev-overlay").hidden = true;
+  }
+});
+
 function kombiGesamtquote(k) {
   return k.beine.reduce((p, b) => p * b.quote, 1);
 }
@@ -650,7 +687,7 @@ function karteKombi(k, modus) {
   <article class="karte">
     <div class="karte-kopf">
       <span class="liga">🧾 Kombi · ${k.beine.length} Beine</span>
-      <span class="abzeichen ${v.klasse}">${v.text}</span>
+      <button type="button" class="abzeichen abzeichen-knopf ${v.klasse}" data-ev-key="${einsatzSchluessel(k)}" title="Tippen: Rechnung anzeigen">${v.text} ⓘ</button>
     </div>
     <div class="teams">${k.name}</div>
     <ul class="beine">${beineHTML}</ul>
