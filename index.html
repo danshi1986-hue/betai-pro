@@ -22,7 +22,8 @@
   <section id="login-schirm" class="konto-box">
     <h3>🔐 Anmeldung erforderlich</h3>
     <p class="zaehler">Die Wettlounge funktioniert nur mit Anmeldung. Melde dich an oder registriere dich – deine gesetzten Scheine und Einsätze werden in deinem Konto gespeichert und sind auf allen deinen Geräten gleich.</p>
-    <input id="login-email" type="email" placeholder="E-Mail" autocomplete="email">
+    <input id="login-email" type="text" placeholder="Nutzername oder E-Mail" autocomplete="username">
+    <input id="login-nutzername" type="text" placeholder="Nutzername (nur bei Registrierung)" autocomplete="off" hidden>
     <input id="login-passwort" type="password" placeholder="Passwort (mind. 6 Zeichen)" autocomplete="current-password">
     <div class="konto-buttons">
       <button type="button" id="btn-login2" class="konto-btn">Anmelden</button>
@@ -59,6 +60,11 @@
           <button type="button" id="btn-passwort-aendern" class="konto-btn sekundaer">Passwort ändern</button>
         </div>
         <p id="pw-meldung" class="konto-meldung"></p>
+        <div class="pw-aendern">
+          <input id="nutzername-neu" type="text" placeholder="Nutzername festlegen oder ändern" autocomplete="off">
+          <button type="button" id="btn-nutzername" class="konto-btn sekundaer">Nutzername speichern</button>
+        </div>
+        <p id="nutzername-anzeige" class="zaehler"></p>
       </div>
     </div>
     <h2>Meine Scheine</h2>
@@ -124,7 +130,7 @@
 </nav>
 
 <footer class="fuss">
-  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 40</span></p>
+  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 41</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

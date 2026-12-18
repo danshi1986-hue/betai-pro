@@ -107,6 +107,8 @@ const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 let SB = null, SB_USER = null, sbTimer = null;
 let LETZTER_LOGIN = null;   // wird bei jeder Anmeldung neu gesetzt und mitgespeichert
 let MEIN_GESPERRT = false;  // Admin-Sperre des eigenen Kontos (aus der Cloud gelesen)
+let NUTZERNAME = null;
+try { NUTZERNAME = localStorage.getItem("wl-nutzername") || null; } catch (e) { NUTZERNAME = null; }
 
 function syncText(t) { const el = document.getElementById("konto-sync"); if (el) el.textContent = t; }
 function kontoMeldung(t) { const el = document.getElementById("login-meldung"); if (el) el.textContent = t; }
@@ -125,7 +127,7 @@ function cloudPush() {
     try {
       const { error } = await SB.from("user_state").upsert({
         user_id: SB_USER.id,
-        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT },
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT, nutzername: NUTZERNAME },
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
@@ -150,6 +152,10 @@ async function ladeCloud() {
       if (cloud.willkommenGesehen && !WILLKOMMEN_GESEHEN) {
         WILLKOMMEN_GESEHEN = true;
         try { localStorage.setItem("wl-willkommen", "1"); } catch (e) {}
+      }
+      if (cloud.nutzername && !NUTZERNAME) {
+        NUTZERNAME = cloud.nutzername;
+        try { localStorage.setItem("wl-nutzername", NUTZERNAME); } catch (e) {}
       }
       // Admin-Sperre prüfen: gesperrte Konten sehen nur den Sperr-Hinweis.
       MEIN_GESPERRT = !!cloud.gesperrt;
@@ -236,7 +242,9 @@ async function ladeAdmin() {
   inhalt.innerHTML = (data || []).map(row => {
     const d = row.data || {};
     const st = statistikFuer(d.einsaetze || {}, d.gesetzt || {});
-    const email = d.email || ("Nutzer " + String(row.user_id).slice(0, 8));
+    const email = d.nutzername
+      ? d.nutzername + (d.email ? " (" + d.email + ")" : "")
+      : (d.email || ("Nutzer " + String(row.user_id).slice(0, 8)));
     const scheine = st.gesetzteScheine.map(k => {
       const key = k.datum + "#" + k.id;
       const einsatz = (d.einsaetze || {})[key] != null ? (d.einsaetze || {})[key] : k.einsatz;
@@ -298,6 +306,10 @@ function kontoUI() {
   }
   const navAdmin = document.getElementById("nav-admin");
   if (navAdmin) navAdmin.hidden = !istAdmin();
+  const nameAnzeige = document.getElementById("nutzername-anzeige");
+  if (nameAnzeige) nameAnzeige.textContent = NUTZERNAME
+    ? "Dein Nutzername: " + NUTZERNAME + " – damit kannst du dich auch anmelden."
+    : "Noch kein Nutzername festgelegt – lege einen fest, dann geht die Anmeldung auch per Nutzername.";
 }
 function initKonto() {
   if (!window.supabase) {
@@ -323,22 +335,44 @@ function initKonto() {
     if (SB_USER) ladeCloud();
   });
   document.getElementById("btn-login2").addEventListener("click", async () => {
-    const email = document.getElementById("login-email").value.trim();
+    const eingabe = document.getElementById("login-email").value.trim();
     const pw = document.getElementById("login-passwort").value;
-    if (!email || !pw) { kontoMeldung("Bitte E-Mail und Passwort eingeben."); return; }
+    if (!eingabe || !pw) { kontoMeldung("Bitte Nutzername oder E-Mail und Passwort eingeben."); return; }
     kontoMeldung("Anmeldung läuft …");
+    let email = eingabe;
+    if (!eingabe.includes("@")) {
+      // Anmeldung per Nutzername: E-Mail über die Datenbank-Funktion auflösen.
+      const { data, error: rpcFehler } = await SB.rpc("finde_email_zum_nutzernamen", { p_name: eingabe });
+      if (rpcFehler || !data) { kontoMeldung("Nutzername nicht gefunden. Prüfe die Schreibweise oder nimm deine E-Mail."); return; }
+      email = data;
+    }
     const { error } = await SB.auth.signInWithPassword({ email, password: pw });
     kontoMeldung(error ? "Anmeldung fehlgeschlagen: " + fehlermeldung(error) : "");
   });
   document.getElementById("btn-register2").addEventListener("click", async () => {
     const email = document.getElementById("login-email").value.trim();
     const pw = document.getElementById("login-passwort").value;
-    if (!email || !pw) { kontoMeldung("Bitte E-Mail und ein Passwort (mind. 6 Zeichen) eingeben."); return; }
+    const nameFeld = document.getElementById("login-nutzername");
+    if (nameFeld.hidden) {
+      nameFeld.hidden = false;
+      kontoMeldung("Bitte oben deine E-Mail lassen, hier einen Nutzernamen wählen und dann erneut auf „Registrieren“ tippen.");
+      nameFeld.focus();
+      return;
+    }
+    const nutzername = nameFeld.value.trim();
+    if (!email.includes("@") || !pw) { kontoMeldung("Bitte eine gültige E-Mail und ein Passwort (mind. 6 Zeichen) eingeben."); return; }
+    if (!/^[A-Za-z0-9_.-]{3,20}$/.test(nutzername)) { kontoMeldung("Nutzername: 3 bis 20 Zeichen, nur Buchstaben, Zahlen, Punkt, Unterstrich oder Bindestrich."); return; }
     kontoMeldung("Konto wird erstellt …");
+    const { data: vorhandene } = await SB.rpc("finde_email_zum_nutzernamen", { p_name: nutzername });
+    if (vorhandene) { kontoMeldung("Dieser Nutzername ist schon vergeben. Bitte einen anderen wählen."); return; }
     const { error } = await SB.auth.signUp({ email, password: pw });
-    kontoMeldung(error ? "Registrierung fehlgeschlagen: " + fehlermeldung(error) : "Konto erstellt – du bist angemeldet. ✅");
+    if (error) { kontoMeldung("Registrierung fehlgeschlagen: " + fehlermeldung(error)); return; }
+    NUTZERNAME = nutzername;
+    try { localStorage.setItem("wl-nutzername", nutzername); } catch (e) { /* ignorieren */ }
+    kontoMeldung("Konto erstellt – du bist angemeldet. ✅");
+    cloudPush();
     // Willkommens-Animation nur hier: nach Registrieren, nie nach Anmelden, nur einmal pro Konto.
-    if (!error && !WILLKOMMEN_GESEHEN) zeigeWillkommen();
+    if (!WILLKOMMEN_GESEHEN) zeigeWillkommen();
   });
   document.getElementById("btn-logout").addEventListener("click", async () => {
     await SB.auth.signOut();
@@ -350,6 +384,23 @@ function initKonto() {
     SB_USER = null;
     document.getElementById("sperr-overlay").hidden = true;
     kontoUI();
+  });
+  document.getElementById("btn-nutzername").addEventListener("click", async () => {
+    const feld = document.getElementById("nutzername-neu");
+    const meldung = document.getElementById("pw-meldung");
+    const name = feld.value.trim();
+    if (!/^[A-Za-z0-9_.-]{3,20}$/.test(name)) { meldung.textContent = "Nutzername: 3 bis 20 Zeichen, nur Buchstaben, Zahlen, Punkt, Unterstrich oder Bindestrich."; return; }
+    const { data: vorhandene } = await SB.rpc("finde_email_zum_nutzernamen", { p_name: name });
+    if (vorhandene && vorhandene.toLowerCase() !== (SB_USER.email || "").toLowerCase()) {
+      meldung.textContent = "Dieser Nutzername ist schon vergeben.";
+      return;
+    }
+    NUTZERNAME = name;
+    try { localStorage.setItem("wl-nutzername", name); } catch (e) { /* ignorieren */ }
+    cloudPush();
+    kontoUI();
+    meldung.textContent = "Nutzername gespeichert: " + name + " ✅";
+    feld.value = "";
   });
   document.getElementById("btn-passwort-aendern").addEventListener("click", async () => {
     const feld = document.getElementById("eigenes-passwort-neu");
