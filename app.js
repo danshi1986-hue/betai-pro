@@ -442,22 +442,14 @@ function initKonto() {
 // und möglicher Gewinn nach Gebühr und Einsatz.
 function auszahlungNachGebuehr(einsatz, gesamtquote) { return einsatz * gesamtquote * 0.947; }
 const FALLBACK = {
-  "meta": {
-    "app": "Chanti's Wettlounge",
-    "auszahlGrenze": 70,
-    "hinweis": "Beispieldaten. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-18",
-    "startguthaben": 50
-  },
-  "tipps": [],
   "kombis": [
     {
-      "begruendung": "Drei Favoriten-Beine, Gesamtquote ca. 2,55. Korrektur gegenueber der alten Version: Das frueher eingetragene Tennis-Bein Alcaraz - de Minaur findet heute nach Pruefung gar nicht statt (naechstes Duell erst Ende Dezember) und wurde durch Inter ersetzt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 33 %.",
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 3.10. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 30 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -8 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Korrektur der Nachprüfung: Ottawa-Quote von 1,45 auf den besten gefundenen Marktpreis 1,33 gesenkt (fair ca. 1,34) – die 1,45 bietet kein Anbieter an. Gesamtquote jetzt ca. 2.85, Kombi-Chance ca. 32 %, Erwartungswert ca. -10 %. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
       "beine": [
         {
           "anstoss": "2026-12-18T20:30:00",
           "liga": "Bundesliga",
-          "quote": 1.36,
+          "quote": 1.35,
           "spiel": "FC Bayern München – Werder Bremen",
           "sportart": "Fußball",
           "status": "offen",
@@ -475,66 +467,86 @@ const FALLBACK = {
           "wahrscheinlichkeit": 74
         },
         {
-          "anstoss": "2026-12-18T18:00:00",
-          "liga": "Süper Lig",
-          "quote": 1.44,
-          "spiel": "Kasımpaşa – Fenerbahçe",
-          "sportart": "Fußball",
+          "anstoss": "2026-12-19T01:30:00",
+          "liga": "NBA",
+          "quote": 1.22,
+          "spiel": "Boston Celtics – Utah Jazz",
+          "sportart": "Basketball",
           "status": "offen",
-          "tipp": "Sieg Fenerbahçe",
-          "wahrscheinlichkeit": 60
+          "tipp": "Sieg Boston Celtics",
+          "wahrscheinlichkeit": 80
+        },
+        {
+          "anstoss": "2026-12-18T19:00:00",
+          "liga": "NHL",
+          "quote": 1.33,
+          "spiel": "Ottawa Senators – Chicago Blackhawks",
+          "sportart": "Eishockey",
+          "status": "offen",
+          "tipp": "Sieg Ottawa Senators (inkl. Verlängerung)",
+          "wahrscheinlichkeit": 72
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 6,
+      "einsatz": 10,
       "ergebnis": null,
       "id": 1,
-      "name": "Tages-Kombi",
+      "name": "Favoriten-Kombi",
       "status": "offen"
     },
     {
-      "begruendung": "Drei Beine, Gesamtquote ca. 2,51. Korrektur: Die Telstar-Quote wurde von 1,70 auf die am Markt bestaetigten ca. 1,45 (Sieg mit Geld zurück bei Remis) gesenkt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 38 %.",
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 3.08. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 27 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -15 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. Korrektur der Nachprüfung: Olympiakos-Quote von 1,35 auf Marktpreis 1,23 und Schindler-Quote von 1,35 auf 1,25 gesenkt (beide 1,35-Preise bietet kein Anbieter an); Oklahoma-Wahrscheinlichkeit auf 64 % gesenkt (Modelle 62–65 %, Team stark ersatzgeschwächt, freie Quellen raten bei der Geldlinie zur Vorsicht). Warnung: Mehrere freie Modelle widersprechen einem Lazio-Sieg in Frosinone deutlich (Remis/Frosinone vorn) – nur der Schutz „bei Remis Geld zurück“ macht das Spiel vertretbar. Gesamtquote jetzt ca. 2.59, Kombi-Chance ca. 24 %, Erwartungswert ca. -38 %; Einsatz auf 3 € gesenkt. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
       "beine": [
         {
-          "anstoss": "2026-12-18T20:30:00",
-          "liga": "Bundesliga",
-          "quote": 1.52,
-          "spiel": "FC Bayern München – Werder Bremen",
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "Serie A",
+          "quote": 1.35,
+          "spiel": "Frosinone Calcio – Lazio Rom",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Über 2,5 Tore",
+          "tipp": "Sieg Lazio Rom (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 68
         },
         {
-          "anstoss": "2026-12-18T20:00:00",
-          "liga": "Eredivisie",
-          "quote": 1.45,
-          "spiel": "Telstar – Willem II",
-          "sportart": "Fußball",
+          "anstoss": "2026-12-18T19:30:00",
+          "liga": "EuroLeague",
+          "quote": 1.23,
+          "spiel": "Olympiakos Piräus – Partizan Belgrad",
+          "sportart": "Basketball",
           "status": "offen",
-          "tipp": "Sieg Telstar (bei Remis Geld zurück)",
-          "wahrscheinlichkeit": 69
+          "tipp": "Sieg Olympiakos Piräus",
+          "wahrscheinlichkeit": 72
         },
         {
-          "anstoss": "2026-12-18T18:30:00",
-          "liga": "2. Bundesliga",
-          "quote": 1.14,
-          "spiel": "Energie Cottbus – Holstein Kiel",
-          "sportart": "Fußball",
+          "anstoss": "2026-12-19T01:00:00",
+          "liga": "NBA",
+          "quote": 1.25,
+          "spiel": "Charlotte Hornets – Oklahoma City Thunder",
+          "sportart": "Basketball",
           "status": "offen",
-          "tipp": "Über 1,5 Tore",
-          "wahrscheinlichkeit": 82
+          "tipp": "Sieg Oklahoma City Thunder",
+          "wahrscheinlichkeit": 64
+        },
+        {
+          "anstoss": "2026-12-18T16:30:00",
+          "liga": "Weltmeisterschaft",
+          "quote": 1.25,
+          "spiel": "Martin Schindler – Mario Vandenbogaerde",
+          "sportart": "Darts",
+          "status": "offen",
+          "tipp": "Sieg Martin Schindler",
+          "wahrscheinlichkeit": 76
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 8,
+      "einsatz": 3,
       "ergebnis": null,
       "id": 2,
-      "name": "Tor-Kombi",
+      "name": "Europa-Kombi",
       "status": "offen"
     },
     {
-      "begruendung": "Drei Beine, Gesamtquote ca. 2,51. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 29 %.",
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 3.10. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 27 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -17 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. Korrektur der Nachprüfung: Wahrscheinlichkeiten ehrlich gesenkt – Barcelona auf 65 % (Modelle 62–68 %, ein Modell sieht sogar Virtus vorn, Barcelona mit Niederlagenserie), Knicks auf 69 %, Minnesota auf 64 % (Kaprizov fällt aus). Kombi-Chance jetzt nur ca. 20 %, Erwartungswert ca. -40 % – der unsicherste Schein des Tages, Einsatz bleibt beim Minimum von 3 €. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
       "beine": [
         {
           "anstoss": "2026-12-18T18:30:00",
@@ -547,35 +559,45 @@ const FALLBACK = {
           "wahrscheinlichkeit": 68
         },
         {
-          "anstoss": "2026-12-18T18:30:00",
-          "liga": "Serie A",
-          "quote": 1.33,
-          "spiel": "Frosinone – Lazio Rom",
-          "sportart": "Fußball",
+          "anstoss": "2026-12-18T20:45:00",
+          "liga": "EuroLeague",
+          "quote": 1.3,
+          "spiel": "FC Barcelona – Virtus Bologna",
+          "sportart": "Basketball",
           "status": "offen",
-          "tipp": "Über 2,5 Tore",
-          "wahrscheinlichkeit": 71
+          "tipp": "Sieg FC Barcelona",
+          "wahrscheinlichkeit": 65
         },
         {
-          "anstoss": "2026-12-18T18:00:00",
-          "liga": "Süper Lig",
-          "quote": 1.44,
-          "spiel": "Kasımpaşa – Fenerbahçe",
-          "sportart": "Fußball",
+          "anstoss": "2026-12-19T01:00:00",
+          "liga": "NBA",
+          "quote": 1.3,
+          "spiel": "Washington Wizards – New York Knicks",
+          "sportart": "Basketball",
           "status": "offen",
-          "tipp": "Sieg Fenerbahçe",
-          "wahrscheinlichkeit": 60
+          "tipp": "Sieg New York Knicks",
+          "wahrscheinlichkeit": 69
+        },
+        {
+          "anstoss": "2026-12-19T02:00:00",
+          "liga": "NHL",
+          "quote": 1.4,
+          "spiel": "Minnesota Wild – Anaheim Ducks",
+          "sportart": "Eishockey",
+          "status": "offen",
+          "tipp": "Sieg Minnesota Wild (inkl. Verlängerung)",
+          "wahrscheinlichkeit": 64
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 5,
+      "einsatz": 3,
       "ergebnis": null,
       "id": 3,
-      "name": "Favoriten-Kombi",
+      "name": "Heimvorteil-Kombi",
       "status": "offen"
     },
     {
-      "begruendung": "Vier eher defensive Beine, Gesamtquote ca. 2,57. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 31 %.",
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 3.04. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 27 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -17 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. WICHTIGE Korrektur der Nachprüfung: Das Darts-Spiel war falsch herum – Peter Wright ist klarer Außenseiter (Markt 2,92–3,25), Favorit ist Henry Coates (Markt 1,34–1,40); alle freien Quellen tippen Coates. Tipp ersetzt durch „Sieg Henry Coates“ zu 1,37 (Markt-Schätzung), Wahrscheinlichkeit 69 %. San-antonio-Quote von 1,25 auf den besten Marktpreis 1,19 gesenkt. Gesamtquote jetzt ca. 3.05, Kombi-Chance ca. 26 %, Erwartungswert ca. -22 %. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
       "beine": [
         {
           "anstoss": "2026-12-18T18:30:00",
@@ -588,6 +610,57 @@ const FALLBACK = {
           "wahrscheinlichkeit": 72
         },
         {
+          "anstoss": "2026-12-18T18:00:00",
+          "liga": "Süper Lig",
+          "quote": 1.44,
+          "spiel": "Kasımpaşa – Fenerbahçe",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Sieg Fenerbahçe",
+          "wahrscheinlichkeit": 65
+        },
+        {
+          "anstoss": "2026-12-19T02:00:00",
+          "liga": "NBA",
+          "quote": 1.19,
+          "spiel": "San Antonio Spurs – Chicago Bulls",
+          "sportart": "Basketball",
+          "status": "offen",
+          "tipp": "Sieg San Antonio Spurs",
+          "wahrscheinlichkeit": 79
+        },
+        {
+          "anstoss": "2026-12-18T15:30:00",
+          "liga": "Weltmeisterschaft",
+          "quote": 1.37,
+          "spiel": "Peter Wright – Henry Coates",
+          "sportart": "Darts",
+          "status": "offen",
+          "tipp": "Sieg Henry Coates",
+          "wahrscheinlichkeit": 69
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 3,
+      "ergebnis": null,
+      "id": 4,
+      "name": "Freitag-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 2.71. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 31 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -17 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. WICHTIGE Korrektur der Nachprüfung: Das Cluj-Spiel war falsch herum – CFR Cluj ist Außenseiter (Markt 2,73–2,80, Modelle nur 32–36 %), Favorit ist Corvinul Hunedoara (Tabellenfünfter, 6 Siege in Serie). Tipp ersetzt durch „Doppelte Chance X2“ zu 1,40 (Markt-Schätzung), Wahrscheinlichkeit 67 %. Roter-Stern-Wahrscheinlichkeit auf 80 % angehoben (Modelle 81–84 %). Gesamtquote jetzt ca. 2.82, Kombi-Chance ca. 33 %, Erwartungswert ca. -6 %. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
+      "beine": [
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "2. Bundesliga",
+          "quote": 1.14,
+          "spiel": "Energie Cottbus – Holstein Kiel",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 82
+        },
+        {
           "anstoss": "2026-12-18T21:00:00",
           "liga": "Championship",
           "quote": 1.26,
@@ -597,6 +670,37 @@ const FALLBACK = {
           "tipp": "Doppelte Chance 1X: West Bromwich oder Unentschieden",
           "wahrscheinlichkeit": 76
         },
+        {
+          "anstoss": "2026-12-18T20:30:00",
+          "liga": "EuroLeague",
+          "quote": 1.4,
+          "spiel": "Roter Stern Belgrad – Beşiktaş Istanbul",
+          "sportart": "Basketball",
+          "status": "offen",
+          "tipp": "Sieg Roter Stern Belgrad",
+          "wahrscheinlichkeit": 80
+        },
+        {
+          "anstoss": "2026-12-18T19:00:00",
+          "liga": "Superliga (Rumänien)",
+          "quote": 1.4,
+          "spiel": "CFR Cluj – Corvinul Hunedoara",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Doppelte Chance X2: Corvinul Hunedoara oder Unentschieden",
+          "wahrscheinlichkeit": 67
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "id": 5,
+      "name": "Tor-und-Heim-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 3.11. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 28 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -12 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. Korrektur der Nachprüfung: Telstar-Quote von 1,45 auf den besten gefundenen Preis 1,34 und Miami-Quote von 1,30 auf 1,23 gesenkt (beide Altpreise bietet kein Anbieter an). Gesamtquote jetzt ca. 2.72, Kombi-Chance ca. 28 %, Erwartungswert ca. -23 %; Einsatz auf 3 € gesenkt. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
+      "beine": [
         {
           "anstoss": "2026-12-18T20:45:00",
           "liga": "Jupiler Pro League",
@@ -608,50 +712,9 @@ const FALLBACK = {
           "wahrscheinlichkeit": 79
         },
         {
-          "anstoss": "2026-12-18T18:30:00",
-          "liga": "Serie A",
-          "quote": 1.33,
-          "spiel": "Frosinone – Lazio Rom",
-          "sportart": "Fußball",
-          "status": "offen",
-          "tipp": "Über 2,5 Tore",
-          "wahrscheinlichkeit": 71
-        }
-      ],
-      "datum": "2026-12-18",
-      "einsatz": 6,
-      "ergebnis": null,
-      "id": 4,
-      "name": "Absicherungs-Kombi",
-      "status": "offen"
-    },
-    {
-      "begruendung": "Vier Beine aus vier Ligen, Gesamtquote ca. 2,82. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 29 %.",
-      "beine": [
-        {
-          "anstoss": "2026-12-18T18:30:00",
-          "liga": "2. Bundesliga",
-          "quote": 1.31,
-          "spiel": "1. FC Nürnberg – VfL Osnabrück",
-          "sportart": "Fußball",
-          "status": "offen",
-          "tipp": "Sieg 1. FC Nürnberg (bei Remis Geld zurück)",
-          "wahrscheinlichkeit": 68
-        },
-        {
-          "anstoss": "2026-12-18T20:45:00",
-          "liga": "Serie A",
-          "quote": 1.3,
-          "spiel": "US Lecce – Inter Mailand",
-          "sportart": "Fußball",
-          "status": "offen",
-          "tipp": "Sieg Inter Mailand",
-          "wahrscheinlichkeit": 74
-        },
-        {
           "anstoss": "2026-12-18T20:00:00",
           "liga": "Eredivisie",
-          "quote": 1.45,
+          "quote": 1.34,
           "spiel": "Telstar – Willem II",
           "sportart": "Fußball",
           "status": "offen",
@@ -659,24 +722,246 @@ const FALLBACK = {
           "wahrscheinlichkeit": 69
         },
         {
-          "anstoss": "2026-12-18T18:30:00",
-          "liga": "2. Bundesliga",
-          "quote": 1.14,
-          "spiel": "Energie Cottbus – Holstein Kiel",
-          "sportart": "Fußball",
+          "anstoss": "2026-12-19T02:00:00",
+          "liga": "NBA",
+          "quote": 1.23,
+          "spiel": "Miami Heat – Los Angeles Clippers",
+          "sportart": "Basketball",
           "status": "offen",
-          "tipp": "Über 1,5 Tore",
-          "wahrscheinlichkeit": 82
+          "tipp": "Sieg Miami Heat",
+          "wahrscheinlichkeit": 74
+        },
+        {
+          "anstoss": "2026-12-18T17:45:00",
+          "liga": "Europameisterschaft Frauen",
+          "quote": 1.4,
+          "spiel": "Ungarn (Frauen) – Deutschland (Frauen)",
+          "sportart": "Handball",
+          "status": "offen",
+          "tipp": "Sieg Deutschland (Frauen)",
+          "wahrscheinlichkeit": 70
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 5,
+      "einsatz": 3,
       "ergebnis": null,
-      "id": 5,
-      "name": "Mix-Kombi",
+      "id": 6,
+      "name": "Abend-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 3.05. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 27 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -16 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. Korrektur der Nachprüfung: Viktoria-Quote auf den Betano-Preis 1,13, Hellas-Quote auf 1,27 und Norwegen-Quote von 1,45 auf 1,32 gesenkt (Marktpreise). Orlando-Wahrscheinlichkeit auf 60 % gesenkt – Orlando spielt ohne Wagner und Banchero, Markt sieht nur 57–59 %. Gesamtquote jetzt ca. 2.56, Kombi-Chance ca. 23 %, Erwartungswert ca. -41 %. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
+      "beine": [
+        {
+          "anstoss": "2026-12-18T19:00:00",
+          "liga": "3. Liga",
+          "quote": 1.13,
+          "spiel": "FC Viktoria Köln – SV Waldhof Mannheim",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 78
+        },
+        {
+          "anstoss": "2026-12-18T20:30:00",
+          "liga": "Serie B",
+          "quote": 1.27,
+          "spiel": "Hellas Verona – US Cremonese",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Doppelte Chance 1X: Hellas Verona oder Unentschieden",
+          "wahrscheinlichkeit": 72
+        },
+        {
+          "anstoss": "2026-12-19T01:30:00",
+          "liga": "NBA",
+          "quote": 1.35,
+          "spiel": "Brooklyn Nets – Orlando Magic",
+          "sportart": "Basketball",
+          "status": "offen",
+          "tipp": "Sieg Orlando Magic",
+          "wahrscheinlichkeit": 60
+        },
+        {
+          "anstoss": "2026-12-18T20:30:00",
+          "liga": "Europameisterschaft Frauen",
+          "quote": 1.32,
+          "spiel": "Norwegen (Frauen) – Frankreich (Frauen)",
+          "sportart": "Handball",
+          "status": "offen",
+          "tipp": "Sieg Norwegen (Frauen)",
+          "wahrscheinlichkeit": 68
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 3,
+      "ergebnis": null,
+      "id": 7,
+      "name": "Pokal-und-Liga-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 2.94. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 28 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -17 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. Korrektur der Nachprüfung: New-Orleans-Quote von 1,45 auf den besten gefundenen Marktpreis 1,35 gesenkt. Ehrlich: Die 1,45 läge rechnerisch über dem fairen Preis (ca. 1,33–1,37) – aber kein Anbieter bietet sie an, deshalb KEIN Buchmacher-Fehler-Abzeichen. Nizza-Wahrscheinlichkeit auf 68 % gesenkt (Modelle 65–71 %, zwei Quellen sehen Toulouse vorn). Gesamtquote jetzt ca. 2.74, Kombi-Chance ca. 26 %, Erwartungswert ca. -29 %. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
+      "beine": [
+        {
+          "anstoss": "2026-12-18T18:00:00",
+          "liga": "HNL (Kroatien)",
+          "quote": 1.22,
+          "spiel": "NK Istra 1961 – NK Osijek",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 77
+        },
+        {
+          "anstoss": "2026-12-18T18:00:00",
+          "liga": "Pokal (Frankreich)",
+          "quote": 1.28,
+          "spiel": "OGC Nizza – FC Toulouse",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Doppelte Chance 1X: Nizza oder Unentschieden",
+          "wahrscheinlichkeit": 68
+        },
+        {
+          "anstoss": "2026-12-19T02:00:00",
+          "liga": "NBA",
+          "quote": 1.35,
+          "spiel": "New Orleans Pelicans – Sacramento Kings",
+          "sportart": "Basketball",
+          "status": "offen",
+          "tipp": "Sieg New Orleans Pelicans",
+          "wahrscheinlichkeit": 68
+        },
+        {
+          "anstoss": "2026-12-19T01:00:00",
+          "liga": "NHL",
+          "quote": 1.3,
+          "spiel": "Philadelphia Flyers – Detroit Red Wings",
+          "sportart": "Eishockey",
+          "status": "offen",
+          "tipp": "Über 4,5 Tore",
+          "wahrscheinlichkeit": 73
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 4,
+      "ergebnis": null,
+      "id": 8,
+      "name": "International-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 3.10. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 27 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -16 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. WICHTIGE Korrektur der Nachprüfung: Das Warriors-Spiel war entgegen dem Markt eingetragen – Toronto ist Favorit (Markt und fast alle freien Modelle für Toronto, Golden State nur ca. 49 %). Tipp ersetzt durch „Sieg Toronto Raptors“ zu 1,90 (Markt-Schätzung aus dem Pinnacle-Preis), Wahrscheinlichkeit 54 % – ehrlich ein Münzwurf-Spiel. Gesamtquote jetzt ca. 3.80, Kombi-Chance ca. 23 %, Erwartungswert ca. -14 %. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
+      "beine": [
+        {
+          "anstoss": "2026-12-18T18:00:00",
+          "liga": "Süper Lig",
+          "quote": 1.22,
+          "spiel": "Amedspor – Göztepe",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 77
+        },
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "EuroLeague",
+          "quote": 1.28,
+          "spiel": "Anadolu Efes Istanbul – Olimpia Mailand",
+          "sportart": "Basketball",
+          "status": "offen",
+          "tipp": "Über 155,5 Punkte",
+          "wahrscheinlichkeit": 74
+        },
+        {
+          "anstoss": "2026-12-19T01:00:00",
+          "liga": "NBA",
+          "quote": 1.9,
+          "spiel": "Toronto Raptors – Golden State Warriors",
+          "sportart": "Basketball",
+          "status": "offen",
+          "tipp": "Sieg Toronto Raptors",
+          "wahrscheinlichkeit": 54
+        },
+        {
+          "anstoss": "2026-12-19T03:00:00",
+          "liga": "NHL",
+          "quote": 1.28,
+          "spiel": "Colorado Avalanche – Carolina Hurricanes",
+          "sportart": "Eishockey",
+          "status": "offen",
+          "tipp": "Über 4,5 Tore",
+          "wahrscheinlichkeit": 74
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 3,
+      "ergebnis": null,
+      "id": 9,
+      "name": "Punkte-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Vier Spiele aus mehreren Sportarten, Gesamtquote ca. 2.92. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt mit ca. 29 % deutlich unter den Einzelwerten – deshalb Einsatz nach Risiko gewichtet, keine Garantie. Erwartungswert ca. -16 %; Quoten bis auf die verbriefte Betano-Quote bei Bayern (1,35) sind als Markt-Schätzung aus dem Quotenvergleich mehrerer Anbieter gekennzeichnet. Quellen je Spiel: Spielpläne/Statistiken von mindestens zwei Seiten (u. a. FBref, kicker, Sky Sports, NBA-/NHL-/EuroLeague-Pläne, Sportradar) plus Quotenvergleich. Hinweis: Der Erwartungswert liegt deutlich unter null, der Einsatz wurde deshalb auf das Minimum der Verteilung gedrückt. Korrektur der Nachprüfung: Cambridge-Wahrscheinlichkeit auf 70 % (Modelle 68–71 %) und Detroit-Wahrscheinlichkeit auf 54 % gesenkt (Markt nur ca. 51 %, Detroits bester Spieler Cunningham fällt aus – ehrlich ein Münzwurf). Kombi-Chance jetzt ca. 23 %, Erwartungswert ca. -34 %; Einsatz auf 3 € gesenkt. Nachprüfung 14:17 Uhr mit freien Wett-Apps und Quotenvergleichen (u. a. Forebet, PredictZ, SoccerVista, Sports Mole, FanDuel/numberFire, Pinnacle-Anker): Heute wurde KEIN belegter Buchmacher-Fehler gefunden – kein „fehler“-Feld gesetzt. Zwei rechnerische Kandidaten (New Orleans 1,45 und Roter Stern Belgrad 1,40, jeweils über dem fairen Preis) bietet kein Anbieter tatsächlich an; ihre Quoten wurden auf die besten gefundenen Marktpreise gesenkt statt ein Fehler-Abzeichen zu vergeben.",
+      "beine": [
+        {
+          "anstoss": "2026-12-18T20:45:00",
+          "liga": "League One",
+          "quote": 1.24,
+          "spiel": "Cambridge United – Stevenage FC",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 70
+        },
+        {
+          "anstoss": "2026-12-18T20:00:00",
+          "liga": "Eerste Divisie",
+          "quote": 1.15,
+          "spiel": "De Graafschap – Heracles Almelo",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 83
+        },
+        {
+          "anstoss": "2026-12-19T01:30:00",
+          "liga": "NBA",
+          "quote": 1.55,
+          "spiel": "Detroit Pistons – Cleveland Cavaliers",
+          "sportart": "Basketball",
+          "status": "offen",
+          "tipp": "Sieg Detroit Pistons",
+          "wahrscheinlichkeit": 54
+        },
+        {
+          "anstoss": "2026-12-19T01:00:00",
+          "liga": "NHL",
+          "quote": 1.32,
+          "spiel": "Pittsburgh Penguins – Seattle Kraken",
+          "sportart": "Eishockey",
+          "status": "offen",
+          "tipp": "Über 4,5 Tore",
+          "wahrscheinlichkeit": 72
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 3,
+      "ergebnis": null,
+      "id": 10,
+      "name": "Nacht-Kombi",
       "status": "offen"
     }
-  ]
+  ],
+  "meta": {
+    "app": "Chanti's Wettlounge",
+    "auszahlGrenze": 70,
+    "hinweis": "Beispieldaten. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
+    "stand": "2026-12-18",
+    "startguthaben": 50
+  },
+  "tipps": []
 };
 
 async function ladeDaten() {
@@ -746,7 +1031,7 @@ function zeigeEvErklaerung(key) {
   }
   document.getElementById("ev-inhalt").innerHTML = `
     <p><strong>Mehrwert</strong> heißt: Die Quote ist höher, als die echte Treffer-Chance rechtfertigt. Dann lohnt sich ein Schein auf lange Sicht. Ist die Quote zu klein für die Chance, heißt es <strong>Kein Mehrwert</strong>.</p>
-    <p class="ev-zeile">Chancen der Beine: ${kette}<br>= Kombi-Chance: <strong>${chanceTxt} %</strong></p>
+    <p class="ev-zeile">Chancen der Spiele: ${kette}<br>= Kombi-Chance: <strong>${chanceTxt} %</strong></p>
     <p class="ev-zeile">Rechnung: Chance als Zahl ${(chance / 100).toFixed(3).replace(".", ",")} × Gesamtquote ${quoteFormat(gq)} − 1<br>= <strong>${evProzent} %</strong> Erwartungswert</p>
     <p>${fazit}</p>
     <p class="ev-klein">So wird eingeteilt: ab +5 % = Mehrwert · 0 % bis +5 % = Grenzwertig · unter 0 % = Kein Mehrwert.</p>`;
@@ -865,7 +1150,7 @@ function karteKombi(k, modus) {
   return `
   <article class="karte">
     <div class="karte-kopf">
-      <span class="liga">🧾 Kombi · ${k.beine.length} Beine</span>
+      <span class="liga">🧾 Kombi · ${k.beine.length} Spiele</span>
       ${k.beine.some(b => b.fehler) ? '<span class="abzeichen fehler-abzeichen">🔥 BUCHMACHER-FEHLER</span>' : ""}
       <button type="button" class="abzeichen abzeichen-knopf ${v.klasse}" data-ev-key="${einsatzSchluessel(k)}" title="Tippen: Rechnung anzeigen">${v.text} ⓘ</button>
     </div>
@@ -894,6 +1179,12 @@ function karteKombi(k, modus) {
             ? `<button type="button" class="zurueck-btn" data-kombi-schluessel="${einsatzSchluessel(k)}">↩ Zurücknehmen (Einsatz wird wieder frei)</button>`
             : `<p class="schein-status ${k.status}">${k.status === "gewonnen" ? "✓ Gewonnen" : "✗ Verloren"}${k.ergebnis ? " · Ergebnis: " + k.ergebnis : ""}</p>`)
         : ""}
+      ${modus === "scheine" ? `<div class="betano-zeile">
+            <a class="betano-btn" href="https://www.betano.de/" target="_blank" rel="noopener">🎯 Zu Betano</a>
+            <button type="button" class="kopieren-btn" data-kopieren="${einsatzSchluessel(k)}">📋 Schein kopieren</button>
+          </div>
+          <p class="zaehler">Bei Betano loggst du dich selbst ein und tippst die Spiele der Reihe nach an – fertig eingetragen werden kann der Schein von außen leider nicht.</p>`
+        : ""}
       <div class="balken" aria-hidden="true"><div style="width:${Math.min(100, chance).toFixed(0)}%"></div></div>
     </div>
     <button type="button" class="begruendung-toggle" aria-expanded="false">Begründung anzeigen ▾</button>
@@ -908,7 +1199,7 @@ function karteVerlauf(t) {
     return `
   <article class="karte">
     <div class="karte-kopf">
-      <span class="liga">🧾 Kombi · ${k.beine.length} Beine · ${new Date(t.datum + "T00:00:00").toLocaleDateString("de-DE")}</span>
+      <span class="liga">🧾 Kombi · ${k.beine.length} Spiele · ${new Date(t.datum + "T00:00:00").toLocaleDateString("de-DE")}</span>
       <span class="abzeichen status-${t.status}">${t.status === "gewonnen" ? "✓ Gewonnen" : "✗ Verloren"}</span>
     </div>
     <div class="teams">${k.name}</div>
@@ -1180,6 +1471,35 @@ document.getElementById("scheine-karten").addEventListener("click", (e) => {
   delete GESETZT[btn.dataset.kombiSchluessel];
   speichereGesetzt();
   if (DATEN) zeichneAlles();
+});
+
+// „Schein kopieren“: ganzen Schein als Text in die Zwischenablage,
+// damit er bei Betano Spiel für Spiel schnell nachgetippt werden kann.
+document.getElementById("scheine-karten").addEventListener("click", async (e) => {
+  const btn = e.target.closest(".kopieren-btn");
+  if (!btn || !DATEN) return;
+  const kombi = (DATEN.kombis || []).find(k => einsatzSchluessel(k) === btn.dataset.kopieren);
+  if (!kombi) return;
+  const zeilen = [kombi.name + " (Kombi, " + kombi.beine.length + " Spiele)"];
+  kombi.beine.forEach((b, i) => {
+    zeilen.push((i + 1) + ". " + b.spiel + " – " + b.tipp + " (Quote " + quoteFormat(b.quote) + ", " + b.liga + ")");
+  });
+  zeilen.push("Gesamtquote: " + quoteFormat(gesamtquote(kombi)));
+  zeilen.push("Mein Einsatz: " + euro(einsatzVon(kombi)));
+  const text = zeilen.join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = "✓ Kopiert";
+  } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    btn.textContent = "✓ Kopiert";
+  }
+  setTimeout(() => { btn.textContent = "📋 Schein kopieren"; }, 2000);
 });
 
 // Tab-Navigation

@@ -393,3 +393,14 @@ body.passwort-modus #login-schirm { display: block; }
   letter-spacing: .02em;
 }
 .fehler-hinweis { color: #fbbf24; font-weight: 700; }
+
+/* Betano-Button und Schein kopieren (Meine Scheine) */
+.betano-zeile { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
+.betano-btn {
+  background: #f97316; color: #fff; font-weight: 700; text-decoration: none;
+  padding: .55rem .9rem; border-radius: .6rem; font-size: .95rem;
+}
+.kopieren-btn {
+  background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand);
+  padding: .55rem .9rem; border-radius: .6rem; font-size: .95rem; cursor: pointer;
+}
