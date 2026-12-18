@@ -65,6 +65,10 @@
           <button type="button" id="btn-nutzername" class="konto-btn sekundaer">Nutzername speichern</button>
         </div>
         <p id="nutzername-anzeige" class="zaehler"></p>
+        <label class="inkognito-zeile">
+          <input type="checkbox" id="chk-inkognito">
+          In der Bestenliste inkognito anzeigen (statt meines Nutzernamens)
+        </label>
       </div>
     </div>
     <h2>Meine Scheine</h2>
@@ -99,6 +103,14 @@
     <h3 class="kurven-titel">Szenarien: Was passiert, wenn …</h3>
     <div id="st-szenarien" class="szenarien"></div>
     <p id="st-szenarien-leer" class="leer" hidden>Noch keine Scheine gesetzt. Setze eine Kombi im Heute-Tab, dann erscheinen hier deine möglichen Gewinne und Szenarien.</p>
+    <h3 class="bereich-titel">🏆 Bestenliste – Auszahlungen</h3>
+    <p class="zaehler">Wer sich über 70 € spielt, zahlt den Überschuss aus (Konto startet wieder bei 50 €). Hier zählt die Summe der Auszahlungen – angezeigt wird nur der Nutzername, auf Wunsch inkognito.</p>
+    <div class="besten-filter">
+      <button type="button" data-besten="woche">Woche</button>
+      <button type="button" data-besten="monat">Monat</button>
+      <button type="button" data-besten="gesamt" class="aktiv">Gesamt</button>
+    </div>
+    <div id="besten-liste" class="szenarien"></div>
 
     <h3 class="kurven-titel">Guthaben-Verlauf</h3>
     <div id="kurve" class="kurve-box"></div>
@@ -130,7 +142,7 @@
 </nav>
 
 <footer class="fuss">
-  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 43</span></p>
+  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 44</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

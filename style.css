@@ -404,3 +404,13 @@ body.passwort-modus #login-schirm { display: block; }
   background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand);
   padding: .55rem .9rem; border-radius: .6rem; font-size: .95rem; cursor: pointer;
 }
+
+/* Bestenliste */
+.bereich-titel { margin: 1.2rem 0 .3rem; font-size: 1.05rem; }
+.besten-filter { display: flex; gap: .5rem; margin: .5rem 0; }
+.besten-filter button {
+  background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand);
+  padding: .4rem .8rem; border-radius: 2rem; cursor: pointer; font-size: .9rem;
+}
+.besten-filter button.aktiv { background: var(--akzent); color: #06280f; font-weight: 700; border-color: var(--akzent); }
+.inkognito-zeile { display: flex; gap: .5rem; align-items: flex-start; margin-top: .6rem; font-size: .92rem; }

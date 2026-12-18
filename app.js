@@ -109,6 +109,12 @@ let LETZTER_LOGIN = null;   // wird bei jeder Anmeldung neu gesetzt und mitgespe
 let MEIN_GESPERRT = false;  // Admin-Sperre des eigenen Kontos (aus der Cloud gelesen)
 let NUTZERNAME = null;
 try { NUTZERNAME = localStorage.getItem("wl-nutzername") || null; } catch (e) { NUTZERNAME = null; }
+let BESTEN_INKOGNITO = false;
+try { BESTEN_INKOGNITO = localStorage.getItem("wl-besten-inkognito") === "1"; } catch (e) { BESTEN_INKOGNITO = false; }
+let AUSZAHLUNGEN_CACHE = [];
+let BESTEN_DATEN = null;
+let BESTEN_ZEITRAUM = "gesamt";
+let BESTEN_ZULETZT = 0;
 
 function syncText(t) { const el = document.getElementById("konto-sync"); if (el) el.textContent = t; }
 function kontoMeldung(t) { const el = document.getElementById("login-meldung"); if (el) el.textContent = t; }
@@ -127,7 +133,7 @@ function cloudPush() {
     try {
       const { error } = await SB.from("user_state").upsert({
         user_id: SB_USER.id,
-        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT, nutzername: NUTZERNAME },
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT, nutzername: NUTZERNAME, bestenlisteInkognito: BESTEN_INKOGNITO, auszahlungen: DATEN ? simuliereKonto().auszahlungen.map(a => ({ datum: a.datum, betrag: Math.round(a.betrag * 100) / 100 })) : AUSZAHLUNGEN_CACHE },
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
@@ -157,6 +163,11 @@ async function ladeCloud() {
         NUTZERNAME = cloud.nutzername;
         try { localStorage.setItem("wl-nutzername", NUTZERNAME); } catch (e) {}
       }
+      if (typeof cloud.bestenlisteInkognito === "boolean") {
+        BESTEN_INKOGNITO = cloud.bestenlisteInkognito;
+        try { localStorage.setItem("wl-besten-inkognito", BESTEN_INKOGNITO ? "1" : "0"); } catch (e) {}
+      }
+      if (Array.isArray(cloud.auszahlungen)) AUSZAHLUNGEN_CACHE = cloud.auszahlungen;
       // Admin-Sperre prüfen: gesperrte Konten sehen nur den Sperr-Hinweis.
       MEIN_GESPERRT = !!cloud.gesperrt;
       if (MEIN_GESPERRT && !istAdmin()) {
@@ -263,7 +274,7 @@ async function ladeAdmin() {
         </div>
       </div>
       ${scheine ? `<ul class="beine">${scheine}</ul>` : '<p class="zaehler">Noch keine Scheine gesetzt.</p>'}
-      <p class="zaehler">Letzter Login: ${d.letzterLogin ? new Date(d.letzterLogin).toLocaleString("de-DE") : "noch nicht erfasst"} · Zuletzt aktiv: ${new Date(row.updated_at).toLocaleString("de-DE")}${d.gesperrt ? ' · <strong>🚫 GESPERRT</strong>' : ""}</p>
+      <p class="zaehler">Letzter Login: ${d.letzterLogin ? new Date(d.letzterLogin).toLocaleString("de-DE") : "noch nicht erfasst"} · Zuletzt aktiv: ${new Date(row.updated_at).toLocaleString("de-DE")}${d.gesperrt ? ' · <strong>🚫 GESPERRT</strong>' : ""}${d.bestenlisteInkognito ? " · 🏆 in Bestenliste inkognito" : ""}</p>
       <div class="konto-buttons">
         <button type="button" class="konto-btn sekundaer" data-admin-aktion="${d.gesperrt ? "entsperren" : "sperren"}" data-user-id="${row.user_id}">${d.gesperrt ? "Entsperren" : "🚫 Sperren"}</button>
         <button type="button" class="konto-btn sekundaer" data-admin-aktion="passwort" data-user-id="${row.user_id}" ${d.email ? "" : "disabled"}>Passwort-Mail senden</button>
@@ -310,6 +321,40 @@ function kontoUI() {
   if (nameAnzeige) nameAnzeige.textContent = NUTZERNAME
     ? "Dein Nutzername: " + NUTZERNAME + " – damit kannst du dich auch anmelden."
     : "Noch kein Nutzername festgelegt – lege einen fest, dann geht die Anmeldung auch per Nutzername.";
+  const chkInkognito = document.getElementById("chk-inkognito");
+  if (chkInkognito) chkInkognito.checked = BESTEN_INKOGNITO;
+}
+
+// ---- Bestenliste (Auszahlungen: Woche / Monat / Gesamt) ----
+async function ladeBestenliste() {
+  if (!SB_USER) return;
+  if (BESTEN_DATEN && Date.now() - BESTEN_ZULETZT < 60000) { zeichneBestenliste(); return; }
+  const { data, error } = await SB.rpc("bestenliste");
+  if (error) return;
+  BESTEN_DATEN = data || [];
+  BESTEN_ZULETZT = Date.now();
+  zeichneBestenliste();
+}
+
+function zeichneBestenliste() {
+  const box = document.getElementById("besten-liste");
+  if (!box) return;
+  document.querySelectorAll("[data-besten]").forEach(b =>
+    b.classList.toggle("aktiv", b.dataset.besten === BESTEN_ZEITRAUM));
+  if (!BESTEN_DATEN) { box.innerHTML = '<p class="leer">Bestenliste wird geladen …</p>'; return; }
+  const zeilen = BESTEN_DATEN
+    .map(r => ({ name: r.anzeigename, betrag: Number(r[BESTEN_ZEITRAUM] || 0) }))
+    .filter(r => r.betrag > 0)
+    .sort((a, b) => b.betrag - a.betrag);
+  if (!zeilen.length) {
+    box.innerHTML = '<p class="leer">Noch keine Auszahlungen in diesem Zeitraum. Die erste Auszahlung gibt es, sobald ein Konto über 70 € steigt.</p>';
+    return;
+  }
+  box.innerHTML = zeilen.map((r, i) => `
+    <div class="szenario-zeile rahmen-gruen">
+      <span>${i + 1}. ${i === 0 ? "👑 " : ""}${r.name}</span>
+      <strong>${euro(r.betrag)}</strong>
+    </div>`).join("");
 }
 function initKonto() {
   if (!window.supabase) {
@@ -384,6 +429,14 @@ function initKonto() {
     SB_USER = null;
     document.getElementById("sperr-overlay").hidden = true;
     kontoUI();
+  });
+  document.querySelectorAll("[data-besten]").forEach(b =>
+    b.addEventListener("click", () => { BESTEN_ZEITRAUM = b.dataset.besten; zeichneBestenliste(); }));
+  document.getElementById("chk-inkognito").addEventListener("change", (e) => {
+    BESTEN_INKOGNITO = e.target.checked;
+    try { localStorage.setItem("wl-besten-inkognito", BESTEN_INKOGNITO ? "1" : "0"); } catch (err) { /* ignorieren */ }
+    BESTEN_DATEN = null;
+    cloudPush();
   });
   document.getElementById("btn-nutzername").addEventListener("click", async () => {
     const feld = document.getElementById("nutzername-neu");
@@ -1257,6 +1310,7 @@ function zeichneKurve(sim) {
 function zeichneAlles() {
   const heute = new Date().toLocaleDateString("en-CA");
   const sim = simuliereKonto();
+  ladeBestenliste();
 
   // Kopf-Chip oben rechts: zeigt das frei verfügbare Guthaben – sobald ein
   // Schein gesetzt wird, zieht der Chip den Einsatz sofort ab.
