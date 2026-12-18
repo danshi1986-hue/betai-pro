@@ -1538,22 +1538,25 @@ document.getElementById("scheine-karten").addEventListener("click", async (e) =>
   kombi.beine.forEach((b, i) => {
     zeilen.push((i + 1) + ". " + b.spiel + " – " + b.tipp + " (Quote " + quoteFormat(b.quote) + ", " + b.liga + ")");
   });
-  zeilen.push("Gesamtquote: " + quoteFormat(gesamtquote(kombi)));
+  zeilen.push("Gesamtquote: " + quoteFormat(kombiGesamtquote(kombi)));
   zeilen.push("Mein Einsatz: " + euro(einsatzVon(kombi)));
   const text = zeilen.join("\n");
+  let kopiert = false;
   try {
     await navigator.clipboard.writeText(text);
-    btn.textContent = "✓ Kopiert";
+    kopiert = true;
   } catch (err) {
     const ta = document.createElement("textarea");
     ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand("copy");
+    try { kopiert = document.execCommand("copy") === true; } catch (e2) { kopiert = false; }
     ta.remove();
-    btn.textContent = "✓ Kopiert";
   }
-  setTimeout(() => { btn.textContent = "📋 Schein kopieren"; }, 2000);
+  btn.textContent = kopiert ? "✓ Kopiert" : "❌ Kopieren wurde blockiert";
+  setTimeout(() => { btn.textContent = "📋 Schein kopieren"; }, 2500);
 });
 
 // Tab-Navigation
