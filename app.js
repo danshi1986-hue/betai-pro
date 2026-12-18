@@ -1234,9 +1234,8 @@ function karteKombi(k, modus) {
         : ""}
       ${modus === "scheine" ? `<div class="betano-zeile">
             <a class="betano-btn" href="https://www.betano.de/" target="_blank" rel="noopener">🎯 Zu Betano</a>
-            <button type="button" class="kopieren-btn" data-kopieren="${einsatzSchluessel(k)}">📋 Schein kopieren</button>
           </div>
-          <p class="zaehler">So geht's: „Schein kopieren“ (nur Spiele und Wetten, ohne Quoten), dann bei Betano einloggen und den Text in die Betano-KI einfügen – sie baut den Schein. Prüfen und Abgeben machst du selbst.</p>`
+          <p class="zaehler">Bei Betano loggst du dich selbst ein und tippst die Spiele dort an, z. B. über die Betano-KI. Prüfen und Abgeben machst du selbst.</p>`
         : ""}
       <div class="balken" aria-hidden="true"><div style="width:${Math.min(100, chance).toFixed(0)}%"></div></div>
     </div>
@@ -1525,48 +1524,6 @@ document.getElementById("scheine-karten").addEventListener("click", (e) => {
   delete GESETZT[btn.dataset.kombiSchluessel];
   speichereGesetzt();
   if (DATEN) zeichneAlles();
-});
-
-// „Schein kopieren“: ganzen Schein als Text in die Zwischenablage,
-// damit er bei Betano Spiel für Spiel schnell nachgetippt werden kann.
-document.getElementById("scheine-karten").addEventListener("click", async (e) => {
-  const btn = e.target.closest(".kopieren-btn");
-  if (!btn || !DATEN) return;
-  // Sofort-Feedback: Button wird grün, sobald der Klick ankommt (vorher rot).
-  btn.classList.add("ok");
-  const kombi = (DATEN.kombis || []).find(k => einsatzSchluessel(k) === btn.dataset.kopieren);
-  if (!kombi) return;
-  // Format für die Betano-KI: nur Spiel und Wette, KEINE Quoten, keine Extras.
-  const text = kombi.beine.map(b => b.spiel + " – " + b.tipp).join("\n");
-  let kopiert = false;
-  try {
-    await navigator.clipboard.writeText(text);
-    kopiert = true;
-  } catch (err) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { kopiert = document.execCommand("copy") === true; } catch (e2) { kopiert = false; }
-    ta.remove();
-  }
-  if (kopiert) {
-    btn.textContent = "✓ Kopiert – jetzt einfügen";
-  } else {
-    // Letzter Ausweg: Text in einem Fenster zeigen, dort manuell markieren/kopieren.
-    btn.textContent = "Text anzeigen";
-    const feld = document.getElementById("kopie-text");
-    feld.value = text;
-    document.getElementById("kopie-overlay").hidden = false;
-    feld.focus();
-    feld.select();
-  }
-  setTimeout(() => { btn.textContent = "📋 Schein kopieren"; btn.classList.remove("ok"); }, 4000);
-});
-document.getElementById("kopie-schliessen").addEventListener("click", () => {
-  document.getElementById("kopie-overlay").hidden = true;
 });
 
 // Tab-Navigation
