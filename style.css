@@ -170,6 +170,27 @@ body.eingeloggt #login-schirm { display: none; }
 .szenario-zeile.sz-plus { border: 2px solid var(--gruen); }
 .szenario-zeile.sz-mix { border: 2px solid var(--gold); }
 
+.anim-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 12, 7, 0.92);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.anim-overlay[hidden] { display: none; }
+.anim-box { width: 100%; max-width: 560px; text-align: center; }
+.anim-box video {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--rand);
+  background: #000;
+}
+.anim-text { font-size: 1.15rem; font-weight: 700; margin: 14px 0; }
+.anim-box .setzen-knopf { width: 100%; padding: 13px; font-size: 1.05rem; }
+
 .konto-box {
   background: var(--flaeche);
   border: 1px solid var(--rand);

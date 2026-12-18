@@ -3,7 +3,7 @@
 // Chanti's Wettlounge Service Worker – App-Shell offline verfügbar machen.
 // predictions.json wird immer frisch aus dem Netz geladen (network-first),
 // damit die tägliche 09:00-Aktualisierung sofort sichtbar ist.
-const CACHE = "betai-pro-v27";
+const CACHE = "betai-pro-v28";
 const SHELL = [
   "./",
   "./index.html",
@@ -30,6 +30,10 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
+  if (url.pathname.endsWith(".mp4")) {
+    // Videos (Phönix-Animationen) lädt der Browser direkt, ohne Service Worker
+    return;
+  }
   if (url.pathname.endsWith("predictions.json")) {
     // Daten: network-first, Cache nur als Offline-Notlösung
     event.respondWith(

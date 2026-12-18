@@ -32,6 +32,48 @@ function speichereGesetzt() {
   cloudPush();
 }
 
+// Phönix-Tagesanimation: Erscheint nach dem Login, sobald ALLE Scheine eines
+// Spieltags ausgewertet sind – Geld-Phönix bei Plus, Stein-Phönix bei Minus.
+// Pro Spieltag nur einmal (Datum wird gemerkt).
+let ANIM_GESEHEN = null;
+try { ANIM_GESEHEN = localStorage.getItem("wl-anim-gesehen") || null; } catch (e) { ANIM_GESEHEN = null; }
+function speichereAnim() {
+  try { localStorage.setItem("wl-anim-gesehen", ANIM_GESEHEN || ""); } catch (e) { /* ignorieren */ }
+  cloudPush();
+}
+function pruefeTagesAnimation() {
+  if (!SB_USER || !DATEN) return;
+  const overlay = document.getElementById("anim-overlay");
+  if (!overlay || !overlay.hidden) return;
+  const kombis = DATEN.kombis || [];
+  const tage = [...new Set(kombis.map(k => k.datum))].sort();
+  for (let i = tage.length - 1; i >= 0; i--) {
+    const tag = tage[i];
+    const tagesKombis = kombis.filter(k => k.datum === tag);
+    if (!tagesKombis.length || !tagesKombis.every(k => k.status !== "offen")) continue; // erst wenn ALLE ausgewertet sind
+    if (ANIM_GESEHEN === tag) return;
+    const meine = tagesKombis.filter(k => istGesetzt(k));
+    if (!meine.length) { ANIM_GESEHEN = tag; speichereAnim(); return; }
+    const netto = meine.reduce((s, k) => s + tippBilanz(k, einsatzVon(k)), 0);
+    ANIM_GESEHEN = tag; speichereAnim();
+    if (netto === 0) return;
+    const video = document.getElementById("anim-video");
+    video.src = netto > 0 ? "media/phoenix-geld.mp4" : "media/phoenix-stein.mp4";
+    document.getElementById("anim-text").textContent = netto > 0
+      ? "Starker Spieltag! " + vorzeichenEuro(netto) + " netto."
+      : "Spieltag im Minus: " + vorzeichenEuro(netto) + " netto. Kopf hoch – morgen geht's weiter.";
+    overlay.hidden = false;
+    video.play().catch(() => {});
+    return;
+  }
+}
+document.getElementById("anim-weiter").addEventListener("click", () => {
+  const overlay = document.getElementById("anim-overlay");
+  const video = document.getElementById("anim-video");
+  overlay.hidden = true;
+  video.pause();
+});
+
 // ---------- Konto & Cloud-Abgleich (Supabase) ----------
 // Jeder Nutzer meldet sich mit E-Mail + Passwort an; seine gesetzten Scheine
 // und eigenen Einsätze liegen dann in seinem Konto und sind auf allen
@@ -57,7 +99,7 @@ function cloudPush() {
     try {
       const { error } = await SB.from("user_state").upsert({
         user_id: SB_USER.id,
-        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT },
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN },
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
@@ -75,6 +117,10 @@ async function ladeCloud() {
       const cloud = data.data;
       MEINE_EINSAETZE = Object.assign({}, cloud.einsaetze || {}, MEINE_EINSAETZE);
       GESETZT = Object.assign({}, cloud.gesetzt || {}, GESETZT);
+      if (cloud.animGesehen && !ANIM_GESEHEN) {
+        ANIM_GESEHEN = cloud.animGesehen;
+        try { localStorage.setItem("wl-anim-gesehen", ANIM_GESEHEN); } catch (e) {}
+      }
       try { localStorage.setItem("wl-einsaetze", JSON.stringify(MEINE_EINSAETZE)); } catch (e) {}
       try { localStorage.setItem("wl-gesetzt", JSON.stringify(GESETZT)); } catch (e) {}
     }
@@ -739,6 +785,7 @@ function zeichneAlles() {
   }
 
   zeichneKurve(sim);
+  pruefeTagesAnimation();
 
   // Kombis von heute (Sport-Filter: Kombi zählt, wenn ein Bein passt).
   // Gesetzte Kombis sind hier raus – sie stehen unter „Meine Scheine“.
