@@ -860,12 +860,13 @@ function karteKombi(k, modus) {
     <li>
       <span class="bein-status ${b.status}">${b.status === "gewonnen" ? "✓" : b.status === "verloren" ? "✗" : "•"}</span>
       <span class="bein-spiel">${b.spiel}</span>
-      <span class="bein-meta">${b.sportart} · ${b.liga} · ${formatAnstoss(b.anstoss)}<br>Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)} · ${b.wahrscheinlichkeit} %${b.ergebnis ? "<br>Ergebnis: " + b.ergebnis : ""}</span>
+      <span class="bein-meta">${b.sportart} · ${b.liga} · ${formatAnstoss(b.anstoss)}<br>Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)} · ${b.wahrscheinlichkeit} %${b.fehler ? '<br><span class="fehler-hinweis">🔥 BUCHMACHER-FEHLER: Quote über dem fairen Preis!</span>' : ""}${b.ergebnis ? "<br>Ergebnis: " + b.ergebnis : ""}</span>
     </li>`).join("");
   return `
   <article class="karte">
     <div class="karte-kopf">
       <span class="liga">🧾 Kombi · ${k.beine.length} Beine</span>
+      ${k.beine.some(b => b.fehler) ? '<span class="abzeichen fehler-abzeichen">🔥 BUCHMACHER-FEHLER</span>' : ""}
       <button type="button" class="abzeichen abzeichen-knopf ${v.klasse}" data-ev-key="${einsatzSchluessel(k)}" title="Tippen: Rechnung anzeigen">${v.text} ⓘ</button>
     </div>
     <div class="teams">${k.name}</div>

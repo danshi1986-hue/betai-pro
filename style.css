@@ -383,3 +383,13 @@ body.passwort-modus #login-schirm { display: block; }
   font-size: 0.85rem;
   margin-top: 6px;
 }
+
+/* Buchmacher-Fehler: extra hervorgehoben */
+.fehler-abzeichen {
+  background: #7c2d12;
+  color: #fbbf24;
+  border: 1px solid #f59e0b;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.fehler-hinweis { color: #fbbf24; font-weight: 700; }
