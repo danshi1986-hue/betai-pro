@@ -19,6 +19,7 @@ function einsatzVon(kombi) {
 }
 function speichereEinsaetze() {
   try { localStorage.setItem("wl-einsaetze", JSON.stringify(MEINE_EINSAETZE)); } catch (e) { /* ignorieren */ }
+  cloudPush();
 }
 
 // Gesetzte Scheine: per „Setzen“-Button wandert eine Kombi in „Meine Scheine“
@@ -28,6 +29,109 @@ try { GESETZT = JSON.parse(localStorage.getItem("wl-gesetzt") || "{}"); } catch 
 function istGesetzt(kombi) { return !!GESETZT[einsatzSchluessel(kombi)]; }
 function speichereGesetzt() {
   try { localStorage.setItem("wl-gesetzt", JSON.stringify(GESETZT)); } catch (e) { /* ignorieren */ }
+  cloudPush();
+}
+
+// ---------- Konto & Cloud-Abgleich (Supabase) ----------
+// Jeder Nutzer meldet sich mit E-Mail + Passwort an; seine gesetzten Scheine
+// und eigenen Einsätze liegen dann in seinem Konto und sind auf allen
+// Geräten gleich. Ohne Anmeldung bleibt alles nur lokal auf dem Gerät.
+const SB_URL = "https://zvhlzedcilqupoxljivg.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2aGx6ZWRjaWxxdXBveGxqaXZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1ODY0NTAsImV4cCI6MjExMzE2MjQ1MH0.eZfzhSWD60Bowr8djYbyhnwBwz_wjkCBXzpH4lY5zp0";
+let SB = null, SB_USER = null, sbTimer = null;
+
+function syncText(t) { const el = document.getElementById("konto-sync"); if (el) el.textContent = t; }
+function kontoMeldung(t) { const el = document.getElementById("konto-meldung"); if (el) el.textContent = t; }
+function fehlermeldung(error) {
+  const m = (error && error.message) || "";
+  if (m.includes("Invalid login credentials")) return "E-Mail oder Passwort ist falsch.";
+  if (m.includes("already registered")) return "Diese E-Mail ist schon registriert – bitte einfach anmelden.";
+  if (m.includes("at least 6 characters")) return "Das Passwort braucht mindestens 6 Zeichen.";
+  if (m.includes("valid email")) return "Bitte eine gültige E-Mail-Adresse eingeben.";
+  return m || "Unbekannter Fehler.";
+}
+function cloudPush() {
+  if (!SB || !SB_USER) return;
+  clearTimeout(sbTimer);
+  sbTimer = setTimeout(async () => {
+    try {
+      const { error } = await SB.from("user_state").upsert({
+        user_id: SB_USER.id,
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT },
+        updated_at: new Date().toISOString()
+      });
+      if (error) throw error;
+      syncText("✅ Synchronisiert um " + new Date().toLocaleTimeString("de-DE") + " Uhr – deine Scheine sind in deinem Konto gespeichert.");
+    } catch (e) {
+      syncText("⚠️ Abgleich fehlgeschlagen – deine Scheine bleiben auf diesem Gerät gespeichert.");
+    }
+  }, 500);
+}
+async function ladeCloud() {
+  if (!SB || !SB_USER) return;
+  try {
+    const { data, error } = await SB.from("user_state").select("data").eq("user_id", SB_USER.id).maybeSingle();
+    if (!error && data && data.data) {
+      const cloud = data.data;
+      MEINE_EINSAETZE = Object.assign({}, cloud.einsaetze || {}, MEINE_EINSAETZE);
+      GESETZT = Object.assign({}, cloud.gesetzt || {}, GESETZT);
+      try { localStorage.setItem("wl-einsaetze", JSON.stringify(MEINE_EINSAETZE)); } catch (e) {}
+      try { localStorage.setItem("wl-gesetzt", JSON.stringify(GESETZT)); } catch (e) {}
+    }
+    cloudPush();
+    if (DATEN) zeichneAlles();
+  } catch (e) { /* lokal weiterarbeiten */ }
+}
+function kontoUI() {
+  const login = document.getElementById("konto-login");
+  const aktiv = document.getElementById("konto-aktiv");
+  if (!login || !aktiv) return;
+  if (SB_USER) {
+    login.hidden = true;
+    aktiv.hidden = false;
+    document.getElementById("konto-email-anzeige").textContent = SB_USER.email || "";
+  } else {
+    login.hidden = false;
+    aktiv.hidden = true;
+  }
+}
+function initKonto() {
+  if (!window.supabase) {
+    kontoMeldung("Der Anmelde-Dienst ist gerade nicht erreichbar. Deine Scheine bleiben lokal auf diesem Gerät gespeichert.");
+    return;
+  }
+  SB = window.supabase.createClient(SB_URL, SB_KEY);
+  SB.auth.getSession().then(({ data }) => {
+    SB_USER = (data.session && data.session.user) || null;
+    kontoUI();
+    if (SB_USER) ladeCloud();
+  });
+  SB.auth.onAuthStateChange((_ereignis, session) => {
+    SB_USER = (session && session.user) || null;
+    kontoUI();
+    if (SB_USER) ladeCloud();
+  });
+  document.getElementById("btn-login").addEventListener("click", async () => {
+    const email = document.getElementById("konto-email").value.trim();
+    const pw = document.getElementById("konto-passwort").value;
+    if (!email || !pw) { kontoMeldung("Bitte E-Mail und Passwort eingeben."); return; }
+    kontoMeldung("Anmeldung läuft …");
+    const { error } = await SB.auth.signInWithPassword({ email, password: pw });
+    kontoMeldung(error ? "Anmeldung fehlgeschlagen: " + fehlermeldung(error) : "");
+  });
+  document.getElementById("btn-register").addEventListener("click", async () => {
+    const email = document.getElementById("konto-email").value.trim();
+    const pw = document.getElementById("konto-passwort").value;
+    if (!email || !pw) { kontoMeldung("Bitte E-Mail und ein Passwort (mind. 6 Zeichen) eingeben."); return; }
+    kontoMeldung("Konto wird erstellt …");
+    const { error } = await SB.auth.signUp({ email, password: pw });
+    kontoMeldung(error ? "Registrierung fehlgeschlagen: " + fehlermeldung(error) : "Konto erstellt – du bist angemeldet. ✅");
+  });
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+    await SB.auth.signOut();
+    SB_USER = null;
+    kontoUI();
+  });
 }
 // Auszahlung nach Abzug der 5,3 % Gebühr auf die gesamte Auszahlung
 // und möglicher Gewinn nach Gebühr und Einsatz.
@@ -678,3 +782,4 @@ if ("serviceWorker" in navigator) {
 }
 
 ladeDaten();
+initKonto();

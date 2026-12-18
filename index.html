@@ -34,6 +34,24 @@
 
   <!-- Tab: Meine Scheine -->
   <section id="tab-scheine" class="tab" hidden>
+    <div id="konto-box" class="konto-box">
+      <div id="konto-login">
+        <h3>🔐 Konto</h3>
+        <p class="zaehler">Melde dich an oder registriere dich, damit deine gesetzten Scheine und Einsätze auf allen deinen Geräten gleich sind.</p>
+        <input id="konto-email" type="email" placeholder="E-Mail" autocomplete="email">
+        <input id="konto-passwort" type="password" placeholder="Passwort" autocomplete="current-password">
+        <div class="konto-buttons">
+          <button type="button" id="btn-login" class="konto-btn">Anmelden</button>
+          <button type="button" id="btn-register" class="konto-btn sekundaer">Registrieren</button>
+        </div>
+        <p id="konto-meldung" class="konto-meldung"></p>
+      </div>
+      <div id="konto-aktiv" hidden>
+        <p>✅ Angemeldet als <strong id="konto-email-anzeige"></strong></p>
+        <p class="zaehler" id="konto-sync">Synchronisierung aktiv – deine Scheine werden in deinem Konto gespeichert.</p>
+        <button type="button" id="btn-logout" class="zurueck-btn">Abmelden</button>
+      </div>
+    </div>
     <h2>Meine Scheine</h2>
     <p class="zaehler">Hier landen deine gesetzten Kombis. Der Einsatz ist virtuell vom Guthaben abgezogen.</p>
     <div id="scheine-karten" class="karten"></div>
@@ -82,6 +100,7 @@
   <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 </body>
 </html>
