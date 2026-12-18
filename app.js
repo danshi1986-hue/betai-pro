@@ -105,6 +105,8 @@ document.getElementById("anim-weiter").addEventListener("click", () => {
 const SB_URL = "https://zvhlzedcilqupoxljivg.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2aGx6ZWRjaWxxdXBveGxqaXZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1ODY0NTAsImV4cCI6MjExMzE2MjQ1MH0.eZfzhSWD60Bowr8djYbyhnwBwz_wjkCBXzpH4lY5zp0";
 let SB = null, SB_USER = null, sbTimer = null;
+let LETZTER_LOGIN = null;   // wird bei jeder Anmeldung neu gesetzt und mitgespeichert
+let MEIN_GESPERRT = false;  // Admin-Sperre des eigenen Kontos (aus der Cloud gelesen)
 
 function syncText(t) { const el = document.getElementById("konto-sync"); if (el) el.textContent = t; }
 function kontoMeldung(t) { const el = document.getElementById("login-meldung"); if (el) el.textContent = t; }
@@ -123,7 +125,7 @@ function cloudPush() {
     try {
       const { error } = await SB.from("user_state").upsert({
         user_id: SB_USER.id,
-        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null },
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT },
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
@@ -148,6 +150,11 @@ async function ladeCloud() {
       if (cloud.willkommenGesehen && !WILLKOMMEN_GESEHEN) {
         WILLKOMMEN_GESEHEN = true;
         try { localStorage.setItem("wl-willkommen", "1"); } catch (e) {}
+      }
+      // Admin-Sperre prüfen: gesperrte Konten sehen nur den Sperr-Hinweis.
+      MEIN_GESPERRT = !!cloud.gesperrt;
+      if (MEIN_GESPERRT && !istAdmin()) {
+        document.getElementById("sperr-overlay").hidden = false;
       }
       try { localStorage.setItem("wl-einsaetze", JSON.stringify(MEINE_EINSAETZE)); } catch (e) {}
       try { localStorage.setItem("wl-gesetzt", JSON.stringify(GESETZT)); } catch (e) {}
@@ -215,6 +222,7 @@ function statistikFuer(einsaetzeMap, gesetztMap) {
     gesetzteScheine: gesetzte
   };
 }
+let ADMIN_ROWS = {};
 async function ladeAdmin() {
   const meldung = document.getElementById("admin-meldung");
   const inhalt = document.getElementById("admin-inhalt");
@@ -222,6 +230,8 @@ async function ladeAdmin() {
   meldung.textContent = "Wird geladen …";
   const { data, error } = await SB.from("user_state").select("user_id, data, updated_at").order("updated_at", { ascending: false });
   if (error) { meldung.textContent = "Fehler beim Laden: " + fehlermeldung(error); return; }
+  ADMIN_ROWS = {};
+  (data || []).forEach(r => { ADMIN_ROWS[r.user_id] = r; });
   meldung.textContent = (data || []).length + " registrierte Nutzer gefunden.";
   inhalt.innerHTML = (data || []).map(row => {
     const d = row.data || {};
@@ -245,10 +255,39 @@ async function ladeAdmin() {
         </div>
       </div>
       ${scheine ? `<ul class="beine">${scheine}</ul>` : '<p class="zaehler">Noch keine Scheine gesetzt.</p>'}
-      <p class="zaehler">Zuletzt aktiv: ${new Date(row.updated_at).toLocaleString("de-DE")}</p>
+      <p class="zaehler">Letzter Login: ${d.letzterLogin ? new Date(d.letzterLogin).toLocaleString("de-DE") : "noch nicht erfasst"} · Zuletzt aktiv: ${new Date(row.updated_at).toLocaleString("de-DE")}${d.gesperrt ? ' · <strong>🚫 GESPERRT</strong>' : ""}</p>
+      <div class="konto-buttons">
+        <button type="button" class="konto-btn sekundaer" data-admin-aktion="${d.gesperrt ? "entsperren" : "sperren"}" data-user-id="${row.user_id}">${d.gesperrt ? "Entsperren" : "🚫 Sperren"}</button>
+        <button type="button" class="konto-btn sekundaer" data-admin-aktion="passwort" data-user-id="${row.user_id}" ${d.email ? "" : "disabled"}>Passwort-Mail senden</button>
+        <button type="button" class="konto-btn sekundaer" data-admin-aktion="loeschen" data-user-id="${row.user_id}">Daten löschen</button>
+      </div>
     </article>`;
   }).join("");
 }
+document.getElementById("admin-inhalt").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-admin-aktion]");
+  if (!btn || !istAdmin()) return;
+  const row = ADMIN_ROWS[btn.dataset.userId];
+  if (!row) return;
+  const meldung = document.getElementById("admin-meldung");
+  const aktion = btn.dataset.adminAktion;
+  if (aktion === "sperren" || aktion === "entsperren") {
+    const neu = Object.assign({}, row.data || {}, { gesperrt: aktion === "sperren" });
+    const { error } = await SB.from("user_state").update({ data: neu, updated_at: new Date().toISOString() }).eq("user_id", row.user_id);
+    meldung.textContent = error ? "Fehler: " + fehlermeldung(error) : (aktion === "sperren" ? "Konto gesperrt. 🚫" : "Konto entsperrt. ✅");
+    if (!error) ladeAdmin();
+  } else if (aktion === "passwort") {
+    const email = (row.data || {}).email;
+    if (!email) { meldung.textContent = "Keine E-Mail gespeichert – Passwort-Mail nicht möglich."; return; }
+    const { error } = await SB.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
+    meldung.textContent = error ? "Fehler: " + fehlermeldung(error) : "Passwort-Zurücksetzen-Mail an " + email + " geschickt. ✅";
+  } else if (aktion === "loeschen") {
+    if (!confirm("Wirklich alle App-Daten dieses Nutzers löschen (Scheine, Einsätze, Kontostand)? Das Konto selbst bleibt bestehen und startet dann bei 50 € neu.")) return;
+    const { error } = await SB.from("user_state").delete().eq("user_id", row.user_id);
+    meldung.textContent = error ? "Fehler: " + fehlermeldung(error) : "Daten gelöscht. ✅";
+    if (!error) ladeAdmin();
+  }
+});
 
 function kontoUI() {
   // Login-Sperre: Inhalte und Navigation nur, wenn angemeldet.
@@ -274,6 +313,7 @@ function initKonto() {
       SB_USER = null;
       kontoMeldung("Du wurdest nach 1 Stunde ohne Aktivität automatisch abgemeldet. Bitte melde dich erneut an.");
     }
+    if (SB_USER) LETZTER_LOGIN = new Date().toISOString();
     kontoUI();
     if (SB_USER) { aktivitaetMerken(); ladeCloud(); }
   });
@@ -304,6 +344,21 @@ function initKonto() {
     await SB.auth.signOut();
     SB_USER = null;
     kontoUI();
+  });
+  document.getElementById("sperr-abmelden").addEventListener("click", async () => {
+    await SB.auth.signOut();
+    SB_USER = null;
+    document.getElementById("sperr-overlay").hidden = true;
+    kontoUI();
+  });
+  document.getElementById("btn-passwort-aendern").addEventListener("click", async () => {
+    const feld = document.getElementById("eigenes-passwort-neu");
+    const meldung = document.getElementById("pw-meldung");
+    const pw = feld.value;
+    if (!pw || pw.length < 6) { meldung.textContent = "Das neue Passwort braucht mindestens 6 Zeichen."; return; }
+    const { error } = await SB.auth.updateUser({ password: pw });
+    meldung.textContent = error ? "Fehler: " + fehlermeldung(error) : "Passwort geändert. ✅";
+    if (!error) feld.value = "";
   });
   document.getElementById("btn-passwort-vergessen").addEventListener("click", async () => {
     const email = document.getElementById("login-email").value.trim();

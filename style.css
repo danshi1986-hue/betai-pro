@@ -234,6 +234,8 @@ body.passwort-modus #login-schirm { display: block; }
 }
 .konto-btn.sekundaer { background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand); }
 .konto-meldung { min-height: 1.2em; font-size: 0.9rem; color: var(--gelb); }
+.pw-aendern { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.pw-aendern input { flex: 1 1 180px; }
 .link-knopf {
   background: none;
   border: none;

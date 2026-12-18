@@ -54,6 +54,11 @@
         <p>✅ Angemeldet als <strong id="konto-email-anzeige"></strong></p>
         <p class="zaehler" id="konto-sync">Synchronisierung aktiv – deine Scheine werden in deinem Konto gespeichert.</p>
         <button type="button" id="btn-logout" class="zurueck-btn">Abmelden</button>
+        <div class="pw-aendern">
+          <input id="eigenes-passwort-neu" type="password" placeholder="Neues Passwort (mind. 6 Zeichen)" autocomplete="new-password">
+          <button type="button" id="btn-passwort-aendern" class="konto-btn sekundaer">Passwort ändern</button>
+        </div>
+        <p id="pw-meldung" class="konto-meldung"></p>
       </div>
     </div>
     <h2>Meine Scheine</h2>
@@ -119,10 +124,17 @@
 </nav>
 
 <footer class="fuss">
-  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 39</span></p>
+  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 40</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="sperr-overlay" class="anim-overlay" hidden>
+  <div class="anim-box ev-box">
+    <h3 class="ev-titel">🚫 Konto gesperrt</h3>
+    <p>Dein Konto wurde vom Admin gesperrt. Du kannst die Wettlounge mit diesem Konto nicht mehr nutzen.</p>
+    <button id="sperr-abmelden" class="setzen-knopf" type="button">Abmelden</button>
+  </div>
+</div>
 <div id="ev-overlay" class="anim-overlay" hidden>
   <div class="anim-box ev-box">
     <h3 class="ev-titel">Was bedeutet das Abzeichen?</h3>
