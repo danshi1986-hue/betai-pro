@@ -1236,7 +1236,7 @@ function karteKombi(k, modus) {
             <a class="betano-btn" href="https://www.betano.de/" target="_blank" rel="noopener">🎯 Zu Betano</a>
             <button type="button" class="kopieren-btn" data-kopieren="${einsatzSchluessel(k)}">📋 Schein kopieren</button>
           </div>
-          <p class="zaehler">Bei Betano loggst du dich selbst ein und tippst die Spiele der Reihe nach an – fertig eingetragen werden kann der Schein von außen leider nicht.</p>`
+          <p class="zaehler">So geht's: „Schein kopieren“ (nur Spiele und Wetten, ohne Quoten), dann bei Betano einloggen und den Text in die Betano-KI einfügen – sie baut den Schein. Prüfen und Abgeben machst du selbst.</p>`
         : ""}
       <div class="balken" aria-hidden="true"><div style="width:${Math.min(100, chance).toFixed(0)}%"></div></div>
     </div>
@@ -1536,13 +1536,8 @@ document.getElementById("scheine-karten").addEventListener("click", async (e) =>
   btn.classList.add("ok");
   const kombi = (DATEN.kombis || []).find(k => einsatzSchluessel(k) === btn.dataset.kopieren);
   if (!kombi) return;
-  const zeilen = [kombi.name + " (Kombi, " + kombi.beine.length + " Spiele)"];
-  kombi.beine.forEach((b, i) => {
-    zeilen.push((i + 1) + ". " + b.spiel + " – " + b.tipp + " (Quote " + quoteFormat(b.quote) + ", " + b.liga + ")");
-  });
-  zeilen.push("Gesamtquote: " + quoteFormat(kombiGesamtquote(kombi)));
-  zeilen.push("Mein Einsatz: " + euro(einsatzVon(kombi)));
-  const text = zeilen.join("\n");
+  // Format für die Betano-KI: nur Spiel und Wette, KEINE Quoten, keine Extras.
+  const text = kombi.beine.map(b => b.spiel + " – " + b.tipp).join("\n");
   let kopiert = false;
   try {
     await navigator.clipboard.writeText(text);
