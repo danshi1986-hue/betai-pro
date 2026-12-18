@@ -104,6 +104,7 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
 .kennzahl .wert { font-size: 1.5rem; font-weight: 800; display: block; }
 .kennzahl.gross .wert { font-size: 2rem; }
 .kennzahl .name { color: var(--gedaempft); font-size: 0.84rem; }
+.kennzahl .k-detail { display: block; color: var(--gedaempft); font-size: 0.76rem; margin-top: 2px; }
 .positiv { color: var(--akzent); }
 .negativ { color: var(--rot); }
 .fussnote { color: var(--gedaempft); font-size: 0.87rem; margin-top: 14px; }

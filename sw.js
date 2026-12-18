@@ -3,7 +3,7 @@
 // Chanti's Wettlounge Service Worker – App-Shell offline verfügbar machen.
 // predictions.json wird immer frisch aus dem Netz geladen (network-first),
 // damit die tägliche 09:00-Aktualisierung sofort sichtbar ist.
-const CACHE = "betai-pro-v26";
+const CACHE = "betai-pro-v27";
 const SHELL = [
   "./",
   "./index.html",

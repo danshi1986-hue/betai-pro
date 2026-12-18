@@ -643,13 +643,19 @@ function zeichneAlles() {
 
   // Tab Statistik
   document.getElementById("st-guthaben").textContent = euro(sim.guthaben);
+  // Reingewinn: Wie der Chip oben rechts zieht er gesetzte, noch offene
+  // Einsätze sofort ab – nach dem Setzen sinkt der Reingewinn um den Einsatz.
+  const angezeigterGewinn = sim.reingewinn - sim.offeneEinsaetze;
   const gewinnEl = document.getElementById("st-gewinn");
-  gewinnEl.textContent = vorzeichenEuro(sim.reingewinn);
-  gewinnEl.classList.toggle("positiv", sim.reingewinn >= 0);
-  gewinnEl.classList.toggle("negativ", sim.reingewinn < 0);
+  gewinnEl.textContent = vorzeichenEuro(angezeigterGewinn);
+  gewinnEl.classList.toggle("positiv", angezeigterGewinn >= 0);
+  gewinnEl.classList.toggle("negativ", angezeigterGewinn < 0);
+  document.getElementById("st-gewinn-detail").textContent = sim.offeneEinsaetze > 0
+    ? "nach Abzug offener gesetzter Einsätze: −" + euro(sim.offeneEinsaetze)
+    : "";
   const gewinnKachel = gewinnEl.closest(".kennzahl");
   if (gewinnKachel) {
-    gewinnKachel.style.border = "2px solid " + (sim.reingewinn < 0 ? "var(--rot)" : sim.reingewinn > 0 ? "var(--gruen)" : "var(--rand)");
+    gewinnKachel.style.border = "2px solid " + (angezeigterGewinn < 0 ? "var(--rot)" : angezeigterGewinn > 0 ? "var(--gruen)" : "var(--rand)");
   }
   document.getElementById("st-ausgezahlt").textContent = euro(sim.ausgezahlt);
   document.getElementById("st-gebunden").textContent = euro(sim.offeneEinsaetze);
