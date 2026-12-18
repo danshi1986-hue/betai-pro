@@ -127,6 +127,29 @@ async function ladeCloud() {
     if (DATEN) zeichneAlles();
   } catch (e) { /* lokal weiterarbeiten */ }
 }
+// Automatische Abmeldung nach 1 Stunde ohne Aktivität (Chanti-Regel).
+const ABMELDUNG_NACH_MS = 60 * 60 * 1000;
+let letzteAktivitaet = Date.now();
+try { letzteAktivitaet = parseInt(localStorage.getItem("wl-letzte-aktivitaet") || "0", 10) || Date.now(); } catch (e) { /* ignorieren */ }
+let letzteAktivitaetSpeichern = 0;
+function aktivitaetMerken() {
+  letzteAktivitaet = Date.now();
+  if (letzteAktivitaet - letzteAktivitaetSpeichern > 10000) {
+    letzteAktivitaetSpeichern = letzteAktivitaet;
+    try { localStorage.setItem("wl-letzte-aktivitaet", String(letzteAktivitaet)); } catch (e) { /* ignorieren */ }
+  }
+}
+["pointerdown", "keydown", "touchstart", "click"].forEach(ev =>
+  document.addEventListener(ev, aktivitaetMerken, { passive: true }));
+setInterval(async () => {
+  if (SB_USER && Date.now() - letzteAktivitaet > ABMELDUNG_NACH_MS) {
+    try { await SB.auth.signOut(); } catch (e) { /* ignorieren */ }
+    SB_USER = null;
+    kontoUI();
+    kontoMeldung("Du wurdest nach 1 Stunde ohne Aktivität automatisch abgemeldet. Bitte melde dich erneut an.");
+  }
+}, 30000);
+
 function kontoUI() {
   // Login-Sperre: Inhalte und Navigation nur, wenn angemeldet.
   document.body.classList.toggle("eingeloggt", !!SB_USER);
@@ -141,10 +164,16 @@ function initKonto() {
     return;
   }
   SB = window.supabase.createClient(SB_URL, SB_KEY);
-  SB.auth.getSession().then(({ data }) => {
+  SB.auth.getSession().then(async ({ data }) => {
     SB_USER = (data.session && data.session.user) || null;
+    // War das Gerät länger als 1 Stunde ohne Aktivität, gilt die Anmeldung nicht mehr.
+    if (SB_USER && Date.now() - letzteAktivitaet > ABMELDUNG_NACH_MS) {
+      try { await SB.auth.signOut(); } catch (e) { /* ignorieren */ }
+      SB_USER = null;
+      kontoMeldung("Du wurdest nach 1 Stunde ohne Aktivität automatisch abgemeldet. Bitte melde dich erneut an.");
+    }
     kontoUI();
-    if (SB_USER) ladeCloud();
+    if (SB_USER) { aktivitaetMerken(); ladeCloud(); }
   });
   SB.auth.onAuthStateChange((_ereignis, session) => {
     SB_USER = (session && session.user) || null;
