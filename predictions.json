@@ -45,7 +45,7 @@
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 4,
+      "einsatz": 8,
       "ergebnis": null,
       "id": 1,
       "name": "Favoriten-Kombi",
@@ -147,7 +147,7 @@
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 4,
+      "einsatz": 3,
       "ergebnis": null,
       "id": 3,
       "name": "Heimvorteil-Kombi",
@@ -198,7 +198,7 @@
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 4,
+      "einsatz": 3,
       "ergebnis": null,
       "id": 4,
       "name": "Freitag-Kombi",
@@ -351,7 +351,7 @@
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 4,
+      "einsatz": 3,
       "ergebnis": null,
       "id": 7,
       "name": "Pokal-und-Liga-Kombi",
@@ -453,7 +453,7 @@
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 4,
+      "einsatz": 3,
       "ergebnis": null,
       "id": 9,
       "name": "Punkte-Kombi",
