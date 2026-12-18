@@ -701,7 +701,7 @@ function zeichneAlles() {
     : "";
   const gewinnKachel = gewinnEl.closest(".kennzahl");
   if (gewinnKachel) {
-    gewinnKachel.style.border = "2px solid " + (angezeigterGewinn < 0 ? "var(--rot)" : angezeigterGewinn > 0 ? "var(--gruen)" : "var(--rand)");
+    gewinnKachel.style.border = "2px solid " + (angezeigterGewinn < 0 ? "var(--rot)" : angezeigterGewinn > 0 ? "var(--akzent)" : "var(--rand)");
   }
   document.getElementById("st-ausgezahlt").textContent = euro(sim.ausgezahlt);
   document.getElementById("st-gebunden").textContent = euro(sim.offeneEinsaetze);
