@@ -3,7 +3,7 @@
 // Chanti's Wettlounge – lädt alle Daten aus predictions.json.
 // Über einen Server (http/https) wird die echte Datei geladen. Beim direkten
 // Öffnen per file:// blockiert der Browser fetch() auf lokale Dateien,
-// dann greift der Fallback mit denselben Beispieldaten.
+// dann greift der Fallback mit denselben Daten (wird vom Tages-Job synchron gehalten).
 let DATEN = null;
 
 // Eigene Einsätze: Standard ist der empfohlene Einsatz. Chanti kann pro Kombi
@@ -225,17 +225,18 @@ function statistikFuer(einsaetzeMap, gesetztMap, quotenMap, eigeneListe) {
   const eigeneEntschieden = (eigeneListe || [])
     .filter(s => s.status === "gewonnen" || s.status === "verloren")
     .map(s => ({
-      datum: s.datum, anstoss: s.datum + "T20:00:00", status: s.status,
-      // Wie in tippBilanz/simuliereKonto: eigene Scheine ohne Gebühr-Abzug,
+      datum: s.datum, anstoss: s.erstelltAm || (s.datum + "T20:00:00"), status: s.status,
+      // Wie in tippBilanz/simuliereKonto: eigene Scheine MIT 5,3 % Gebühr
+      // (der Nutzer spielt sie real bei Betano) und auf Cent gerundet,
       // damit die Admin-Ansicht exakt zur Nutzer-Bilanz passt.
-      bilanz: s.status === "gewonnen" ? s.einsatz * s.quote - s.einsatz : -s.einsatz
+      bilanz: s.status === "gewonnen" ? rundeCent(auszahlungNachGebuehr(s.einsatz, s.quote) - s.einsatz) : -s.einsatz
     }));
   const entschieden = gesetzte
     .filter(k => k.status === "gewonnen" || k.status === "verloren")
     .map(k => {
       const einsatz = (einsaetzeMap[key(k)] != null ? einsaetzeMap[key(k)] : k.einsatz);
       const bilanz = k.status === "gewonnen"
-        ? auszahlungNachGebuehr(einsatz, quoteVon(k)) - einsatz
+        ? rundeCent(auszahlungNachGebuehr(einsatz, quoteVon(k)) - einsatz)
         : -einsatz;
       return { datum: k.datum, anstoss: (k.beine[0] && k.beine[0].anstoss) || "", status: k.status, bilanz };
     })
@@ -246,9 +247,9 @@ function statistikFuer(einsaetzeMap, gesetztMap, quotenMap, eigeneListe) {
     konto += t.bilanz;
     if (konto > grenze) { ausgezahlt += konto - start; konto = start; }
   }
-  const offene = gesetzte.filter(k => k.status === "offen")
+  const offene = rundeCent(gesetzte.filter(k => k.status === "offen")
     .reduce((s, k) => s + (einsaetzeMap[key(k)] != null ? einsaetzeMap[key(k)] : k.einsatz), 0)
-    + (eigeneListe || []).filter(s => s.status === "offen").reduce((s, x) => s + x.einsatz, 0);
+    + (eigeneListe || []).filter(s => s.status === "offen").reduce((s, x) => s + x.einsatz, 0));
   return {
     guthaben: konto, ausgezahlt, offene, frei: konto - offene,
     gesetztAnzahl: gesetzte.length,
@@ -456,6 +457,12 @@ function initKonto() {
     BESTEN_DATEN = null;
     cloudPush();
   });
+  const eigDatumFeld = document.getElementById("eig-datum");
+  if (eigDatumFeld) {
+    const heuteFeld = new Date().toLocaleDateString("en-CA");
+    eigDatumFeld.value = heuteFeld;
+    eigDatumFeld.max = heuteFeld;
+  }
   document.getElementById("btn-eigener").addEventListener("click", () => {
     const meldung = document.getElementById("eig-meldung");
     const name = document.getElementById("eig-name").value.trim();
@@ -464,10 +471,14 @@ function initKonto() {
     if (!name) { meldung.textContent = "Bitte einen Namen oder die Spiele eintragen."; return; }
     if (!(quote > 1)) { meldung.textContent = "Bitte eine Gesamtquote über 1,00 eintragen, z. B. 2,85."; return; }
     if (!(einsatz > 0)) { meldung.textContent = "Bitte einen Einsatz über 0 € eintragen."; return; }
+    const heuteStr = new Date().toLocaleDateString("en-CA");
+    const datumFeldWert = document.getElementById("eig-datum").value;
+    const datum = datumFeldWert || heuteStr;
+    if (datum > heuteStr) { meldung.textContent = "Das Datum darf nicht in der Zukunft liegen."; return; }
     if (DATEN && einsatz > simuliereKonto().frei) { meldung.textContent = "Der Einsatz ist höher als dein freies Guthaben – das Konto darf nicht unter 0 fallen."; return; }
     EIGENE_SCHEINE.push({
       id: Date.now(),
-      datum: new Date().toLocaleDateString("en-CA"),
+      datum, erstelltAm: new Date().toISOString(),
       name, quote: Math.round(quote * 100) / 100, einsatz: Math.round(einsatz * 100) / 100,
       status: "offen"
     });
@@ -475,6 +486,7 @@ function initKonto() {
     document.getElementById("eig-name").value = "";
     document.getElementById("eig-quote").value = "";
     document.getElementById("eig-einsatz").value = "";
+    document.getElementById("eig-datum").value = heuteStr;
     meldung.textContent = "Eigener Schein eingetragen ✅ – nach dem Spiel oben auf „Gewonnen“ oder „Verloren“ stellen.";
     if (DATEN) zeichneAlles();
   });
@@ -534,6 +546,9 @@ function initKonto() {
 // Auszahlung nach Abzug der 5,3 % Gebühr auf die gesamte Auszahlung
 // und möglicher Gewinn nach Gebühr und Einsatz.
 function auszahlungNachGebuehr(einsatz, gesamtquote) { return einsatz * gesamtquote * 0.947; }
+// Auf Cent runden – jede Schein-Bilanz wird gerundet, bevor sie ins Konto
+// läuft, damit Summen und Einzelwerte nie um 1 Cent auseinanderlaufen.
+function rundeCent(x) { return Math.round(x * 100) / 100; }
 const FALLBACK = {
   "kombis": [
     {
@@ -795,7 +810,7 @@ const FALLBACK = {
   "meta": {
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
-    "hinweis": "Beispieldaten. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
+    "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
     "stand": "2026-12-18",
     "startguthaben": 50
   },
@@ -827,8 +842,10 @@ function formatAnstoss(iso) {
 
 function tippBilanz(t) {
   if (t.status === "gewonnen") {
-    // Kombis werden netto abgerechnet: Auszahlung nach 5,3 % Gebühr minus Einsatz.
-    if (t.istKombi) return auszahlungNachGebuehr(t.einsatz, t.quote) - t.einsatz;
+    // Kombis und eigene Scheine werden netto abgerechnet: Auszahlung nach
+    // 5,3 % Gebühr minus Einsatz. Eigene Scheine spielt der Nutzer real bei
+    // Betano, dort fällt die Gebühr genauso an (Entscheidung 18.12.2026).
+    if (t.istKombi || t.istEigener) return auszahlungNachGebuehr(t.einsatz, t.quote) - t.einsatz;
     return t.einsatz * t.quote - t.einsatz;
   }
   if (t.status === "verloren") return -t.einsatz;
@@ -912,7 +929,9 @@ function speichereEigeneScheine() {
   cloudPush();
 }
 function eigenerAlsTipp(s) {
-  return { id: "E" + s.id, datum: s.datum, anstoss: s.datum + "T20:00:00", einsatz: s.einsatz, quote: s.quote, status: s.status, istEigener: true, eigener: s };
+  // Sortier-Zeit: echte Eintragungszeit (erstelltAm), wenn vorhanden;
+  // Altbestand ohne erstelltAm bleibt pauschal bei 20:00 Uhr.
+  return { id: "E" + s.id, datum: s.datum, anstoss: s.erstelltAm || (s.datum + "T20:00:00"), einsatz: s.einsatz, quote: s.quote, status: s.status, istEigener: true, eigener: s };
 }
 
 function kombiAlsTipp(k) {
@@ -939,7 +958,7 @@ function simuliereKonto() {
   const auszahlungen = [];
   const verlauf = [{ label: "Start", wert: start }];
   for (const t of entschieden) {
-    konto += tippBilanz(t);
+    konto += rundeCent(tippBilanz(t));
     if (konto > grenze) {
       const ueberschuss = konto - start;
       auszahlungen.push({ datum: t.datum, betrag: ueberschuss, nachTipp: t.id });
@@ -953,10 +972,10 @@ function simuliereKonto() {
   const reingewinn = (konto - start) + ausgezahlt;
   // Offene Einsätze werden virtuell vom Guthaben abgezogen (gebunden),
   // damit die Summe der Empfehlungen nie das Guthaben übersteigt.
-  const offeneEinsaetze =
+  const offeneEinsaetze = rundeCent(
     DATEN.tipps.filter(t => t.status === "offen").reduce((s, t) => s + t.einsatz, 0) +
     (DATEN.kombis || []).filter(k => k.status === "offen" && istGesetzt(k)).reduce((s, k) => s + einsatzVon(k), 0) +
-    EIGENE_SCHEINE.filter(s => s.status === "offen").reduce((s, x) => s + x.einsatz, 0);
+    EIGENE_SCHEINE.filter(s => s.status === "offen").reduce((s, x) => s + x.einsatz, 0));
   return {
     start, grenze, guthaben: konto, ausgezahlt, auszahlungen, verlauf,
     reingewinn,
@@ -996,6 +1015,10 @@ function prozentText(anteil, stellen) {
 
 // Punkt 1: Preisqualität – durchschnittliche CLV aller abgerechneten Spiele
 // gesetzter Scheine und der Anteil mit positiver CLV.
+// Dazu der Schein-CLV: ganze Kombi statt einzelner Spiele – die effektive
+// Quote des Nutzers (eigene Betano-Quote, sonst App-Quote) gegen das Produkt
+// aller Schlussquoten des Scheins. Zählt nur Scheine, bei denen JEDES Spiel
+// eine Schlussquote hat.
 function zeichnePreisqualitaet() {
   const box = document.getElementById("st-preisqualitaet");
   if (!box || !DATEN) return;
@@ -1006,12 +1029,35 @@ function zeichnePreisqualitaet() {
   }
   const schnitt = werte.reduce((s, v) => s + v, 0) / werte.length;
   const positiv = werte.filter(v => v > 0).length;
+  const scheinWerte = [];
+  (DATEN.kombis || []).filter(istGesetzt)
+    .filter(k => k.status === "gewonnen" || k.status === "verloren")
+    .forEach(k => {
+      const bs = k.beine || [];
+      if (!bs.length || !bs.every(b => b.quoteSchluss > 0)) return;
+      const prodSchluss = bs.reduce((p, b) => p * b.quoteSchluss, 1);
+      scheinWerte.push({
+        clv: effektiveQuote(k) / prodSchluss - 1,
+        eigeneQuote: (MEINE_QUOTEN[einsatzSchluessel(k)] || 0) > 1
+      });
+    });
+  let scheinBlock = "";
+  if (scheinWerte.length) {
+    const sSchnitt = scheinWerte.reduce((s, w) => s + w.clv, 0) / scheinWerte.length;
+    const mitEigener = scheinWerte.filter(w => w.eigeneQuote).length;
+    scheinBlock = `
+    <div class="kennzahlen">
+      <div class="kennzahl"><span class="wert ${sSchnitt >= 0 ? "positiv" : "negativ"}">${prozentText(sSchnitt)}</span><span class="name">Ø Schein-CLV (deine Quote)</span></div>
+      <div class="kennzahl"><span class="wert">${scheinWerte.length}</span><span class="name">${scheinWerte.length === 1 ? "Schein" : "Scheine"} mit Schlussquoten für alle Spiele</span></div>
+    </div>
+    <p class="fussnote">Unterschied der beiden Werte: Die CLV oben vergleicht jedes Spiel einzeln – App-Quote gegen Schlussquote des Spiels. Der Schein-CLV hier vergleicht den ganzen Schein auf einmal: deine effektive Gesamtquote gegen das Produkt aller Schlussquoten des Scheins. ${mitEigener ? "Bei " + mitEigener + " von " + scheinWerte.length + " Scheinen zählt deine eingetragene Betano-Quote, sonst die App-Quote." : "Es zählt die App-Quote, weil du noch keine eigene Betano-Quote eingetragen hast – mit deiner echten Quote wird der Wert für dich persönlich genauer."}</p>`;
+  }
   box.innerHTML = `
     <div class="kennzahlen">
       <div class="kennzahl"><span class="wert ${schnitt >= 0 ? "positiv" : "negativ"}">${prozentText(schnitt)}</span><span class="name">Ø CLV (Schlussquoten-Vergleich)</span></div>
       <div class="kennzahl"><span class="wert">${positiv} von ${werte.length}</span><span class="name">Spiele besser als der Schlusskurs</span></div>
       <div class="kennzahl"><span class="wert">${Math.round(positiv / werte.length * 100)} %</span><span class="name">Anteil Spiele mit positiver CLV</span></div>
-    </div>
+    </div>${scheinBlock}
     <p class="fussnote">So liest du das: Die Schlussquote ist der Marktpreis kurz vor Anpfiff – sie enthält bereits alle Informationen (Aufstellungen, Nachrichten, Wetter). Wer regelmäßig eine bessere Quote bekommt als diese Schlussquote (positive CLV), schlägt den Markt an seiner stärksten Stelle. Das gilt als ehrlichstes Qualitätszeichen überhaupt – ehrlicher als die Trefferquote, weil es nicht vom Zufall einzelner Ergebnisse abhängt.</p>`;
 }
 

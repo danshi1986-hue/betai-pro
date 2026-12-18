@@ -75,11 +75,15 @@
     <p class="zaehler">Hier landen deine gesetzten Kombis. Der Einsatz ist virtuell vom Guthaben abgezogen.</p>
     <div class="konto-box">
       <h3>➕ Eigenen Schein eintragen</h3>
-      <p class="zaehler">Du hast bei Betano selbst einen Schein gespielt? Trag ihn hier mit deiner echten Gesamtquote und deinem Einsatz ein – er zählt dann in deiner Statistik, im Verlauf und bei den Auszahlungen mit. Nach dem Spiel einfach auf „Gewonnen“ oder „Verloren“ stellen.</p>
+      <p class="zaehler">Du hast bei Betano selbst einen Schein gespielt? Trag ihn hier mit deiner echten Gesamtquote und deinem Einsatz ein – er zählt dann in deiner Statistik, im Verlauf und bei den Auszahlungen mit. Gewinne werden wie bei Betano mit 5,3 % Gebühr auf die Auszahlung gerechnet. Nach dem Spiel einfach auf „Gewonnen“ oder „Verloren“ stellen.</p>
       <input id="eig-name" type="text" placeholder="Name / Spiele, z. B. Bayern Sieg + Inter Sieg">
       <div class="pw-aendern">
         <input id="eig-quote" type="number" step="0.01" min="1.01" inputmode="decimal" placeholder="Gesamtquote, z. B. 2,85">
         <input id="eig-einsatz" type="number" step="1" min="1" inputmode="numeric" placeholder="Einsatz in €">
+      </div>
+      <div class="pw-aendern">
+        <label class="eig-datum-label" for="eig-datum">Datum des Scheins (Standard: heute – früher geht, Zukunft nicht)</label>
+        <input id="eig-datum" type="date">
       </div>
       <button type="button" id="btn-eigener" class="konto-btn">Eintragen</button>
       <p id="eig-meldung" class="konto-meldung"></p>
@@ -178,7 +182,7 @@
 </nav>
 
 <footer class="fuss">
-  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 63</span></p>
+  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 64</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

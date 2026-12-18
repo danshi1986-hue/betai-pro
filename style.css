@@ -6,7 +6,6 @@
   --text: #e8edf4;
   --gedaempft: #9aa7b8;
   --akzent: #22c55e;
-  --akzent-dunkel: #14532d;
   --blau: #4da3ff;
   --gelb: #e3b341;
   --rot: #e5534b;
@@ -395,20 +394,11 @@ body.passwort-modus #login-schirm { display: block; }
 }
 .fehler-hinweis { color: #fbbf24; font-weight: 700; }
 
-/* Betano-Button und Schein kopieren (Meine Scheine) */
+/* Betano-Button (Meine Scheine) */
 .betano-zeile { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
 .betano-btn {
   background: #f97316; color: #fff; font-weight: 700; text-decoration: none;
   padding: .55rem .9rem; border-radius: .6rem; font-size: .95rem;
-}
-.kopieren-btn {
-  background: #dc2626; color: #fff; border: none; font-weight: 700;
-  padding: .55rem .9rem; border-radius: .6rem; font-size: .95rem; cursor: pointer;
-}
-.kopieren-btn.ok { background: #16a34a; }
-#kopie-text {
-  width: 100%; box-sizing: border-box; background: var(--flaeche-2); color: var(--text);
-  border: 1px solid var(--rand); border-radius: .5rem; padding: .6rem; font-size: .9rem;
 }
 
 /* Bestenliste */
@@ -428,6 +418,7 @@ body.passwort-modus #login-schirm { display: block; }
 }
 .eig-btn.gut { background: #16a34a; color: #fff; border: none; font-weight: 700; }
 #eig-name { width: 100%; box-sizing: border-box; margin-bottom: .5rem; }
+.eig-datum-label { display: block; font-size: .85rem; color: var(--gedaempft); margin-bottom: .3rem; }
 
 /* Auswertung (Punkt 2): Gruppen-Überschriften */
 .auswertung-titel { margin: 14px 0 6px; font-size: 0.95rem; }
