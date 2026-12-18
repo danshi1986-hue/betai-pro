@@ -229,7 +229,7 @@ const FALLBACK = {
       "status": "offen"
     },
     {
-      "begruendung": "Drei Beine, Gesamtquote ca. 2,51. Korrektur: Die Telstar-Quote wurde von 1,70 auf die am Markt bestaetigten ca. 1,45 (Draw No Bet) gesenkt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 38 %.",
+      "begruendung": "Drei Beine, Gesamtquote ca. 2,51. Korrektur: Die Telstar-Quote wurde von 1,70 auf die am Markt bestaetigten ca. 1,45 (Sieg mit Geld zurück bei Remis) gesenkt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 38 %.",
       "beine": [
         {
           "anstoss": "2026-12-18T20:30:00",
@@ -248,7 +248,7 @@ const FALLBACK = {
           "spiel": "Telstar – Willem II",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Draw No Bet: Sieg Telstar",
+          "tipp": "Sieg Telstar (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 69
         },
         {
@@ -279,7 +279,7 @@ const FALLBACK = {
           "spiel": "1. FC Nürnberg – VfL Osnabrück",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
+          "tipp": "Sieg 1. FC Nürnberg (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 68
         },
         {
@@ -371,7 +371,7 @@ const FALLBACK = {
           "spiel": "1. FC Nürnberg – VfL Osnabrück",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
+          "tipp": "Sieg 1. FC Nürnberg (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 68
         },
         {
@@ -391,7 +391,7 @@ const FALLBACK = {
           "spiel": "Telstar – Willem II",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Draw No Bet: Sieg Telstar",
+          "tipp": "Sieg Telstar (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 69
         },
         {
@@ -452,9 +452,9 @@ function tippBilanz(t) {
 function valueInfo(t) {
   const ev = (t.wahrscheinlichkeit / 100) * t.quote - 1;
   const prozent = (ev * 100).toFixed(1).replace(".", ",");
-  if (ev >= 0.05) return { klasse: "value-ja", text: "Value +" + prozent + " %" };
+  if (ev >= 0.05) return { klasse: "value-ja", text: "Mehrwert +" + prozent + " %" };
   if (ev >= 0) return { klasse: "value-knapp", text: "Grenzwertig +" + prozent + " %" };
-  return { klasse: "value-nein", text: "Kein Value " + prozent + " %" };
+  return { klasse: "value-nein", text: "Kein Mehrwert " + prozent + " %" };
 }
 
 // Kombi-Helfer: Gesamtquote = Produkt der Bein-Quoten,
@@ -551,10 +551,10 @@ function karteKombi(k, modus) {
   const ev = (chance / 100) * gq - 1;
   const prozent = (ev * 100).toFixed(1).replace(".", ",");
   const v = ev >= 0.05
-    ? { klasse: "value-ja", text: "Value +" + prozent + " %" }
+    ? { klasse: "value-ja", text: "Mehrwert +" + prozent + " %" }
     : ev >= 0
       ? { klasse: "value-knapp", text: "Grenzwertig +" + prozent + " %" }
-      : { klasse: "value-nein", text: "Kein Value " + prozent + " %" };
+      : { klasse: "value-nein", text: "Kein Mehrwert " + prozent + " %" };
   const beineHTML = k.beine.map(b => `
     <li>
       <span class="bein-status ${b.status}">${b.status === "gewonnen" ? "✓" : b.status === "verloren" ? "✗" : "•"}</span>

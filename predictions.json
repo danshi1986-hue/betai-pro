@@ -42,7 +42,7 @@
       "status": "offen"
     },
     {
-      "begruendung": "Drei Beine, Gesamtquote ca. 2,51. Korrektur: Die Telstar-Quote wurde von 1,70 auf die am Markt bestaetigten ca. 1,45 (Draw No Bet) gesenkt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 38 %.",
+      "begruendung": "Drei Beine, Gesamtquote ca. 2,51. Korrektur: Die Telstar-Quote wurde von 1,70 auf die am Markt bestaetigten ca. 1,45 (Sieg mit Geld zurück bei Remis) gesenkt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 38 %.",
       "beine": [
         {
           "anstoss": "2026-12-18T20:30:00",
@@ -61,7 +61,7 @@
           "spiel": "Telstar – Willem II",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Draw No Bet: Sieg Telstar",
+          "tipp": "Sieg Telstar (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 69
         },
         {
@@ -92,7 +92,7 @@
           "spiel": "1. FC Nürnberg – VfL Osnabrück",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
+          "tipp": "Sieg 1. FC Nürnberg (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 68
         },
         {
@@ -184,7 +184,7 @@
           "spiel": "1. FC Nürnberg – VfL Osnabrück",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
+          "tipp": "Sieg 1. FC Nürnberg (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 68
         },
         {
@@ -204,7 +204,7 @@
           "spiel": "Telstar – Willem II",
           "sportart": "Fußball",
           "status": "offen",
-          "tipp": "Draw No Bet: Sieg Telstar",
+          "tipp": "Sieg Telstar (bei Remis Geld zurück)",
           "wahrscheinlichkeit": 69
         },
         {
