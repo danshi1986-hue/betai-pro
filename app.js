@@ -133,7 +133,7 @@ function cloudPush() {
     try {
       const { error } = await SB.from("user_state").upsert({
         user_id: SB_USER.id,
-        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT, nutzername: NUTZERNAME, bestenlisteInkognito: BESTEN_INKOGNITO, auszahlungen: DATEN ? simuliereKonto().auszahlungen.map(a => ({ datum: a.datum, betrag: Math.round(a.betrag * 100) / 100 })) : AUSZAHLUNGEN_CACHE },
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, quoten: MEINE_QUOTEN, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT, nutzername: NUTZERNAME, bestenlisteInkognito: BESTEN_INKOGNITO, auszahlungen: DATEN ? simuliereKonto().auszahlungen.map(a => ({ datum: a.datum, betrag: Math.round(a.betrag * 100) / 100 })) : AUSZAHLUNGEN_CACHE },
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
@@ -151,6 +151,8 @@ async function ladeCloud() {
       const cloud = data.data;
       MEINE_EINSAETZE = Object.assign({}, cloud.einsaetze || {}, MEINE_EINSAETZE);
       GESETZT = Object.assign({}, cloud.gesetzt || {}, GESETZT);
+      MEINE_QUOTEN = Object.assign({}, cloud.quoten || {}, MEINE_QUOTEN);
+      try { localStorage.setItem("wl-quoten", JSON.stringify(MEINE_QUOTEN)); } catch (e) {}
       if (cloud.animGesehen && !ANIM_GESEHEN) {
         ANIM_GESEHEN = cloud.animGesehen;
         try { localStorage.setItem("wl-anim-gesehen", ANIM_GESEHEN); } catch (e) {}
@@ -209,17 +211,18 @@ const ADMIN_EMAIL = "david.twartz@web.de";
 function istAdmin() {
   return !!(SB_USER && (SB_USER.email || "").toLowerCase() === ADMIN_EMAIL);
 }
-function statistikFuer(einsaetzeMap, gesetztMap) {
+function statistikFuer(einsaetzeMap, gesetztMap, quotenMap) {
   const start = (DATEN.meta && DATEN.meta.startguthaben) || 50;
   const grenze = (DATEN.meta && DATEN.meta.auszahlGrenze) || 70;
   const key = k => k.datum + "#" + k.id;
+  const quoteVon = k => (quotenMap && quotenMap[key(k)] > 1) ? quotenMap[key(k)] : kombiGesamtquote(k);
   const gesetzte = (DATEN.kombis || []).filter(k => gesetztMap[key(k)]);
   const entschieden = gesetzte
     .filter(k => k.status === "gewonnen" || k.status === "verloren")
     .map(k => {
       const einsatz = (einsaetzeMap[key(k)] != null ? einsaetzeMap[key(k)] : k.einsatz);
       const bilanz = k.status === "gewonnen"
-        ? auszahlungNachGebuehr(einsatz, kombiGesamtquote(k)) - einsatz
+        ? auszahlungNachGebuehr(einsatz, quoteVon(k)) - einsatz
         : -einsatz;
       return { datum: k.datum, anstoss: (k.beine[0] && k.beine[0].anstoss) || "", status: k.status, bilanz };
     })
@@ -252,7 +255,7 @@ async function ladeAdmin() {
   meldung.textContent = (data || []).length + " registrierte Nutzer gefunden.";
   inhalt.innerHTML = (data || []).map(row => {
     const d = row.data || {};
-    const st = statistikFuer(d.einsaetze || {}, d.gesetzt || {});
+    const st = statistikFuer(d.einsaetze || {}, d.gesetzt || {}, d.quoten || {});
     const email = d.nutzername
       ? d.nutzername + (d.email ? " (" + d.email + ")" : "")
       : (d.email || ("Nutzer " + String(row.user_id).slice(0, 8)));
@@ -260,7 +263,7 @@ async function ladeAdmin() {
       const key = k.datum + "#" + k.id;
       const einsatz = (d.einsaetze || {})[key] != null ? (d.einsaetze || {})[key] : k.einsatz;
       const statusTxt = k.status === "offen" ? "offen" : k.status === "gewonnen" ? "✓ gewonnen" : "✗ verloren";
-      return `<li><span class="bein-spiel">${k.name}</span> <span class="bein-meta">${k.datum} · Einsatz ${euro(einsatz)} · Quote ${quoteFormat(kombiGesamtquote(k))} · ${statusTxt}</span></li>`;
+      return `<li><span class="bein-spiel">${k.name}</span> <span class="bein-meta">${k.datum} · Einsatz ${euro(einsatz)} · Quote ${quoteFormat((d.quoten || {})[key] > 1 ? (d.quoten || {})[key] : kombiGesamtquote(k))} · ${statusTxt}</span></li>`;
     }).join("");
     return `
     <article class="karte">
@@ -1104,11 +1107,24 @@ function kombiGesamtquote(k) {
 function kombiChance(k) {
   return k.beine.reduce((p, b) => p * (b.wahrscheinlichkeit / 100), 1) * 100;
 }
+// Eigene Gesamtquote je gesetztem Schein: Trägt der Nutzer seine echte
+// Betano-Quote ein, zählt DIESE für seine Bilanz – nicht die App-Quote.
+let MEINE_QUOTEN = {};
+try { MEINE_QUOTEN = JSON.parse(localStorage.getItem("wl-quoten") || "{}"); } catch (e) { MEINE_QUOTEN = {}; }
+function effektiveQuote(k) {
+  const q = MEINE_QUOTEN[einsatzSchluessel(k)];
+  return (typeof q === "number" && q > 1) ? q : kombiGesamtquote(k);
+}
+function speichereQuoten() {
+  try { localStorage.setItem("wl-quoten", JSON.stringify(MEINE_QUOTEN)); } catch (e) { /* ignorieren */ }
+  cloudPush();
+}
+
 function kombiAlsTipp(k) {
   // Für Bilanz/Verlauf wird eine Kombi wie ein Tipp mit Gesamtquote behandelt.
   return {
     id: "K" + k.id, datum: k.datum, anstoss: k.beine[0].anstoss,
-    einsatz: einsatzVon(k), quote: kombiGesamtquote(k), status: k.status, istKombi: true, kombi: k
+    einsatz: einsatzVon(k), quote: effektiveQuote(k), status: k.status, istKombi: true, kombi: k
   };
 }
 
@@ -1182,7 +1198,7 @@ function karteHeute(t) {
 }
 
 function karteKombi(k, modus) {
-  const gq = kombiGesamtquote(k);
+  const gq = effektiveQuote(k);
   const meinEinsatz = einsatzVon(k);
   const auszahlung = auszahlungNachGebuehr(meinEinsatz, gq);
   const moeglicherGewinn = auszahlung - meinEinsatz;
@@ -1227,6 +1243,13 @@ function karteKombi(k, modus) {
         </label>
         ${modus === "heute" ? `<button type="button" class="setzen-btn" data-kombi-schluessel="${einsatzSchluessel(k)}">🎯 Setzen</button>` : ""}
       </div>
+      ${istGesetzt(k) ? `<div class="einsatz-zeile">
+        <label class="einsatz-feld">Meine Gesamtquote (von Betano):
+          <input type="number" class="quote-input" min="1.01" step="0.01" inputmode="decimal"
+                 value="${gq.toFixed(2)}" data-kombi-schluessel="${einsatzSchluessel(k)}">
+          <span class="einsatz-hinweis">${MEINE_QUOTEN[einsatzSchluessel(k)] ? "von dir angepasst – diese Quote zählt für deine Bilanz" : "App-Quote – trage deine echte Betano-Quote ein, dann zählt sie für deine Bilanz"}</span>
+        </label>
+      </div>` : ""}
       ${modus === "scheine"
         ? (k.status === "offen"
             ? `<button type="button" class="zurueck-btn" data-kombi-schluessel="${einsatzSchluessel(k)}">↩ Zurücknehmen (Einsatz wird wieder frei)</button>`
@@ -1411,7 +1434,7 @@ function zeichneAlles() {
   if (gesetzteOffene.length) {
     const einzel = gesetzteOffene.map(k => {
       const e = einsatzVon(k);
-      const ausz = auszahlungNachGebuehr(e, kombiGesamtquote(k));
+      const ausz = auszahlungNachGebuehr(e, effektiveQuote(k));
       return { name: k.name, einsatz: e, auszahlung: ausz, gewinn: ausz - e };
     });
     scheineBox.innerHTML = einzel.map(s => `
@@ -1499,6 +1522,25 @@ function einsatzAenderung(e) {
 }
 document.getElementById("kombi-karten").addEventListener("change", einsatzAenderung);
 document.getElementById("scheine-karten").addEventListener("change", einsatzAenderung);
+
+// Eigene Gesamtquote je gesetztem Schein ändern (zählt für die Bilanz).
+function quoteAenderung(e) {
+  const inp = e.target.closest(".quote-input");
+  if (!inp || !DATEN) return;
+  const key = inp.dataset.kombiSchluessel;
+  const kombi = (DATEN.kombis || []).find(k => einsatzSchluessel(k) === key);
+  if (!kombi) return;
+  const wert = parseFloat(String(inp.value).replace(",", "."));
+  if (wert > 1 && Math.abs(wert - kombiGesamtquote(kombi)) > 0.0001) {
+    MEINE_QUOTEN[key] = Math.round(wert * 100) / 100;
+  } else {
+    delete MEINE_QUOTEN[key];
+  }
+  speichereQuoten();
+  zeichneAlles();
+}
+document.getElementById("kombi-karten").addEventListener("change", quoteAenderung);
+document.getElementById("scheine-karten").addEventListener("change", quoteAenderung);
 
 // „Setzen“: Kombi wandert in „Meine Scheine“, Einsatz wird virtuell abgezogen.
 document.getElementById("kombi-karten").addEventListener("click", (e) => {
