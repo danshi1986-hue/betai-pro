@@ -1221,6 +1221,293 @@ function simuliereKonto() {
   };
 }
 
+// ---------- Auswertungen: Preisqualität, Segmente, Kalibrierung ----------
+// Alle abgerechneten Spiele (Beine) der gesetzten Kombis – gemeinsame Basis
+// für CLV, Segment-Auswertung und Kalibrierung.
+function abgerechneteBeine() {
+  const liste = [];
+  (DATEN.kombis || []).filter(istGesetzt).forEach(k => {
+    (k.beine || []).forEach(b => {
+      if (b.status === "gewonnen" || b.status === "verloren") liste.push({ kombi: k, bein: b });
+    });
+  });
+  return liste;
+}
+// CLV (Closing Line Value): eigene Quote gegen die Schlussquote kurz vor
+// Anpfiff. Positiv = bessere Quote bekommen als der Schlusskurs.
+function clvWert(bein) {
+  if (!(bein.quote > 0) || !(bein.quoteSchluss > 0)) return null;
+  return bein.quote / bein.quoteSchluss - 1;
+}
+// Anteil (z. B. 0,052) als deutscher Prozent-Text mit Vorzeichen ("+5,2 %").
+function prozentText(anteil, stellen) {
+  const v = anteil * 100;
+  const t = Math.abs(v).toFixed(stellen == null ? 1 : stellen).replace(".", ",");
+  return (v > 0 ? "+" : v < 0 ? "−" : "") + t + " %";
+}
+
+// Punkt 1: Preisqualität – durchschnittliche CLV aller abgerechneten Spiele
+// gesetzter Scheine und der Anteil mit positiver CLV.
+function zeichnePreisqualitaet() {
+  const box = document.getElementById("st-preisqualitaet");
+  if (!box || !DATEN) return;
+  const werte = abgerechneteBeine().map(e => clvWert(e.bein)).filter(v => v !== null);
+  if (!werte.length) {
+    box.innerHTML = '<p class="leer">Noch keine Schlussquoten vorhanden. Sobald abgerechnete Spiele eine Schlussquote haben, siehst du hier, ob deine Quoten besser waren als der Marktpreis kurz vor Anpfiff.</p>';
+    return;
+  }
+  const schnitt = werte.reduce((s, v) => s + v, 0) / werte.length;
+  const positiv = werte.filter(v => v > 0).length;
+  box.innerHTML = `
+    <div class="kennzahlen">
+      <div class="kennzahl"><span class="wert ${schnitt >= 0 ? "positiv" : "negativ"}">${prozentText(schnitt)}</span><span class="name">Ø CLV (Schlussquoten-Vergleich)</span></div>
+      <div class="kennzahl"><span class="wert">${positiv} von ${werte.length}</span><span class="name">Spiele besser als der Schlusskurs</span></div>
+      <div class="kennzahl"><span class="wert">${Math.round(positiv / werte.length * 100)} %</span><span class="name">Anteil Spiele mit positiver CLV</span></div>
+    </div>
+    <p class="fussnote">So liest du das: Die Schlussquote ist der Marktpreis kurz vor Anpfiff – sie enthält bereits alle Informationen (Aufstellungen, Nachrichten, Wetter). Wer regelmäßig eine bessere Quote bekommt als diese Schlussquote (positive CLV), schlägt den Markt an seiner stärksten Stelle. Das gilt als ehrlichstes Qualitätszeichen überhaupt – ehrlicher als die Trefferquote, weil es nicht vom Zufall einzelner Ergebnisse abhängt.</p>`;
+}
+
+// Punkt 2: Segment-Auswertung. Die Bilanz eines abgerechneten Scheins wird
+// gleichmäßig auf seine Spiele verteilt, damit Sportart, Liga und Markt je
+// Segment eine ehrliche Netto-Bilanz bekommen. Dazu: Anzahl Spiele,
+// Trefferquote der Spiele und der Zähler „an genau einem Spiel gescheitert“.
+function marktVon(tipp) {
+  const t = (tipp || "").toLowerCase();
+  if (t.includes("doppelte chance")) return "Doppelte Chance";
+  if (t.includes("bei remis geld zurück")) return "Sieg (bei Remis Geld zurück)";
+  if (t.includes("über") || t.includes("unter")) return "Tore Über/Unter";
+  if (t.includes("beide teams treffen") || t.includes("beide treffen")) return "Beide Teams treffen";
+  if (t.includes("handicap")) return "Handicap";
+  if (t.startsWith("sieg")) return "Sieg (Spielausgang)";
+  return "Sonstiger Markt";
+}
+function segmentZeilen(schluesselFn) {
+  const seg = {};
+  (DATEN.kombis || []).filter(istGesetzt)
+    .filter(k => k.status === "gewonnen" || k.status === "verloren")
+    .forEach(k => {
+      const anteil = tippBilanz(kombiAlsTipp(k)) / Math.max(1, (k.beine || []).length);
+      (k.beine || []).forEach(b => {
+        if (b.status !== "gewonnen" && b.status !== "verloren") return;
+        const key = schluesselFn(b) || "Unbekannt";
+        if (!seg[key]) seg[key] = { name: key, n: 0, treffer: 0, bilanz: 0 };
+        seg[key].n++;
+        if (b.status === "gewonnen") seg[key].treffer++;
+        seg[key].bilanz += anteil;
+      });
+    });
+  return Object.values(seg).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+}
+function segmentTabelle(titel, zeilen) {
+  if (!zeilen.length) return "";
+  return `<h4 class="auswertung-titel">${titel}</h4><div class="szenarien">` + zeilen.map(z => `
+    <div class="szenario-zeile ${z.bilanz < 0 ? "sz-minus" : z.bilanz > 0 ? "sz-plus" : "sz-mix"}">
+      <span class="sz-name">${z.name}<span class="sz-detail">${z.n} ${z.n === 1 ? "Spiel" : "Spiele"} · Trefferquote ${Math.round(z.treffer / z.n * 100)} %</span></span>
+      <span class="sz-wert ${z.bilanz >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(z.bilanz)}</span>
+    </div>`).join("") + "</div>";
+}
+function zeichneAuswertung() {
+  const box = document.getElementById("st-auswertung");
+  if (!box || !DATEN) return;
+  const nachSport = segmentZeilen(b => b.sportart);
+  if (!nachSport.length) {
+    box.innerHTML = '<p class="leer">Noch keine abgerechneten gesetzten Scheine – die Auswertung erscheint mit dem ersten Ergebnis.</p>';
+    return;
+  }
+  const killer = (DATEN.kombis || []).filter(istGesetzt).filter(k =>
+    k.status === "verloren" &&
+    (k.beine || []).length > 0 &&
+    k.beine.every(b => b.status === "gewonnen" || b.status === "verloren") &&
+    k.beine.filter(b => b.status === "verloren").length === 1).length;
+  const eigeneEntschieden = EIGENE_SCHEINE.filter(s => s.status === "gewonnen" || s.status === "verloren");
+  const eigeneBilanz = eigeneEntschieden.reduce((s, x) => s + tippBilanz(eigenerAlsTipp(x)), 0);
+  const eigeneText = eigeneEntschieden.length
+    ? `<p class="fussnote">Eigene Scheine (ohne Spiel-Aufteilung): ${eigeneEntschieden.length} abgerechnet · Trefferquote ${Math.round(eigeneEntschieden.filter(s => s.status === "gewonnen").length / eigeneEntschieden.length * 100)} % · Bilanz ${vorzeichenEuro(eigeneBilanz)}</p>`
+    : "";
+  box.innerHTML =
+    `<div class="kennzahlen"><div class="kennzahl"><span class="wert">${killer}</span><span class="name">Scheine an genau einem Spiel gescheitert</span></div></div>` +
+    segmentTabelle("Nach Sportart", nachSport) +
+    segmentTabelle("Nach Liga", segmentZeilen(b => b.liga)) +
+    segmentTabelle("Nach Markt", segmentZeilen(b => marktVon(b.tipp))) +
+    eigeneText +
+    '<p class="fussnote">So wird gerechnet: Die Bilanz eines Scheins wird gleichmäßig auf seine Spiele verteilt (ein verlorener 4er-Schein verteilt seinen Verlust auf alle 4 Spiele). So siehst du ehrlich, welche Sportarten, Ligen und Märkte dir Geld bringen – und welche dich Geld kosten.</p>';
+}
+
+// Punkt 3: Kalibrierung – stimmen die vorhergesagten Wahrscheinlichkeiten
+// mit der Wirklichkeit überein? Buckets plus Brier-Wert (0 = perfekt,
+// 0,25 = so gut wie Münzwurf-Raten bei 50 %).
+function kalibrierung() {
+  const beine = abgerechneteBeine();
+  const buckets = [
+    { name: "50–60 %", von: 50, bis: 60 },
+    { name: "60–70 %", von: 60, bis: 70 },
+    { name: "70–80 %", von: 70, bis: 80 },
+    { name: "80 % und mehr", von: 80, bis: 100.01 }
+  ].map(bk => ({ name: bk.name, von: bk.von, bis: bk.bis, n: 0, prognoseSumme: 0, treffer: 0 }));
+  let brierSumme = 0;
+  beine.forEach(({ bein }) => {
+    const p = (bein.wahrscheinlichkeit || 0) / 100;
+    const y = bein.status === "gewonnen" ? 1 : 0;
+    brierSumme += (p - y) * (p - y);
+    const bk = buckets.find(x => bein.wahrscheinlichkeit >= x.von && bein.wahrscheinlichkeit < x.bis);
+    if (bk) { bk.n++; bk.prognoseSumme += bein.wahrscheinlichkeit; bk.treffer += y; }
+  });
+  return { anzahl: beine.length, brier: beine.length ? brierSumme / beine.length : null, buckets };
+}
+function zeichneKalibrierung() {
+  const box = document.getElementById("st-kalibrierung");
+  if (!box || !DATEN) return;
+  const k = kalibrierung();
+  if (!k.anzahl) {
+    box.innerHTML = '<p class="leer">Noch keine abgerechneten Spiele – der Wahrscheinlichkeits-Check erscheint mit dem ersten Ergebnis.</p>';
+    return;
+  }
+  const zeilen = k.buckets.filter(bk => bk.n > 0).map(bk => {
+    const prognose = bk.prognoseSumme / bk.n;
+    const ist = bk.treffer / bk.n * 100;
+    const abweichung = ist - prognose;
+    return `
+    <div class="szenario-zeile ${Math.abs(abweichung) <= 10 ? "sz-plus" : "sz-mix"}">
+      <span class="sz-name">Vorhersage ${bk.name}<span class="sz-detail">${bk.n} ${bk.n === 1 ? "Spiel" : "Spiele"} · vorhergesagt Ø ${prognose.toFixed(1).replace(".", ",")} % · tatsächlich getroffen ${ist.toFixed(1).replace(".", ",")} %</span></span>
+      <span class="sz-wert ${abweichung >= 0 ? "positiv" : "negativ"}">${abweichung >= 0 ? "+" : "−"}${Math.abs(abweichung).toFixed(1).replace(".", ",")} %</span>
+    </div>`;
+  }).join("");
+  box.innerHTML = `
+    <div class="kennzahlen">
+      <div class="kennzahl"><span class="wert">${k.brier.toFixed(3).replace(".", ",")}</span><span class="name">Brier-Wert (0 = perfekt, kleiner = besser)</span></div>
+      <div class="kennzahl"><span class="wert">${k.anzahl}</span><span class="name">Spiele mit Ergebnis ausgewertet</span></div>
+    </div>
+    <div class="szenarien">${zeilen}</div>
+    <p class="fussnote">So liest du das: Steht bei „Vorhersage 70–80 %“ auch tatsächlich ungefähr 70–80 % Trefferquote, sind die Prozentzahlen der App ehrlich. Liegt die Wirklichkeit deutlich darunter, sind die Vorhersagen zu optimistisch.${k.anzahl < 30 ? " Achtung: Erst " + k.anzahl + " Spiele ausgewertet – unter 30 Spielen ist dieser Check noch wenig aussagekräftig." : ""}</p>`;
+}
+
+// Punkt 5: Verlustphasen – längste Verlustserie (in Datum-Reihenfolge der
+// abgerechneten Scheine) und größter Rückgang des Guthabens (max. Drawdown
+// aus der Verlaufskurve der Konto-Simulation).
+function verlustAnalyse(sim) {
+  const entschieden = (DATEN.tipps || [])
+    .concat((DATEN.kombis || []).filter(istGesetzt).map(kombiAlsTipp))
+    .concat(EIGENE_SCHEINE.map(eigenerAlsTipp))
+    .filter(t => t.status === "gewonnen" || t.status === "verloren")
+    .sort((a, b) => (a.datum + a.anstoss).localeCompare(b.datum + b.anstoss));
+  let serie = 0, laengste = 0;
+  entschieden.forEach(t => {
+    if (t.status === "verloren") { serie++; if (serie > laengste) laengste = serie; }
+    else serie = 0;
+  });
+  let hoch = -Infinity, maxRueckgang = 0;
+  (sim.verlauf || []).forEach(p => {
+    if (p.wert > hoch) hoch = p.wert;
+    if (hoch - p.wert > maxRueckgang) maxRueckgang = hoch - p.wert;
+  });
+  return { laengsteSerie: laengste, maxRueckgang, anzahl: entschieden.length };
+}
+function zeichneVerlustphasen(sim) {
+  const box = document.getElementById("st-verlustphasen");
+  if (!box || !DATEN) return;
+  const v = verlustAnalyse(sim);
+  if (!v.anzahl) {
+    box.innerHTML = '<p class="leer">Noch keine abgerechneten Scheine – Verlustserien und Drawdown erscheinen mit dem ersten Ergebnis.</p>';
+    return;
+  }
+  box.innerHTML = `
+    <div class="kennzahlen">
+      <div class="kennzahl"><span class="wert ${v.laengsteSerie > 0 ? "negativ" : ""}">${v.laengsteSerie}</span><span class="name">Längste Verlustserie (Scheine in Folge verloren)</span></div>
+      <div class="kennzahl"><span class="wert ${v.maxRueckgang > 0 ? "negativ" : ""}">${euro(v.maxRueckgang)}</span><span class="name">Größter Rückgang des Guthabens (max. Drawdown)</span></div>
+    </div>
+    <p class="fussnote">Ehrlich dazu: Ob ein Vorgehen wirklich Können ist oder nur Glück, lässt sich erst nach sehr vielen Scheinen beurteilen. Bei kleinen Vorteilen braucht es oft tausende Scheine, bis sich Können statistisch von Glück trennen lässt. Einzelne Wochen – auch schlechte – sagen fast nichts aus. Deshalb hier keine Panik-Kennzahlen, sondern nur die nackten Fakten.</p>`;
+}
+
+// Punkt 7: Dezente Hinweise statt Verbote – sehr niedrige Einzelquoten
+// (mögliches Füll-Spiel) und dieselbe Mannschaft in mehreren Spielen
+// desselben Scheins (Korrelation: ein schlechter Tag des Teams kippt
+// gleich mehrere Spiele).
+function kombiWarnungen(k) {
+  const hinweise = [];
+  const teams = {};
+  (k.beine || []).forEach(b => {
+    if (b.quote > 0 && b.quote < 1.25) {
+      hinweise.push("Schwaches Füll-Spiel? „" + b.spiel + "“ hat nur Quote " + quoteFormat(b.quote) + " – es bringt kaum Quote, kann den Schein aber trotzdem kippen.");
+    }
+    (b.spiel || "").split("–").map(s => s.trim()).filter(Boolean)
+      .forEach(t => { teams[t] = (teams[t] || 0) + 1; });
+  });
+  Object.keys(teams).forEach(t => {
+    if (teams[t] > 1) {
+      hinweise.push("Zusammenhang: „" + t + "“ kommt in mehreren Spielen dieses Scheins vor – läuft es für diese Mannschaft schlecht, trifft das den Schein gleich mehrfach.");
+    }
+  });
+  return hinweise;
+}
+
+// Punkt 8: Einsatz-Vergleich aus echten Daten – tatsächliches Netto der
+// abgerechneten gesetzten Scheine gegen das hypothetische Ergebnis, wenn
+// jeder Schein denselben Einsatz (Durchschnitt) bekommen hätte.
+function zeichneEinsatzVergleich() {
+  const box = document.getElementById("st-einsatz-vergleich");
+  if (!box || !DATEN) return;
+  const scheine = (DATEN.kombis || []).filter(k =>
+    istGesetzt(k) && (k.status === "gewonnen" || k.status === "verloren"));
+  if (!scheine.length) {
+    box.innerHTML = '<p class="leer">Noch keine abgerechneten gesetzten Scheine – der Vergleich erscheint mit dem ersten Ergebnis.</p>';
+    return;
+  }
+  const tatsaechlich = scheine.reduce((s, k) => s + tippBilanz(kombiAlsTipp(k)), 0);
+  const schnitt = scheine.reduce((s, k) => s + einsatzVon(k), 0) / scheine.length;
+  const flach = scheine.reduce((s, k) => s + (k.status === "gewonnen"
+    ? auszahlungNachGebuehr(schnitt, effektiveQuote(k)) - schnitt
+    : -schnitt), 0);
+  const diff = tatsaechlich - flach;
+  box.innerHTML = `
+    <div class="szenarien">
+      <div class="szenario-zeile ${tatsaechlich < 0 ? "sz-minus" : tatsaechlich > 0 ? "sz-plus" : "sz-mix"}">
+        <span class="sz-name">Tatsächlich (mit risiko-gewichteten Einsätzen)<span class="sz-detail">${scheine.length} abgerechnete gesetzte Scheine</span></span>
+        <span class="sz-wert ${tatsaechlich >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(tatsaechlich)}</span>
+      </div>
+      <div class="szenario-zeile ${flach < 0 ? "sz-minus" : flach > 0 ? "sz-plus" : "sz-mix"}">
+        <span class="sz-name">Zum Vergleich: gleicher Einsatz auf jedem Schein<span class="sz-detail">Ø ${euro(schnitt)} je Schein, gleiche Scheine, gleiche Quoten</span></span>
+        <span class="sz-wert ${flach >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(flach)}</span>
+      </div>
+      <div class="szenario-zeile ${diff < 0 ? "sz-minus" : diff > 0 ? "sz-plus" : "sz-mix"}">
+        <span class="sz-name">Unterschied durch die Einsatz-Gewichtung</span>
+        <span class="sz-wert ${diff >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(diff)}</span>
+      </div>
+    </div>
+    <p class="fussnote">Ehrlich dazu: Ob die Gewichtung wirklich besser ist als stur derselbe Einsatz, zeigt sich erst nach vielen Scheinen – der Vergleich oben wächst einfach ehrlich mit deinen echten Ergebnissen mit.</p>`;
+}
+
+// Punkt 12: CSV-Export – alle gesetzten Kombis (mit effektiver Quote) und
+// eigenen Scheine als Datei, z. B. für Excel. Der Verlauf bleibt unverändert.
+function csvErstellen() {
+  const zahl = v => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",");
+  const zeilen = [["Datum", "Name", "Quote", "Einsatz (€)", "Status", "Bilanz (€)"]];
+  (DATEN.kombis || []).filter(istGesetzt).forEach(k => {
+    const entschieden = k.status === "gewonnen" || k.status === "verloren";
+    zeilen.push([k.datum, k.name, zahl(effektiveQuote(k)), zahl(einsatzVon(k)), k.status,
+      entschieden ? zahl(tippBilanz(kombiAlsTipp(k))) : ""]);
+  });
+  EIGENE_SCHEINE.forEach(s => {
+    const entschieden = s.status === "gewonnen" || s.status === "verloren";
+    zeilen.push([s.datum, s.name + " (eigener Schein)", zahl(s.quote), zahl(s.einsatz), s.status,
+      entschieden ? zahl(tippBilanz(eigenerAlsTipp(s))) : ""]);
+  });
+  return "\ufeff" + zeilen
+    .map(z => z.map(f => '"' + String(f).replace(/"/g, '""') + '"').join(";"))
+    .join("\r\n");
+}
+function csvDownload() {
+  if (!DATEN) return;
+  const blob = new Blob([csvErstellen()], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "wettlounge-scheine.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+document.getElementById("btn-csv").addEventListener("click", csvDownload);
+
 function karteHeute(t) {
   const v = valueInfo(t);
   return `
@@ -1258,21 +1545,26 @@ function karteKombi(k, modus) {
     : ev >= 0
       ? { klasse: "value-knapp", text: "Grenzwertig +" + prozent + " %" }
       : { klasse: "value-nein", text: "Kein Mehrwert " + prozent + " %" };
-  const beineHTML = k.beine.map(b => `
+  const beineHTML = k.beine.map(b => {
+    const clv = clvWert(b);
+    return `
     <li>
       <span class="bein-status ${b.status}">${b.status === "gewonnen" ? "✓" : b.status === "verloren" ? "✗" : "•"}</span>
       <span class="bein-spiel">${b.spiel}</span>
-      <span class="bein-meta">${b.sportart} · ${b.liga} · ${formatAnstoss(b.anstoss)}<br>Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)} · ${b.wahrscheinlichkeit} %${b.fehler ? '<br><span class="fehler-hinweis">🔥 BUCHMACHER-FEHLER: Quote über dem fairen Preis!</span>' : ""}${b.ergebnis ? "<br>Ergebnis: " + b.ergebnis : ""}</span>
-    </li>`).join("");
+      <span class="bein-meta">${b.sportart} · ${b.liga} · ${formatAnstoss(b.anstoss)}<br>Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)} · ${b.wahrscheinlichkeit} %${b.fehler ? '<br><span class="fehler-hinweis">🔥 BUCHMACHER-FEHLER: Quote über dem fairen Preis!</span>' : ""}${b.ergebnis ? "<br>Ergebnis: " + b.ergebnis : ""}${typeof b.quoteSchluss === "number" && b.quoteSchluss > 0 ? "<br>Schlussquote " + quoteFormat(b.quoteSchluss) + (clv !== null ? ' · CLV <span class="' + (clv >= 0 ? "positiv" : "negativ") + '">' + prozentText(clv) + "</span>" : "") : ""}${Array.isArray(b.quoteVerlauf) && b.quoteVerlauf.length ? "<br>Quote: " + b.quoteVerlauf.map(v => quoteFormat(v.quote)).join(" → ") : ""}${b.form ? "<br>" + b.form : ""}${b.warnung ? '<br><span class="spiel-warnung">⚠️ ' + b.warnung + "</span>" : ""}</span>
+    </li>`;
+  }).join("");
   return `
   <article class="karte">
     <div class="karte-kopf">
       <span class="liga">🧾 Kombi · ${k.beine.length} Spiele</span>
       ${k.beine.some(b => b.fehler) ? '<span class="abzeichen fehler-abzeichen">🔥 BUCHMACHER-FEHLER</span>' : ""}
+      ${k.beine.some(b => b.warnung) ? '<span class="abzeichen warn-abzeichen">⚠️ Warnung</span>' : ""}
       <button type="button" class="abzeichen abzeichen-knopf ${v.klasse}" data-ev-key="${einsatzSchluessel(k)}" title="Tippen: Rechnung anzeigen">${v.text} ⓘ</button>
     </div>
     <div class="teams">${k.name}</div>
     <ul class="beine">${beineHTML}</ul>
+    ${kombiWarnungen(k).map(w => `<p class="kombi-warnung">⚠️ ${w}</p>`).join("")}
     <div class="tipp-box">
       <div class="kennzahlen-zeile">
         <div class="kz"><span class="wert">${quoteFormat(gq)}</span><span class="name">Gesamtquote</span></div>
@@ -1540,6 +1832,11 @@ function zeichneAlles() {
   }
 
   zeichneKurve(sim);
+  zeichnePreisqualitaet();
+  zeichneAuswertung();
+  zeichneKalibrierung();
+  zeichneVerlustphasen(sim);
+  zeichneEinsatzVergleich();
   pruefeTagesAnimation();
 
   // Kombis von heute (Sport-Filter: Kombi zählt, wenn ein Bein passt).

@@ -124,6 +124,30 @@
     </div>
     <div id="besten-liste" class="szenarien"></div>
 
+    <h3 class="bereich-titel">📈 Preisqualität (Schlussquoten-Vergleich)</h3>
+    <p class="zaehler">CLV zeigt, ob deine Quote besser war als der Marktpreis kurz vor Anpfiff (die Schlussquote). In jeder Spiel-Zeile eines abgerechneten Scheins stehen Schlussquote und CLV direkt dabei.</p>
+    <div id="st-preisqualitaet"></div>
+
+    <h3 class="bereich-titel">🔍 Auswertung nach Sportart, Liga und Markt</h3>
+    <p class="zaehler">Welche Bereiche bringen Geld, welche kosten Geld? Inklusive Zähler, wie viele Scheine an genau einem einzigen Spiel gescheitert sind.</p>
+    <div id="st-auswertung"></div>
+
+    <h3 class="bereich-titel">🎯 Wahrscheinlichkeits-Check (Kalibrierung)</h3>
+    <p class="zaehler">Wenn die App 70 % sagt – kommen dann auch ungefähr 70 % durch? Dieser Check entlarvt geschönte Prozentzahlen.</p>
+    <div id="st-kalibrierung"></div>
+
+    <h3 class="bereich-titel">📉 Verlustphasen</h3>
+    <p class="zaehler">Wie schlimm war es bisher im schlechtesten Fall? Längste Verlustserie und größter Rückgang des Guthabens auf einen Blick.</p>
+    <div id="st-verlustphasen"></div>
+
+    <h3 class="bereich-titel">🧮 So entstehen die Einsatz-Empfehlungen</h3>
+    <p class="zaehler">Kein Geheimrezept, sondern eine offene Formel: Die empfohlenen Einsätze werden nach der geschätzten Trefferchance des Scheins gewichtet – je höher die Chance, desto höher der Einsatz. Scheine mit deutlich negativem Erwartungswert bekommen nur den kleinsten Einsatz (Bruchteils-Kelly als Deckel – volles Kelly wäre viel zu schwankungsanfällig). Und es bleiben immer 10 € Sicherheit unangetastet: Gesetzt wird nur aus dem Tagesbudget, also Guthaben minus 10 €.</p>
+    <div id="st-einsatz-vergleich"></div>
+
+    <h3 class="bereich-titel">⬇️ Export</h3>
+    <p class="zaehler">Lade alle deine Scheine – gesetzte Kombis und eigene Scheine – als CSV-Datei herunter, zum Beispiel für Excel. Der Verlauf in der App bleibt dabei unverändert.</p>
+    <button type="button" id="btn-csv" class="konto-btn">Alle meine Scheine als CSV herunterladen</button>
+
     <h3 class="kurven-titel">Guthaben-Verlauf</h3>
     <div id="kurve" class="kurve-box"></div>
     <p class="fussnote">Auszahl-Regel: Steigt das Guthaben nach einer Abrechnung über 70 €, wird der Überschuss über 50 € als Auszahlung verbucht und das Konto startet wieder bei 50 €.</p>
@@ -154,7 +178,7 @@
 </nav>
 
 <footer class="fuss">
-  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 51</span></p>
+  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 62</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

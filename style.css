@@ -427,3 +427,13 @@ body.passwort-modus #login-schirm { display: block; }
 }
 .eig-btn.gut { background: #16a34a; color: #fff; border: none; font-weight: 700; }
 #eig-name { width: 100%; box-sizing: border-box; margin-bottom: .5rem; }
+
+/* Auswertung (Punkt 2): Gruppen-Überschriften */
+.auswertung-titel { margin: 14px 0 6px; font-size: 0.95rem; }
+
+/* Kombi-Warnung (Punkt 7): Füll-Spiel / Korrelation */
+.kombi-warnung { color: var(--gelb); font-size: 0.88rem; margin: 6px 0 0; }
+
+/* Spiel-Warnung (Punkt 11): Verletzung / Aufstellung */
+.spiel-warnung { color: var(--gelb); font-weight: 700; }
+.warn-abzeichen { background: var(--gelb); color: var(--bg); }
