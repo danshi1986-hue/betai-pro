@@ -165,6 +165,9 @@ body.eingeloggt #login-schirm { display: none; }
 .szenario-zeile .sz-name { color: var(--text); }
 .szenario-zeile .sz-wert { font-weight: 800; white-space: nowrap; }
 .szenario-zeile .sz-detail { display: block; color: var(--gedaempft); font-size: 0.82rem; font-weight: 400; }
+.szenario-zeile.sz-minus { border: 2px solid var(--rot); }
+.szenario-zeile.sz-plus { border: 2px solid var(--gruen); }
+.szenario-zeile.sz-mix { border: 2px solid var(--gold); }
 
 .konto-box {
   background: var(--flaeche);

@@ -647,6 +647,10 @@ function zeichneAlles() {
   gewinnEl.textContent = vorzeichenEuro(sim.reingewinn);
   gewinnEl.classList.toggle("positiv", sim.reingewinn >= 0);
   gewinnEl.classList.toggle("negativ", sim.reingewinn < 0);
+  const gewinnKachel = gewinnEl.closest(".kennzahl");
+  if (gewinnKachel) {
+    gewinnKachel.style.border = "2px solid " + (sim.reingewinn < 0 ? "var(--rot)" : sim.reingewinn > 0 ? "var(--gruen)" : "var(--rand)");
+  }
   document.getElementById("st-ausgezahlt").textContent = euro(sim.ausgezahlt);
   document.getElementById("st-gebunden").textContent = euro(sim.offeneEinsaetze);
   const freiEl = document.getElementById("st-frei");
@@ -691,7 +695,7 @@ function zeichneAlles() {
       return { name: k.name, einsatz: e, auszahlung: ausz, gewinn: ausz - e };
     });
     scheineBox.innerHTML = einzel.map(s => `
-      <div class="szenario-zeile">
+      <div class="szenario-zeile ${s.gewinn >= 0 ? "sz-plus" : "sz-minus"}">
         <span class="sz-name">${s.name}<span class="sz-detail">Einsatz ${euro(s.einsatz)} · Auszahlung netto ${euro(s.auszahlung)}</span></span>
         <span class="sz-wert ${s.gewinn >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(s.gewinn)}</span>
       </div>`).join("");
@@ -715,8 +719,9 @@ function zeichneAlles() {
       const wert = (min === max)
         ? `<span class="sz-wert ${min >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(min)}</span>`
         : `<span class="sz-wert">von <span class="${min >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(min)}</span> bis <span class="${max >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(max)}</span></span>`;
+      const rahmen = max < 0 ? "sz-minus" : (min >= 0 ? "sz-plus" : "sz-mix");
       zeilen.push(`
-      <div class="szenario-zeile">
+      <div class="szenario-zeile ${rahmen}">
         <span class="sz-name">${k === 0 ? "Kein Schein gewinnt" : k === n ? "Alle " + n + " Scheine gewinnen" : k + " von " + n + " Scheinen gewinnt/gewinnen"}<span class="sz-detail">Reingewinn nach Gebühr und allen Einsätzen (${euro(gesamtEinsatz)})</span></span>
         ${wert}
       </div>`);
