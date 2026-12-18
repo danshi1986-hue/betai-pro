@@ -133,7 +133,7 @@ function cloudPush() {
     try {
       const { error } = await SB.from("user_state").upsert({
         user_id: SB_USER.id,
-        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, quoten: MEINE_QUOTEN, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT, nutzername: NUTZERNAME, bestenlisteInkognito: BESTEN_INKOGNITO, auszahlungen: DATEN ? simuliereKonto().auszahlungen.map(a => ({ datum: a.datum, betrag: Math.round(a.betrag * 100) / 100 })) : AUSZAHLUNGEN_CACHE },
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, quoten: MEINE_QUOTEN, eigeneScheine: EIGENE_SCHEINE, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null, letzterLogin: LETZTER_LOGIN, gesperrt: MEIN_GESPERRT, nutzername: NUTZERNAME, bestenlisteInkognito: BESTEN_INKOGNITO, auszahlungen: DATEN ? simuliereKonto().auszahlungen.map(a => ({ datum: a.datum, betrag: Math.round(a.betrag * 100) / 100 })) : AUSZAHLUNGEN_CACHE },
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
@@ -153,6 +153,11 @@ async function ladeCloud() {
       GESETZT = Object.assign({}, cloud.gesetzt || {}, GESETZT);
       MEINE_QUOTEN = Object.assign({}, cloud.quoten || {}, MEINE_QUOTEN);
       try { localStorage.setItem("wl-quoten", JSON.stringify(MEINE_QUOTEN)); } catch (e) {}
+      if (Array.isArray(cloud.eigeneScheine)) {
+        const lokaleIds = new Set(EIGENE_SCHEINE.map(s => s.id));
+        EIGENE_SCHEINE = EIGENE_SCHEINE.concat(cloud.eigeneScheine.filter(s => !lokaleIds.has(s.id)));
+        try { localStorage.setItem("wl-eigene-scheine", JSON.stringify(EIGENE_SCHEINE)); } catch (e) {}
+      }
       if (cloud.animGesehen && !ANIM_GESEHEN) {
         ANIM_GESEHEN = cloud.animGesehen;
         try { localStorage.setItem("wl-anim-gesehen", ANIM_GESEHEN); } catch (e) {}
@@ -211,12 +216,18 @@ const ADMIN_EMAIL = "david.twartz@web.de";
 function istAdmin() {
   return !!(SB_USER && (SB_USER.email || "").toLowerCase() === ADMIN_EMAIL);
 }
-function statistikFuer(einsaetzeMap, gesetztMap, quotenMap) {
+function statistikFuer(einsaetzeMap, gesetztMap, quotenMap, eigeneListe) {
   const start = (DATEN.meta && DATEN.meta.startguthaben) || 50;
   const grenze = (DATEN.meta && DATEN.meta.auszahlGrenze) || 70;
   const key = k => k.datum + "#" + k.id;
   const quoteVon = k => (quotenMap && quotenMap[key(k)] > 1) ? quotenMap[key(k)] : kombiGesamtquote(k);
   const gesetzte = (DATEN.kombis || []).filter(k => gesetztMap[key(k)]);
+  const eigeneEntschieden = (eigeneListe || [])
+    .filter(s => s.status === "gewonnen" || s.status === "verloren")
+    .map(s => ({
+      datum: s.datum, anstoss: s.datum + "T20:00:00", status: s.status,
+      bilanz: s.status === "gewonnen" ? auszahlungNachGebuehr(s.einsatz, s.quote) - s.einsatz : -s.einsatz
+    }));
   const entschieden = gesetzte
     .filter(k => k.status === "gewonnen" || k.status === "verloren")
     .map(k => {
@@ -226,6 +237,7 @@ function statistikFuer(einsaetzeMap, gesetztMap, quotenMap) {
         : -einsatz;
       return { datum: k.datum, anstoss: (k.beine[0] && k.beine[0].anstoss) || "", status: k.status, bilanz };
     })
+    .concat(eigeneEntschieden)
     .sort((a, b) => (a.datum + a.anstoss).localeCompare(b.datum + b.anstoss));
   let konto = start, ausgezahlt = 0;
   for (const t of entschieden) {
@@ -255,7 +267,7 @@ async function ladeAdmin() {
   meldung.textContent = (data || []).length + " registrierte Nutzer gefunden.";
   inhalt.innerHTML = (data || []).map(row => {
     const d = row.data || {};
-    const st = statistikFuer(d.einsaetze || {}, d.gesetzt || {}, d.quoten || {});
+    const st = statistikFuer(d.einsaetze || {}, d.gesetzt || {}, d.quoten || {}, d.eigeneScheine || []);
     const email = d.nutzername
       ? d.nutzername + (d.email ? " (" + d.email + ")" : "")
       : (d.email || ("Nutzer " + String(row.user_id).slice(0, 8)));
@@ -440,6 +452,28 @@ function initKonto() {
     try { localStorage.setItem("wl-besten-inkognito", BESTEN_INKOGNITO ? "1" : "0"); } catch (err) { /* ignorieren */ }
     BESTEN_DATEN = null;
     cloudPush();
+  });
+  document.getElementById("btn-eigener").addEventListener("click", () => {
+    const meldung = document.getElementById("eig-meldung");
+    const name = document.getElementById("eig-name").value.trim();
+    const quote = parseFloat(String(document.getElementById("eig-quote").value).replace(",", "."));
+    const einsatz = parseFloat(String(document.getElementById("eig-einsatz").value).replace(",", "."));
+    if (!name) { meldung.textContent = "Bitte einen Namen oder die Spiele eintragen."; return; }
+    if (!(quote > 1)) { meldung.textContent = "Bitte eine Gesamtquote über 1,00 eintragen, z. B. 2,85."; return; }
+    if (!(einsatz > 0)) { meldung.textContent = "Bitte einen Einsatz über 0 € eintragen."; return; }
+    if (DATEN && einsatz > simuliereKonto().frei) { meldung.textContent = "Der Einsatz ist höher als dein freies Guthaben – das Konto darf nicht unter 0 fallen."; return; }
+    EIGENE_SCHEINE.push({
+      id: Date.now(),
+      datum: new Date().toLocaleDateString("en-CA"),
+      name, quote: Math.round(quote * 100) / 100, einsatz: Math.round(einsatz * 100) / 100,
+      status: "offen"
+    });
+    speichereEigeneScheine();
+    document.getElementById("eig-name").value = "";
+    document.getElementById("eig-quote").value = "";
+    document.getElementById("eig-einsatz").value = "";
+    meldung.textContent = "Eigener Schein eingetragen ✅ – nach dem Spiel oben auf „Gewonnen“ oder „Verloren“ stellen.";
+    if (DATEN) zeichneAlles();
   });
   document.getElementById("btn-nutzername").addEventListener("click", async () => {
     const feld = document.getElementById("nutzername-neu");
@@ -1120,6 +1154,19 @@ function speichereQuoten() {
   cloudPush();
 }
 
+// Eigene Scheine: Nutzer trägt selbst gespielte Scheine mit eigener
+// Gesamtquote und eigenem Einsatz ein – sie zählen voll in Statistik,
+// Verlauf und Bestenliste mit (echte Ergebnisse statt App-Schätzung).
+let EIGENE_SCHEINE = [];
+try { EIGENE_SCHEINE = JSON.parse(localStorage.getItem("wl-eigene-scheine") || "[]"); } catch (e) { EIGENE_SCHEINE = []; }
+function speichereEigeneScheine() {
+  try { localStorage.setItem("wl-eigene-scheine", JSON.stringify(EIGENE_SCHEINE)); } catch (e) { /* ignorieren */ }
+  cloudPush();
+}
+function eigenerAlsTipp(s) {
+  return { id: "E" + s.id, datum: s.datum, anstoss: s.datum + "T20:00:00", einsatz: s.einsatz, quote: s.quote, status: s.status, istEigener: true, eigener: s };
+}
+
 function kombiAlsTipp(k) {
   // Für Bilanz/Verlauf wird eine Kombi wie ein Tipp mit Gesamtquote behandelt.
   return {
@@ -1136,7 +1183,7 @@ function simuliereKonto() {
   const start = (DATEN.meta && DATEN.meta.startguthaben) || 50;
   const grenze = (DATEN.meta && DATEN.meta.auszahlGrenze) || 70;
   const kombisAlsTipps = (DATEN.kombis || []).filter(istGesetzt).map(kombiAlsTipp);
-  const entschieden = DATEN.tipps.concat(kombisAlsTipps)
+  const entschieden = DATEN.tipps.concat(kombisAlsTipps).concat(EIGENE_SCHEINE.map(eigenerAlsTipp))
     .filter(t => t.status === "gewonnen" || t.status === "verloren")
     .sort((a, b) => (a.datum + a.anstoss).localeCompare(b.datum + b.anstoss));
   let konto = start;
@@ -1160,7 +1207,8 @@ function simuliereKonto() {
   // damit die Summe der Empfehlungen nie das Guthaben übersteigt.
   const offeneEinsaetze =
     DATEN.tipps.filter(t => t.status === "offen").reduce((s, t) => s + t.einsatz, 0) +
-    (DATEN.kombis || []).filter(k => k.status === "offen" && istGesetzt(k)).reduce((s, k) => s + einsatzVon(k), 0);
+    (DATEN.kombis || []).filter(k => k.status === "offen" && istGesetzt(k)).reduce((s, k) => s + einsatzVon(k), 0) +
+    EIGENE_SCHEINE.filter(s => s.status === "offen").reduce((s, x) => s + x.einsatz, 0);
   return {
     start, grenze, guthaben: konto, ausgezahlt, auszahlungen, verlauf,
     reingewinn,
@@ -1269,6 +1317,22 @@ function karteKombi(k, modus) {
 
 function karteVerlauf(t) {
   const bilanz = tippBilanz(t);
+  if (t.istEigener) {
+    const s = t.eigener;
+    return `
+  <article class="karte">
+    <div class="karte-kopf">
+      <span class="liga">✍️ Eigener Schein · ${new Date(t.datum + "T00:00:00").toLocaleDateString("de-DE")}</span>
+      <span class="abzeichen status-${t.status}">${t.status === "gewonnen" ? "✓ Gewonnen" : "✗ Verloren"}</span>
+    </div>
+    <div class="teams">${s.name}</div>
+    <div class="kennzahlen-zeile">
+      <div class="kz"><span class="wert">${quoteFormat(t.quote)}</span><span class="name">Gesamtquote (deine)</span></div>
+      <div class="kz"><span class="wert">${euro(t.einsatz)}</span><span class="name">Einsatz</span></div>
+      <div class="kz"><span class="wert ${bilanz >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(bilanz)}</span><span class="name">Bilanz</span></div>
+    </div>
+  </article>`;
+  }
   if (t.istKombi) {
     const k = t.kombi;
     return `
@@ -1492,9 +1556,10 @@ function zeichneAlles() {
   document.getElementById("scheine-leer").hidden = meineScheine.length > 0;
   document.getElementById("scheine-karten").innerHTML = meineScheine.map(k => karteKombi(k, "scheine")).join("");
   document.getElementById("scheine-karten").onclick = begruendungUmschalten;
+  zeichneEigene();
 
   // Tab Verlauf
-  const vergangene = DATEN.tipps.concat((DATEN.kombis || []).filter(istGesetzt).map(kombiAlsTipp))
+  const vergangene = DATEN.tipps.concat((DATEN.kombis || []).filter(istGesetzt).map(kombiAlsTipp)).concat(EIGENE_SCHEINE.map(eigenerAlsTipp))
     .filter(t => t.status === "gewonnen" || t.status === "verloren")
     .sort((a, b) => b.datum.localeCompare(a.datum));
   document.getElementById("verlauf-leer").hidden = vergangene.length > 0;
@@ -1565,6 +1630,49 @@ document.getElementById("scheine-karten").addEventListener("click", (e) => {
   if (!btn) return;
   delete GESETZT[btn.dataset.kombiSchluessel];
   speichereGesetzt();
+  if (DATEN) zeichneAlles();
+});
+
+// Eigene Scheine des Nutzers anzeigen (mit Status-Knöpfen).
+function zeichneEigene() {
+  const box = document.getElementById("eigene-liste");
+  if (!box) return;
+  box.innerHTML = EIGENE_SCHEINE.map(s => {
+    const ausz = auszahlungNachGebuehr(s.einsatz, s.quote);
+    const statusTxt = s.status === "gewonnen" ? "✓ Gewonnen" : s.status === "verloren" ? "✗ Verloren" : "• Offen";
+    return `
+  <article class="karte">
+    <div class="karte-kopf">
+      <span class="liga">✍️ Eigener Schein · ${new Date(s.datum + "T00:00:00").toLocaleDateString("de-DE")}</span>
+      <span class="abzeichen status-${s.status}">${statusTxt}</span>
+    </div>
+    <div class="teams">${s.name}</div>
+    <div class="kennzahlen-zeile">
+      <div class="kz"><span class="wert">${quoteFormat(s.quote)}</span><span class="name">Gesamtquote (deine)</span></div>
+      <div class="kz"><span class="wert">${euro(s.einsatz)}</span><span class="name">Einsatz</span></div>
+      <div class="kz"><span class="wert">${euro(ausz)}</span><span class="name">Auszahlung bei Gewinn (nach Gebühr)</span></div>
+    </div>
+    <div class="betano-zeile">
+      <button type="button" class="eig-btn gut" data-eig-aktion="gewonnen" data-eig-id="${s.id}">✓ Gewonnen</button>
+      <button type="button" class="eig-btn" data-eig-aktion="verloren" data-eig-id="${s.id}">✗ Verloren</button>
+      ${s.status !== "offen" ? `<button type="button" class="eig-btn" data-eig-aktion="offen" data-eig-id="${s.id}">↩ Offen</button>` : ""}
+      <button type="button" class="eig-btn" data-eig-aktion="loeschen" data-eig-id="${s.id}">🗑 Löschen</button>
+    </div>
+  </article>`;
+  }).join("");
+}
+document.getElementById("eigene-liste").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-eig-aktion]");
+  if (!btn) return;
+  const s = EIGENE_SCHEINE.find(x => String(x.id) === btn.dataset.eigId);
+  if (!s) return;
+  if (btn.dataset.eigAktion === "loeschen") {
+    if (!confirm("Eigenen Schein „" + s.name + "“ wirklich löschen?")) return;
+    EIGENE_SCHEINE = EIGENE_SCHEINE.filter(x => x.id !== s.id);
+  } else {
+    s.status = btn.dataset.eigAktion;
+  }
+  speichereEigeneScheine();
   if (DATEN) zeichneAlles();
 });
 

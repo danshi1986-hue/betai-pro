@@ -419,3 +419,11 @@ body.passwort-modus #login-schirm { display: block; }
 }
 .besten-filter button.aktiv { background: var(--akzent); color: #06280f; font-weight: 700; border-color: var(--akzent); }
 .inkognito-zeile { display: flex; gap: .5rem; align-items: flex-start; margin-top: .6rem; font-size: .92rem; }
+
+/* Eigene Scheine: Status-Knöpfe */
+.eig-btn {
+  background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand);
+  padding: .5rem .8rem; border-radius: .6rem; font-size: .9rem; cursor: pointer;
+}
+.eig-btn.gut { background: #16a34a; color: #fff; border: none; font-weight: 700; }
+#eig-name { width: 100%; box-sizing: border-box; margin-bottom: .5rem; }
