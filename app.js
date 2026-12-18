@@ -8,45 +8,13 @@ let DATEN = null;
 let filterSport = "Alle";
 const FALLBACK = {
   "meta": {
-    "app": "BetAI Pro",
+    "app": "Chanti's Wettlounge",
     "hinweis": "Beispieldaten. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
     "stand": "2026-12-18",
     "startguthaben": 50,
     "auszahlGrenze": 70
   },
   "tipps": [
-    {
-      "anstoss": "2026-12-17T19:00:00",
-      "begruendung": "Sinner dominiert auf Indoor-Hartplatz mit starkem Return-Spiel und gewann die letzten drei direkten Duelle gegen Medvedev. Die KI sieht ihn in Aufschlag- und Return-Werten klar vorn.",
-      "datum": "2026-12-17",
-      "einsatz": 25,
-      "ergebnis": "2:0 Sätze",
-      "gast": "Daniil Medvedev",
-      "heim": "Jannik Sinner",
-      "id": 1,
-      "liga": "ATP Indoor Series",
-      "quote": 1.55,
-      "sportart": "Tennis",
-      "status": "gewonnen",
-      "tipp": "Sieg Jannik Sinner",
-      "wahrscheinlichkeit": 66
-    },
-    {
-      "anstoss": "2026-12-16T21:00:00",
-      "begruendung": "Zwei offensivstarke Teams mit hoher Torerwartung pro Spiel. Gegenrisiko: taktische Vorsicht im Spitzenspiel, was sich am Ende auch gezeigt hat.",
-      "datum": "2026-12-16",
-      "einsatz": 20,
-      "ergebnis": "1:1 (2 Tore)",
-      "gast": "Manchester City",
-      "heim": "FC Arsenal",
-      "id": 2,
-      "liga": "Premier League",
-      "quote": 1.95,
-      "sportart": "Fußball",
-      "status": "verloren",
-      "tipp": "Über 2,5 Tore",
-      "wahrscheinlichkeit": 61
-    },
     {
       "anstoss": "2026-12-18T20:30:00",
       "begruendung": "Bayern stellt die stärkste Offensive der Liga und ist zu Hause seit Wochen ungeschlagen. Bremen fehlen mehrere Stammspieler in der Defensive, was die KI als klaren Vorteil für den Favoriten wertet.",
@@ -55,7 +23,7 @@ const FALLBACK = {
       "ergebnis": null,
       "gast": "Werder Bremen",
       "heim": "FC Bayern München",
-      "id": 3,
+      "id": 1,
       "liga": "Bundesliga",
       "quote": 1.36,
       "sportart": "Fußball",
@@ -71,7 +39,7 @@ const FALLBACK = {
       "ergebnis": null,
       "gast": "VfL Osnabrück",
       "heim": "1. FC Nürnberg",
-      "id": 4,
+      "id": 2,
       "liga": "2. Bundesliga",
       "quote": 1.31,
       "sportart": "Fußball",
@@ -83,37 +51,6 @@ const FALLBACK = {
   "kombis": [
     {
       "id": 1,
-      "datum": "2026-12-16",
-      "name": "Kombi vom 16.12.",
-      "einsatz": 10,
-      "begruendung": "Zwei Favoriten-/Tor-Tipps kombiniert. Die Kombi ist nur so stark wie ihr schwächstes Bein – das Arsenal-Torbein ist gerissen, damit war die ganze Kombi verloren.",
-      "status": "verloren",
-      "ergebnis": "Arsenal – Man City nur 1:1, Bein 1 verloren",
-      "beine": [
-        {
-          "sportart": "Fußball",
-          "liga": "Premier League",
-          "spiel": "FC Arsenal – Manchester City",
-          "anstoss": "2026-12-16T21:00:00",
-          "tipp": "Über 2,5 Tore",
-          "wahrscheinlichkeit": 61,
-          "quote": 1.95,
-          "status": "verloren"
-        },
-        {
-          "sportart": "Tennis",
-          "liga": "ATP Indoor Series",
-          "spiel": "Jannik Sinner – Daniil Medvedev",
-          "anstoss": "2026-12-16T19:00:00",
-          "tipp": "Sieg Jannik Sinner",
-          "wahrscheinlichkeit": 66,
-          "quote": 1.55,
-          "status": "gewonnen"
-        }
-      ]
-    },
-    {
-      "id": 2,
       "datum": "2026-12-18",
       "name": "Tages-Kombi",
       "einsatz": 10,
@@ -154,7 +91,7 @@ const FALLBACK = {
       ]
     },
     {
-      "id": 3,
+      "id": 2,
       "datum": "2026-12-18",
       "name": "Tor-Kombi",
       "einsatz": 5,
