@@ -191,6 +191,8 @@ body.passwort-modus #login-schirm { display: block; }
 }
 .anim-text { font-size: 1.15rem; font-weight: 700; margin: 14px 0; }
 .anim-box .setzen-knopf { width: 100%; padding: 13px; font-size: 1.05rem; }
+#willkommen-overlay .anim-box { max-width: 420px; }
+#willkommen-video { max-height: 68vh; object-fit: contain; }
 
 .konto-box {
   background: var(--flaeche);

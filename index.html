@@ -108,10 +108,17 @@
 </nav>
 
 <footer class="fuss">
-  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 35</span></p>
+  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 36</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="willkommen-overlay" class="anim-overlay" hidden>
+  <div class="anim-box">
+    <video id="willkommen-video" playsinline preload="none" src="media/phoenix-willkommen.mp4"></video>
+    <p class="anim-text">Herzlich willkommen in der Wettlounge! 🎉</p>
+    <button id="willkommen-weiter" class="setzen-knopf" type="button">Los geht’s</button>
+  </div>
+</div>
 <div id="anim-overlay" class="anim-overlay" hidden>
   <div class="anim-box">
     <video id="anim-video" playsinline muted loop preload="none"></video>

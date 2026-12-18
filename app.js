@@ -31,6 +31,31 @@ function speichereGesetzt() {
   cloudPush();
 }
 
+// Willkommens-Animation: NUR nach Klick auf „Registrieren“ (nicht bei
+// „Anmelden“), und pro Konto nur ein einziges Mal.
+let WILLKOMMEN_GESEHEN = false;
+try { WILLKOMMEN_GESEHEN = localStorage.getItem("wl-willkommen") === "1"; } catch (e) { WILLKOMMEN_GESEHEN = false; }
+function speichereWillkommen() {
+  try { localStorage.setItem("wl-willkommen", WILLKOMMEN_GESEHEN ? "1" : ""); } catch (e) { /* ignorieren */ }
+  cloudPush();
+}
+function zeigeWillkommen() {
+  const overlay = document.getElementById("willkommen-overlay");
+  const video = document.getElementById("willkommen-video");
+  if (!overlay || !video) return;
+  overlay.hidden = false;
+  video.currentTime = 0;
+  video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+}
+document.getElementById("willkommen-weiter").addEventListener("click", () => {
+  const overlay = document.getElementById("willkommen-overlay");
+  const video = document.getElementById("willkommen-video");
+  if (video) video.pause();
+  if (overlay) overlay.hidden = true;
+  WILLKOMMEN_GESEHEN = true;
+  speichereWillkommen();
+});
+
 // Phönix-Tagesanimation: Erscheint nach dem Login, sobald ALLE Scheine eines
 // Spieltags ausgewertet sind – Geld-Phönix bei Plus, Stein-Phönix bei Minus.
 // Pro Spieltag nur einmal (Datum wird gemerkt).
@@ -98,7 +123,7 @@ function cloudPush() {
     try {
       const { error } = await SB.from("user_state").upsert({
         user_id: SB_USER.id,
-        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN },
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN },
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
@@ -119,6 +144,10 @@ async function ladeCloud() {
       if (cloud.animGesehen && !ANIM_GESEHEN) {
         ANIM_GESEHEN = cloud.animGesehen;
         try { localStorage.setItem("wl-anim-gesehen", ANIM_GESEHEN); } catch (e) {}
+      }
+      if (cloud.willkommenGesehen && !WILLKOMMEN_GESEHEN) {
+        WILLKOMMEN_GESEHEN = true;
+        try { localStorage.setItem("wl-willkommen", "1"); } catch (e) {}
       }
       try { localStorage.setItem("wl-einsaetze", JSON.stringify(MEINE_EINSAETZE)); } catch (e) {}
       try { localStorage.setItem("wl-gesetzt", JSON.stringify(GESETZT)); } catch (e) {}
@@ -195,6 +224,8 @@ function initKonto() {
     kontoMeldung("Konto wird erstellt …");
     const { error } = await SB.auth.signUp({ email, password: pw });
     kontoMeldung(error ? "Registrierung fehlgeschlagen: " + fehlermeldung(error) : "Konto erstellt – du bist angemeldet. ✅");
+    // Willkommens-Animation nur hier: nach Registrieren, nie nach Anmelden, nur einmal pro Konto.
+    if (!error && !WILLKOMMEN_GESEHEN) zeigeWillkommen();
   });
   document.getElementById("btn-logout").addEventListener("click", async () => {
     await SB.auth.signOut();
