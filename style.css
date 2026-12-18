@@ -137,6 +137,28 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
 
 .fuss { max-width: 640px; margin: 0 auto; padding: 10px 16px 0; color: var(--gedaempft); font-size: 0.82rem; }
 
+.einsatz-feld {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: var(--gedaempft);
+}
+.einsatz-input {
+  width: 76px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--rand);
+  background: var(--flaeche-2);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+.einsatz-hinweis { flex-basis: 100%; font-size: 0.8rem; }
+
 .budget-zeile {
   color: var(--gedaempft);
   font-size: 0.92rem;

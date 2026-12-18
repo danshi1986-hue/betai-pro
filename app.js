@@ -6,6 +6,20 @@
 // dann greift der Fallback mit denselben Beispieldaten.
 let DATEN = null;
 let filterSport = "Alle";
+
+// Eigene Einsätze: Standard ist der empfohlene Einsatz. Chanti kann pro Kombi
+// seinen tatsächlich genommenen Einsatz eintragen (lokal im Browser
+// gespeichert); dieser wird virtuell abgezogen und für die Bilanz genutzt.
+let MEINE_EINSAETZE = {};
+try { MEINE_EINSAETZE = JSON.parse(localStorage.getItem("wl-einsaetze") || "{}"); } catch (e) { MEINE_EINSAETZE = {}; }
+function einsatzSchluessel(kombi) { return kombi.datum + "#" + kombi.id; }
+function einsatzVon(kombi) {
+  const v = MEINE_EINSAETZE[einsatzSchluessel(kombi)];
+  return (typeof v === "number" && v > 0) ? v : kombi.einsatz;
+}
+function speichereEinsaetze() {
+  try { localStorage.setItem("wl-einsaetze", JSON.stringify(MEINE_EINSAETZE)); } catch (e) { /* ignorieren */ }
+}
 const FALLBACK = {
   "meta": {
     "app": "Chanti's Wettlounge",
@@ -294,7 +308,7 @@ function kombiAlsTipp(k) {
   // Für Bilanz/Verlauf wird eine Kombi wie ein Tipp mit Gesamtquote behandelt.
   return {
     id: "K" + k.id, datum: k.datum, anstoss: k.beine[0].anstoss,
-    einsatz: k.einsatz, quote: kombiGesamtquote(k), status: k.status, istKombi: true, kombi: k
+    einsatz: einsatzVon(k), quote: kombiGesamtquote(k), status: k.status, istKombi: true, kombi: k
   };
 }
 
@@ -330,7 +344,7 @@ function simuliereKonto() {
   // damit die Summe der Empfehlungen nie das Guthaben übersteigt.
   const offeneEinsaetze =
     DATEN.tipps.filter(t => t.status === "offen").reduce((s, t) => s + t.einsatz, 0) +
-    (DATEN.kombis || []).filter(k => k.status === "offen").reduce((s, k) => s + k.einsatz, 0);
+    (DATEN.kombis || []).filter(k => k.status === "offen").reduce((s, k) => s + einsatzVon(k), 0);
   return {
     start, grenze, guthaben: konto, ausgezahlt, auszahlungen, verlauf,
     reingewinn,
@@ -397,6 +411,11 @@ function karteKombi(k) {
         <div class="kz"><span class="wert">${chance.toFixed(1).replace(".", ",")} %</span><span class="name">Kombi-Chance (Schätzung)</span></div>
         <div class="kz"><span class="wert">${euro(k.einsatz)}</span><span class="name">Empf. Einsatz</span></div>
       </div>
+      <label class="einsatz-feld">Mein Einsatz:
+        <input type="number" class="einsatz-input" min="1" step="1" inputmode="numeric"
+               value="${einsatzVon(k)}" data-kombi-schluessel="${einsatzSchluessel(k)}" data-kombi-id="${k.id}"> €
+        <span class="einsatz-hinweis">${einsatzVon(k) !== k.einsatz ? "von dir geändert – wird virtuell abgezogen" : "Standard: empfohlener Einsatz – wird virtuell abgezogen"}</span>
+      </label>
       <div class="balken" aria-hidden="true"><div style="width:${Math.min(100, chance).toFixed(0)}%"></div></div>
     </div>
     <button type="button" class="begruendung-toggle" aria-expanded="false">Begründung anzeigen ▾</button>
@@ -543,6 +562,25 @@ function zeichneAlles() {
 }
 
 // Sport-Filter im Heute-Tab
+// Eigener Einsatz pro Kombi: wird gespeichert, virtuell abgezogen und durch
+// eine Schutz-Regel begrenzt – die offenen Einsätze dürfen das Guthaben nie
+// übersteigen, damit das verfügbare Geld nicht unter 0 fällt.
+document.getElementById("kombi-karten").addEventListener("change", (e) => {
+  const inp = e.target.closest(".einsatz-input");
+  if (!inp || !DATEN) return;
+  const kombi = (DATEN.kombis || []).find(k => einsatzSchluessel(k) === inp.dataset.kombiSchluessel);
+  if (!kombi) return;
+  let wert = parseFloat(String(inp.value).replace(",", "."));
+  if (isNaN(wert) || wert < 1) wert = kombi.einsatz;
+  const sim = simuliereKonto();
+  const andereOffene = sim.offeneEinsaetze - einsatzVon(kombi);
+  const maxErlaubt = Math.max(1, Math.floor(sim.guthaben - andereOffene));
+  if (wert > maxErlaubt) wert = maxErlaubt;
+  MEINE_EINSAETZE[einsatzSchluessel(kombi)] = wert;
+  speichereEinsaetze();
+  zeichneAlles();
+});
+
 document.getElementById("sport-filter").addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-sport]");
   if (!btn) return;
