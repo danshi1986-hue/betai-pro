@@ -217,7 +217,7 @@ const FALLBACK = {
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 10,
+      "einsatz": 12,
       "ergebnis": null,
       "id": 2,
       "name": "Tor-Kombi",
@@ -258,7 +258,7 @@ const FALLBACK = {
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 10,
+      "einsatz": 9,
       "ergebnis": null,
       "id": 3,
       "name": "Favoriten-Kombi",
@@ -360,7 +360,7 @@ const FALLBACK = {
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 10,
+      "einsatz": 9,
       "ergebnis": null,
       "id": 5,
       "name": "Mix-Kombi",
