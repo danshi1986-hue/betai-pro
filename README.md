@@ -1,4 +1,4 @@
-# BetAI Pro (PWA)
+# Chanti's Wettlounge (PWA)
 
 Mobilfreundliche Progressive Web App im Dark Mode mit unterer Navigation
 (Heute · Statistik · Verlauf). Alle Daten kommen aus der `predictions.json`.

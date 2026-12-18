@@ -1,6 +1,6 @@
 "use strict";
 
-// BetAI Pro – lädt alle Daten aus predictions.json.
+// Chanti's Wettlounge – lädt alle Daten aus predictions.json.
 // Über einen Server (http/https) wird die echte Datei geladen. Beim direkten
 // Öffnen per file:// blockiert der Browser fetch() auf lokale Dateien,
 // dann greift der Fallback mit denselben Beispieldaten.
