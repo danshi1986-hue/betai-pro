@@ -5,7 +5,6 @@
 // Öffnen per file:// blockiert der Browser fetch() auf lokale Dateien,
 // dann greift der Fallback mit denselben Beispieldaten.
 let DATEN = null;
-let filterSport = "Alle";
 
 // Eigene Einsätze: Standard ist der empfohlene Einsatz. Chanti kann pro Kombi
 // seinen tatsächlich genommenen Einsatz eintragen (lokal im Browser
@@ -790,8 +789,7 @@ function zeichneAlles() {
   // Kombis von heute (Sport-Filter: Kombi zählt, wenn ein Bein passt).
   // Gesetzte Kombis sind hier raus – sie stehen unter „Meine Scheine“.
   const kombisHeute = (DATEN.kombis || []).filter(k =>
-    k.datum === heute && k.status === "offen" && !istGesetzt(k) &&
-    (filterSport === "Alle" || k.beine.some(b => b.sportart === filterSport)));
+    k.datum === heute && k.status === "offen" && !istGesetzt(k));
   document.getElementById("kombi-leer").hidden = kombisHeute.length > 0;
   document.getElementById("kombi-karten").innerHTML = kombisHeute.map(k => karteKombi(k, "heute")).join("");
   document.getElementById("kombi-karten").onclick = begruendungUmschalten;
@@ -856,15 +854,6 @@ document.getElementById("scheine-karten").addEventListener("click", (e) => {
   if (!btn) return;
   delete GESETZT[btn.dataset.kombiSchluessel];
   speichereGesetzt();
-  if (DATEN) zeichneAlles();
-});
-
-document.getElementById("sport-filter").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-sport]");
-  if (!btn) return;
-  filterSport = btn.dataset.sport;
-  document.querySelectorAll("#sport-filter button").forEach(b =>
-    b.classList.toggle("aktiv", b === btn));
   if (DATEN) zeichneAlles();
 });
 
