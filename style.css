@@ -149,6 +149,7 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
 body:not(.eingeloggt) .tab,
 body:not(.eingeloggt) .unten-nav { display: none !important; }
 body.eingeloggt #login-schirm { display: none; }
+body.passwort-modus #login-schirm { display: block; }
 #login-schirm { max-width: 640px; margin: 18px auto; }
 
 .szenarien { display: grid; gap: 8px; margin-bottom: 8px; }
@@ -225,6 +226,18 @@ body.eingeloggt #login-schirm { display: none; }
 }
 .konto-btn.sekundaer { background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand); }
 .konto-meldung { min-height: 1.2em; font-size: 0.9rem; color: var(--gelb); }
+.link-knopf {
+  background: none;
+  border: none;
+  color: var(--blau);
+  font-size: 0.92rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 0;
+  display: block;
+  margin: 4px auto 0;
+}
+#neues-passwort-box { margin-top: 10px; }
 
 .setzen-btn {
   flex-shrink: 0;

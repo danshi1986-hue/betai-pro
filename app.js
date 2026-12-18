@@ -172,6 +172,32 @@ function initKonto() {
     SB_USER = null;
     kontoUI();
   });
+  document.getElementById("btn-passwort-vergessen").addEventListener("click", async () => {
+    const email = document.getElementById("login-email").value.trim();
+    if (!email) { kontoMeldung("Bitte oben deine E-Mail-Adresse eingeben, dann hier tippen."); return; }
+    kontoMeldung("E-Mail zum Zurücksetzen wird geschickt …");
+    const { error } = await SB.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
+    kontoMeldung(error
+      ? "Zurücksetzen fehlgeschlagen: " + fehlermeldung(error)
+      : "E-Mail ist unterwegs. Öffne den Link in der E-Mail auf diesem Gerät – danach kannst du hier ein neues Passwort setzen.");
+  });
+  document.getElementById("btn-passwort-speichern").addEventListener("click", async () => {
+    const pw = document.getElementById("neues-passwort").value;
+    if (!pw || pw.length < 6) { kontoMeldung("Das neue Passwort braucht mindestens 6 Zeichen."); return; }
+    const { error } = await SB.auth.updateUser({ password: pw });
+    if (error) { kontoMeldung("Speichern fehlgeschlagen: " + fehlermeldung(error)); return; }
+    document.getElementById("neues-passwort-box").hidden = true;
+    document.body.classList.remove("passwort-modus");
+    kontoMeldung("Neues Passwort gespeichert – du bist angemeldet. ✅");
+  });
+  SB.auth.onAuthStateChange((ereignis) => {
+    if (ereignis === "PASSWORD_RECOVERY") {
+      document.body.classList.add("passwort-modus");
+      const box = document.getElementById("neues-passwort-box");
+      if (box) box.hidden = false;
+      kontoMeldung("Bitte setze jetzt dein neues Passwort.");
+    }
+  });
 }
 // Auszahlung nach Abzug der 5,3 % Gebühr auf die gesamte Auszahlung
 // und möglicher Gewinn nach Gebühr und Einsatz.
