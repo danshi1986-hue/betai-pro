@@ -70,11 +70,19 @@
         },
         {
           "anstoss": "2026-12-18T21:00:00",
+          "ergebnis": "2:0",
           "liga": "Championship",
           "quote": 1.26,
+          "quoteSchluss": 1.22,
+          "quoteVerlauf": [
+            {
+              "quote": 1.22,
+              "zeit": "2026-12-19T00:11:48+01:00"
+            }
+          ],
           "spiel": "West Bromwich Albion – Sheffield United",
           "sportart": "Fußball",
-          "status": "offen",
+          "status": "gewonnen",
           "tipp": "Doppelte Chance 1X: West Bromwich oder Unentschieden",
           "wahrscheinlichkeit": 76
         },
