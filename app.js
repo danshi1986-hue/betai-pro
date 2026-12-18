@@ -14,88 +14,7 @@ const FALLBACK = {
     "stand": "2026-12-18",
     "startguthaben": 50
   },
-  "tipps": [
-    {
-      "anstoss": "2026-12-18T20:30:00",
-      "begruendung": "Bayern ist klarer Favorit: In den letzten 8 direkten Duellen 7 Bayern-Siege, dazu Heimspiel. Ehrlich dazu: Bayern fehlen laut FotMob u. a. Kane, Musiala und Neuer (verletzt) sowie Kimmich (gesperrt), und in der Tabelle steht Bayern nur auf Platz 4 - deshalb kein hoeherer Einsatz und Wahrscheinlichkeit bei 74 % belassen.",
-      "datum": "2026-12-18",
-      "einsatz": 5,
-      "ergebnis": null,
-      "gast": "Werder Bremen",
-      "heim": "FC Bayern München",
-      "id": 1,
-      "liga": "Bundesliga",
-      "quote": 1.36,
-      "sportart": "Fußball",
-      "status": "offen",
-      "tipp": "Sieg FC Bayern München",
-      "wahrscheinlichkeit": 74
-    },
-    {
-      "anstoss": "2026-12-18T18:30:00",
-      "begruendung": "Nürnberg ist heimstark und hat die bessere Formkurve der letzten Spiele. Die Draw-No-Bet-Variante sichert den Einsatz bei einem Unentschieden ab, daher der kleinere empfohlene Einsatz.",
-      "datum": "2026-12-18",
-      "einsatz": 5,
-      "ergebnis": null,
-      "gast": "VfL Osnabrück",
-      "heim": "1. FC Nürnberg",
-      "id": 2,
-      "liga": "2. Bundesliga",
-      "quote": 1.31,
-      "sportart": "Fußball",
-      "status": "offen",
-      "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
-      "wahrscheinlichkeit": 68
-    },
-    {
-      "anstoss": "2026-12-18T20:45:00",
-      "begruendung": "Inter ist bei Lecce der klare Favorit: Mehrere Modelle sehen Inter bei 70-76 % Siegchance, Lecce nur bei ca. 10 %. Erwartetes Ergebnis laut Modellen 0:2 oder 0:3 fuer Inter. Kleine Quote, dafuer die hoechste Einzel-Wahrscheinlichkeit des Tages - trotzdem keine Garantie.",
-      "datum": "2026-12-18",
-      "einsatz": 5,
-      "ergebnis": null,
-      "gast": "Inter Mailand",
-      "heim": "US Lecce",
-      "id": 3,
-      "liga": "Serie A",
-      "quote": 1.3,
-      "sportart": "Fußball",
-      "status": "offen",
-      "tipp": "Sieg Inter Mailand",
-      "wahrscheinlichkeit": 74
-    },
-    {
-      "anstoss": "2026-12-18T18:00:00",
-      "begruendung": "Fenerbahce ist auswaerts Favorit (Siegchance je nach Modell 55-67 %), mit der Doppelten Chance X2 ist auch das Unentschieden abgedeckt (zusammen ca. 79-87 %). Sehr kleine Quote als Sicherheits-Baustein, Erwartungswert dadurch eher negativ - ehrlich als Absicherung gedacht, nicht als Value-Tipp.",
-      "datum": "2026-12-18",
-      "einsatz": 5,
-      "ergebnis": null,
-      "gast": "Fenerbahçe",
-      "heim": "Kasımpaşa",
-      "id": 4,
-      "liga": "Süper Lig",
-      "quote": 1.12,
-      "sportart": "Fußball",
-      "status": "offen",
-      "tipp": "Doppelte Chance X2: Fenerbahçe oder Unentschieden",
-      "wahrscheinlichkeit": 82
-    },
-    {
-      "anstoss": "2026-12-18T18:30:00",
-      "begruendung": "Frankfurt ist Dritter mit 26 Punkten, Freiburg Achter mit 13 Punkten. Modelle sehen Frankfurt bei ca. 72 % Siegchance, erwartete Tore ca. 2,5 zu 0,8. Das letzte direkte Duell im Februar 2026 gewann Frankfurt 3:0.",
-      "datum": "2026-12-18",
-      "einsatz": 5,
-      "ergebnis": null,
-      "gast": "SC Freiburg (Frauen)",
-      "heim": "Eintracht Frankfurt (Frauen)",
-      "id": 5,
-      "liga": "Frauen-Bundesliga",
-      "quote": 1.3,
-      "sportart": "Fußball",
-      "status": "offen",
-      "tipp": "Sieg Eintracht Frankfurt (Frauen)",
-      "wahrscheinlichkeit": 72
-    }
-  ],
+  "tipps": [],
   "kombis": [
     {
       "begruendung": "Drei Favoriten-Beine, Gesamtquote ca. 2,55. Korrektur gegenueber der alten Version: Das frueher eingetragene Tennis-Bein Alcaraz - de Minaur findet heute nach Pruefung gar nicht statt (naechstes Duell erst Ende Dezember) und wurde durch Inter ersetzt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 33 %.",
@@ -554,16 +473,12 @@ function zeichneAlles() {
   // Kopf-Chip
   document.getElementById("chip-guthaben").textContent = euro(sim.guthaben);
 
-  // Tab Heute (mit Sport-Filter)
-  const heutige = DATEN.tipps.filter(t =>
-    t.datum === heute && (filterSport === "Alle" || t.sportart === filterSport));
+  // Tab Heute – nur Kombis (Einzelwetten wurden auf Chanties Wunsch entfernt)
   document.getElementById("heute-datum").textContent =
     "(" + new Date().toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "2-digit" }) + ")";
-  document.getElementById("heute-leer").hidden = heutige.length > 0;
-  document.getElementById("heute-karten").innerHTML = heutige.map(karteHeute).join("");
 
-  // Begründung auf-/zuklappen (Event-Delegation)
-  document.getElementById("heute-karten").onclick = (e) => {
+  // Begründung auf-/zuklappen (Event-Delegation für die Kombi-Karten)
+  const begruendungUmschalten = (e) => {
     const btn = e.target.closest(".begruendung-toggle");
     if (!btn) return;
     const text = btn.nextElementSibling;
@@ -617,7 +532,7 @@ function zeichneAlles() {
     (filterSport === "Alle" || k.beine.some(b => b.sportart === filterSport)));
   document.getElementById("kombi-leer").hidden = kombisHeute.length > 0;
   document.getElementById("kombi-karten").innerHTML = kombisHeute.map(karteKombi).join("");
-  document.getElementById("kombi-karten").onclick = document.getElementById("heute-karten").onclick;
+  document.getElementById("kombi-karten").onclick = begruendungUmschalten;
 
   // Tab Verlauf
   const vergangene = DATEN.tipps.concat((DATEN.kombis || []).map(kombiAlsTipp))
