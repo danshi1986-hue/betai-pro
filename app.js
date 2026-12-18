@@ -619,8 +619,12 @@ function zeichneAlles() {
   const heute = new Date().toLocaleDateString("en-CA");
   const sim = simuliereKonto();
 
-  // Kopf-Chip
-  document.getElementById("chip-guthaben").textContent = euro(sim.guthaben);
+  // Kopf-Chip oben rechts: zeigt das frei verfügbare Guthaben – sobald ein
+  // Schein gesetzt wird, zieht der Chip den Einsatz sofort ab.
+  document.getElementById("chip-guthaben").textContent = euro(sim.frei);
+  document.querySelector(".guthaben-chip").title =
+    "Frei verfügbar: " + euro(sim.frei) + " (Guthaben " + euro(sim.guthaben) +
+    ", davon in gesetzten Scheinen gebunden: " + euro(sim.offeneEinsaetze) + ")";
 
   // Tab Heute – nur Kombis (Einzelwetten wurden auf Chanties Wunsch entfernt)
   document.getElementById("heute-datum").textContent =
