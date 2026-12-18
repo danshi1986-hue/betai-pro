@@ -513,7 +513,7 @@ function karteKombi(k, modus) {
     <li>
       <span class="bein-status ${b.status}">${b.status === "gewonnen" ? "✓" : b.status === "verloren" ? "✗" : "•"}</span>
       <span class="bein-spiel">${b.spiel}</span>
-      <span class="bein-meta">${b.sportart} · ${b.liga} · ${formatAnstoss(b.anstoss)}<br>Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)} · ${b.wahrscheinlichkeit} %</span>
+      <span class="bein-meta">${b.sportart} · ${b.liga} · ${formatAnstoss(b.anstoss)}<br>Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)} · ${b.wahrscheinlichkeit} %${b.ergebnis ? "<br>Ergebnis: " + b.ergebnis : ""}</span>
     </li>`).join("");
   return `
   <article class="karte">
