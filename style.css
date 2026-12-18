@@ -144,6 +144,12 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
   margin-top: 10px;
 }
 .einsatz-zeile .einsatz-feld { flex: 1; margin-top: 0; }
+/* Login-Sperre: Ohne Anmeldung sind Tabs und Navigation versteckt */
+body:not(.eingeloggt) .tab,
+body:not(.eingeloggt) .unten-nav { display: none !important; }
+body.eingeloggt #login-schirm { display: none; }
+#login-schirm { max-width: 640px; margin: 18px auto; }
+
 .konto-box {
   background: var(--flaeche);
   border: 1px solid var(--rand);

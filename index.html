@@ -18,6 +18,19 @@
 </header>
 
 <main>
+  <!-- Anmeldung erforderlich: Ohne Login ist die App gesperrt -->
+  <section id="login-schirm" class="konto-box">
+    <h3>🔐 Anmeldung erforderlich</h3>
+    <p class="zaehler">Die Wettlounge funktioniert nur mit Anmeldung. Melde dich an oder registriere dich – deine gesetzten Scheine und Einsätze werden in deinem Konto gespeichert und sind auf allen deinen Geräten gleich.</p>
+    <input id="login-email" type="email" placeholder="E-Mail" autocomplete="email">
+    <input id="login-passwort" type="password" placeholder="Passwort (mind. 6 Zeichen)" autocomplete="current-password">
+    <div class="konto-buttons">
+      <button type="button" id="btn-login2" class="konto-btn">Anmelden</button>
+      <button type="button" id="btn-register2" class="konto-btn sekundaer">Registrieren</button>
+    </div>
+    <p id="login-meldung" class="konto-meldung"></p>
+  </section>
+
   <!-- Tab: Heute -->
   <section id="tab-heute" class="tab aktiv">
     <h2>Heutige Kombi-Wetten <span id="heute-datum" class="zaehler"></span></h2>
@@ -35,18 +48,7 @@
   <!-- Tab: Meine Scheine -->
   <section id="tab-scheine" class="tab" hidden>
     <div id="konto-box" class="konto-box">
-      <div id="konto-login">
-        <h3>🔐 Konto</h3>
-        <p class="zaehler">Melde dich an oder registriere dich, damit deine gesetzten Scheine und Einsätze auf allen deinen Geräten gleich sind.</p>
-        <input id="konto-email" type="email" placeholder="E-Mail" autocomplete="email">
-        <input id="konto-passwort" type="password" placeholder="Passwort" autocomplete="current-password">
-        <div class="konto-buttons">
-          <button type="button" id="btn-login" class="konto-btn">Anmelden</button>
-          <button type="button" id="btn-register" class="konto-btn sekundaer">Registrieren</button>
-        </div>
-        <p id="konto-meldung" class="konto-meldung"></p>
-      </div>
-      <div id="konto-aktiv" hidden>
+      <div id="konto-aktiv">
         <p>✅ Angemeldet als <strong id="konto-email-anzeige"></strong></p>
         <p class="zaehler" id="konto-sync">Synchronisierung aktiv – deine Scheine werden in deinem Konto gespeichert.</p>
         <button type="button" id="btn-logout" class="zurueck-btn">Abmelden</button>

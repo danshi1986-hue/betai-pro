@@ -41,7 +41,7 @@ const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 let SB = null, SB_USER = null, sbTimer = null;
 
 function syncText(t) { const el = document.getElementById("konto-sync"); if (el) el.textContent = t; }
-function kontoMeldung(t) { const el = document.getElementById("konto-meldung"); if (el) el.textContent = t; }
+function kontoMeldung(t) { const el = document.getElementById("login-meldung"); if (el) el.textContent = t; }
 function fehlermeldung(error) {
   const m = (error && error.message) || "";
   if (m.includes("Invalid login credentials")) return "E-Mail oder Passwort ist falsch.";
@@ -83,16 +83,11 @@ async function ladeCloud() {
   } catch (e) { /* lokal weiterarbeiten */ }
 }
 function kontoUI() {
-  const login = document.getElementById("konto-login");
-  const aktiv = document.getElementById("konto-aktiv");
-  if (!login || !aktiv) return;
+  // Login-Sperre: Inhalte und Navigation nur, wenn angemeldet.
+  document.body.classList.toggle("eingeloggt", !!SB_USER);
   if (SB_USER) {
-    login.hidden = true;
-    aktiv.hidden = false;
-    document.getElementById("konto-email-anzeige").textContent = SB_USER.email || "";
-  } else {
-    login.hidden = false;
-    aktiv.hidden = true;
+    const anzeige = document.getElementById("konto-email-anzeige");
+    if (anzeige) anzeige.textContent = SB_USER.email || "";
   }
 }
 function initKonto() {
@@ -111,17 +106,17 @@ function initKonto() {
     kontoUI();
     if (SB_USER) ladeCloud();
   });
-  document.getElementById("btn-login").addEventListener("click", async () => {
-    const email = document.getElementById("konto-email").value.trim();
-    const pw = document.getElementById("konto-passwort").value;
+  document.getElementById("btn-login2").addEventListener("click", async () => {
+    const email = document.getElementById("login-email").value.trim();
+    const pw = document.getElementById("login-passwort").value;
     if (!email || !pw) { kontoMeldung("Bitte E-Mail und Passwort eingeben."); return; }
     kontoMeldung("Anmeldung läuft …");
     const { error } = await SB.auth.signInWithPassword({ email, password: pw });
     kontoMeldung(error ? "Anmeldung fehlgeschlagen: " + fehlermeldung(error) : "");
   });
-  document.getElementById("btn-register").addEventListener("click", async () => {
-    const email = document.getElementById("konto-email").value.trim();
-    const pw = document.getElementById("konto-passwort").value;
+  document.getElementById("btn-register2").addEventListener("click", async () => {
+    const email = document.getElementById("login-email").value.trim();
+    const pw = document.getElementById("login-passwort").value;
     if (!email || !pw) { kontoMeldung("Bitte E-Mail und ein Passwort (mind. 6 Zeichen) eingeben."); return; }
     kontoMeldung("Konto wird erstellt …");
     const { error } = await SB.auth.signUp({ email, password: pw });
