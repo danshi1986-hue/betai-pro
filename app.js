@@ -123,7 +123,7 @@ function cloudPush() {
     try {
       const { error } = await SB.from("user_state").upsert({
         user_id: SB_USER.id,
-        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN },
+        data: { einsaetze: MEINE_EINSAETZE, gesetzt: GESETZT, animGesehen: ANIM_GESEHEN, willkommenGesehen: WILLKOMMEN_GESEHEN, email: SB_USER.email || null },
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
@@ -179,6 +179,77 @@ setInterval(async () => {
   }
 }, 30000);
 
+// Admin-Bereich: Nur das Admin-Konto (Chanti) sieht alle Nutzerdaten.
+// Die Datenbank gibt die fremden Zeilen auch nur an dieses Konto heraus.
+const ADMIN_EMAIL = "david.twartz@web.de";
+function istAdmin() {
+  return !!(SB_USER && (SB_USER.email || "").toLowerCase() === ADMIN_EMAIL);
+}
+function statistikFuer(einsaetzeMap, gesetztMap) {
+  const start = (DATEN.meta && DATEN.meta.startguthaben) || 50;
+  const grenze = (DATEN.meta && DATEN.meta.auszahlGrenze) || 70;
+  const key = k => k.datum + "#" + k.id;
+  const gesetzte = (DATEN.kombis || []).filter(k => gesetztMap[key(k)]);
+  const entschieden = gesetzte
+    .filter(k => k.status === "gewonnen" || k.status === "verloren")
+    .map(k => {
+      const einsatz = (einsaetzeMap[key(k)] != null ? einsaetzeMap[key(k)] : k.einsatz);
+      const bilanz = k.status === "gewonnen"
+        ? auszahlungNachGebuehr(einsatz, kombiGesamtquote(k)) - einsatz
+        : -einsatz;
+      return { datum: k.datum, anstoss: (k.beine[0] && k.beine[0].anstoss) || "", status: k.status, bilanz };
+    })
+    .sort((a, b) => (a.datum + a.anstoss).localeCompare(b.datum + b.anstoss));
+  let konto = start, ausgezahlt = 0;
+  for (const t of entschieden) {
+    konto += t.bilanz;
+    if (konto > grenze) { ausgezahlt += konto - start; konto = start; }
+  }
+  const offene = gesetzte.filter(k => k.status === "offen")
+    .reduce((s, k) => s + (einsaetzeMap[key(k)] != null ? einsaetzeMap[key(k)] : k.einsatz), 0);
+  return {
+    guthaben: konto, ausgezahlt, offene, frei: konto - offene,
+    gesetztAnzahl: gesetzte.length,
+    entschiedenAnzahl: entschieden.length,
+    gewonnenAnzahl: entschieden.filter(t => t.status === "gewonnen").length,
+    gesetzteScheine: gesetzte
+  };
+}
+async function ladeAdmin() {
+  const meldung = document.getElementById("admin-meldung");
+  const inhalt = document.getElementById("admin-inhalt");
+  if (!istAdmin() || !SB) return;
+  meldung.textContent = "Wird geladen …";
+  const { data, error } = await SB.from("user_state").select("user_id, data, updated_at").order("updated_at", { ascending: false });
+  if (error) { meldung.textContent = "Fehler beim Laden: " + fehlermeldung(error); return; }
+  meldung.textContent = (data || []).length + " registrierte Nutzer gefunden.";
+  inhalt.innerHTML = (data || []).map(row => {
+    const d = row.data || {};
+    const st = statistikFuer(d.einsaetze || {}, d.gesetzt || {});
+    const email = d.email || ("Nutzer " + String(row.user_id).slice(0, 8));
+    const scheine = st.gesetzteScheine.map(k => {
+      const key = k.datum + "#" + k.id;
+      const einsatz = (d.einsaetze || {})[key] != null ? (d.einsaetze || {})[key] : k.einsatz;
+      const statusTxt = k.status === "offen" ? "offen" : k.status === "gewonnen" ? "✓ gewonnen" : "✗ verloren";
+      return `<li><span class="bein-spiel">${k.name}</span> <span class="bein-meta">${k.datum} · Einsatz ${euro(einsatz)} · Quote ${quoteFormat(kombiGesamtquote(k))} · ${statusTxt}</span></li>`;
+    }).join("");
+    return `
+    <article class="karte">
+      <div class="karte-kopf"><span class="liga">👤 ${email}</span><span class="abzeichen ${st.guthaben >= 50 ? "value-ja" : "value-nein"}">${euro(st.guthaben)}</span></div>
+      <div class="tipp-box">
+        <div class="kennzahlen-zeile">
+          <div class="kz"><span class="wert">${st.gesetztAnzahl}</span><span class="name">Gesetzte Scheine</span></div>
+          <div class="kz"><span class="wert">${euro(st.offene)}</span><span class="name">Offen gebunden</span></div>
+          <div class="kz"><span class="wert">${st.gewonnenAnzahl}/${st.entschiedenAnzahl}</span><span class="name">Gewonnen / entschieden</span></div>
+          <div class="kz"><span class="wert">${euro(st.ausgezahlt)}</span><span class="name">Ausgezahlt</span></div>
+        </div>
+      </div>
+      ${scheine ? `<ul class="beine">${scheine}</ul>` : '<p class="zaehler">Noch keine Scheine gesetzt.</p>'}
+      <p class="zaehler">Zuletzt aktiv: ${new Date(row.updated_at).toLocaleString("de-DE")}</p>
+    </article>`;
+  }).join("");
+}
+
 function kontoUI() {
   // Login-Sperre: Inhalte und Navigation nur, wenn angemeldet.
   document.body.classList.toggle("eingeloggt", !!SB_USER);
@@ -186,6 +257,8 @@ function kontoUI() {
     const anzeige = document.getElementById("konto-email-anzeige");
     if (anzeige) anzeige.textContent = SB_USER.email || "";
   }
+  const navAdmin = document.getElementById("nav-admin");
+  if (navAdmin) navAdmin.hidden = !istAdmin();
 }
 function initKonto() {
   if (!window.supabase) {
@@ -1011,8 +1084,10 @@ document.querySelector(".unten-nav").addEventListener("click", (e) => {
     b.classList.toggle("aktiv", b === btn));
   document.querySelectorAll(".tab").forEach(sec =>
     sec.hidden = sec.id !== "tab-" + ziel);
+  if (ziel === "admin") ladeAdmin();
   window.scrollTo({ top: 0 });
 });
+document.getElementById("admin-aktualisieren").addEventListener("click", ladeAdmin);
 
 // Service Worker registrieren (PWA, Offline-Fähigkeit)
 if ("serviceWorker" in navigator) {

@@ -96,6 +96,13 @@
   </section>
 
   <!-- Tab: Verlauf -->
+  <section id="tab-admin" class="tab" hidden>
+    <h2>👑 Admin-Bereich</h2>
+    <p class="zaehler">Alle registrierten Nutzer, ihre gesetzten Scheine und Kontostände. Nur für dein Admin-Konto sichtbar.</p>
+    <button type="button" id="admin-aktualisieren" class="konto-btn">🔄 Aktualisieren</button>
+    <p id="admin-meldung" class="konto-meldung"></p>
+    <div id="admin-inhalt" class="karten"></div>
+  </section>
   <section id="tab-verlauf" class="tab" hidden>
     <h2>Verlauf</h2>
     <div id="verlauf-liste" class="karten"></div>
@@ -108,10 +115,11 @@
   <button type="button" data-tab="scheine"><span class="nav-icon">🧾</span>Meine Scheine</button>
   <button type="button" data-tab="statistik"><span class="nav-icon">📊</span>Statistik</button>
   <button type="button" data-tab="verlauf"><span class="nav-icon">🕘</span>Verlauf</button>
+  <button type="button" data-tab="admin" id="nav-admin" hidden><span class="nav-icon">👑</span>Admin</button>
 </nav>
 
 <footer class="fuss">
-  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 38</span></p>
+  <p>KI Analysedaten · Virtuelles Guthaben, selbst verantwortlich für echte Wetten · Keine Wettberatung, keine Gewinn-Garantie · Glücksspiel kann süchtig machen, Hilfe unter 0800 137 27 00. Ersteller David T. Leader Phönix · <span id="app-version">Version 39</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
