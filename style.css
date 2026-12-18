@@ -137,18 +137,25 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
 
 .fuss { max-width: 640px; margin: 0 auto; padding: 10px 16px 0; color: var(--gedaempft); font-size: 0.82rem; }
 
+.einsatz-zeile {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 10px;
+}
+.einsatz-zeile .einsatz-feld { flex: 1; margin-top: 0; }
 .setzen-btn {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  padding: 13px;
+  flex-shrink: 0;
+  padding: 12px 20px;
   border: none;
   border-radius: 10px;
-  background: var(--gruen);
-  color: #06130a;
+  background: #15803d;
+  color: #ffffff;
   font-size: 1.05rem;
   font-weight: 800;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  white-space: nowrap;
 }
 .setzen-btn:active { transform: scale(0.98); }
 .zurueck-btn {

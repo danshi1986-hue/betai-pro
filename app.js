@@ -434,16 +434,19 @@ function karteKombi(k, modus) {
         <div class="kz"><span class="wert">${euro(auszahlung)}</span><span class="name">Auszahlung (nach 5,3 % Gebühr)</span></div>
         <div class="kz"><span class="wert ${moeglicherGewinn >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(moeglicherGewinn)}</span><span class="name">Möglicher Gewinn (nach Gebühr & Einsatz)</span></div>
       </div>
-      <label class="einsatz-feld">Mein Einsatz:
-        <input type="number" class="einsatz-input" min="1" step="1" inputmode="numeric"
-               value="${meinEinsatz}" data-kombi-schluessel="${einsatzSchluessel(k)}" data-kombi-id="${k.id}"> €
-        <span class="einsatz-hinweis">${meinEinsatz !== k.einsatz ? "von dir geändert" : "Standard: empfohlener Einsatz"} – wird beim Setzen virtuell abgezogen</span>
-      </label>
+      <div class="einsatz-zeile">
+        <label class="einsatz-feld">Mein Einsatz:
+          <input type="number" class="einsatz-input" min="1" step="1" inputmode="numeric"
+                 value="${meinEinsatz}" data-kombi-schluessel="${einsatzSchluessel(k)}" data-kombi-id="${k.id}"> €
+          <span class="einsatz-hinweis">${meinEinsatz !== k.einsatz ? "von dir geändert" : "Standard: empfohlener Einsatz"} – wird beim Setzen virtuell abgezogen</span>
+        </label>
+        ${modus === "heute" ? `<button type="button" class="setzen-btn" data-kombi-schluessel="${einsatzSchluessel(k)}">🎯 Setzen</button>` : ""}
+      </div>
       ${modus === "scheine"
         ? (k.status === "offen"
             ? `<button type="button" class="zurueck-btn" data-kombi-schluessel="${einsatzSchluessel(k)}">↩ Zurücknehmen (Einsatz wird wieder frei)</button>`
             : `<p class="schein-status ${k.status}">${k.status === "gewonnen" ? "✓ Gewonnen" : "✗ Verloren"}${k.ergebnis ? " · Ergebnis: " + k.ergebnis : ""}</p>`)
-        : `<button type="button" class="setzen-btn" data-kombi-schluessel="${einsatzSchluessel(k)}">🎯 Setzen</button>`}
+        : ""}
       <div class="balken" aria-hidden="true"><div style="width:${Math.min(100, chance).toFixed(0)}%"></div></div>
     </div>
     <button type="button" class="begruendung-toggle" aria-expanded="false">Begründung anzeigen ▾</button>
