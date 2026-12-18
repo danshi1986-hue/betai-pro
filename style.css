@@ -339,6 +339,14 @@ body.passwort-modus #login-schirm { display: block; }
   margin-bottom: 14px;
   font-size: 0.97rem;
 }
+.auffuell-banner {
+  background: linear-gradient(135deg, rgba(227, 179, 65, 0.20), rgba(227, 179, 65, 0.06));
+  border: 1px solid var(--gelb);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: 0.97rem;
+}
 .auszahlung-banner em { color: var(--akzent); }
 
 /* Kombi-Wetten */

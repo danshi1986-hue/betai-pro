@@ -825,6 +825,28 @@ function zeichneAlles() {
   if (gewinnKachel) {
     gewinnKachel.style.border = "2px solid " + (angezeigterGewinn < 0 ? "var(--rot)" : angezeigterGewinn > 0 ? "var(--akzent)" : "var(--rand)");
   }
+  // Auffüll-Ziel (Chanti-Regel): Steht das eigene Konto unter 50 €, ist das
+  // Ziel, es wieder auf 50 € zu füllen – besonders nach einem Tag, an dem
+  // ALLE eigenen gesetzten Scheine verloren gingen (dann zählt erhöhte
+  // Chance statt vieler Scheine). Wirkt pro Nutzer anders, weil jeder nur
+  // seine eigenen gesetzten Scheine sieht.
+  const auffuellBanner = document.getElementById("auffuell-banner");
+  if (sim.guthaben < 50) {
+    const meineEntschieden = (DATEN.kombis || []).filter(k =>
+      istGesetzt(k) && (k.status === "gewonnen" || k.status === "verloren"));
+    const tage = [...new Set(meineEntschieden.map(k => k.datum))].sort();
+    const letzterTag = tage.length ? tage[tage.length - 1] : null;
+    const alleVerloren = letzterTag &&
+      meineEntschieden.filter(k => k.datum === letzterTag).every(k => k.status === "verloren");
+    document.getElementById("auffuell-text").textContent =
+      "Dein Konto steht bei " + euro(sim.guthaben) + " – es fehlen noch " + euro(50 - sim.guthaben) + "." +
+      (alleVerloren
+        ? " Am letzten Spieltag sind alle deine gesetzten Scheine verloren gegangen. Heute zählt deshalb erhöhte Chance statt vieler Scheine, bis die 50 € wieder voll sind."
+        : " Ziel ist, das Konto wieder auf 50,00 € zu füllen.");
+    auffuellBanner.hidden = false;
+  } else {
+    auffuellBanner.hidden = true;
+  }
   document.getElementById("st-ausgezahlt").textContent = euro(sim.ausgezahlt);
   document.getElementById("st-gebunden").textContent = euro(sim.offeneEinsaetze);
   const freiEl = document.getElementById("st-frei");
