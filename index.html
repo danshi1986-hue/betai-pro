@@ -21,6 +21,11 @@
   <!-- Tab: Heute -->
   <section id="tab-heute" class="tab aktiv">
     <h2>Heutige KI-Tipps <span id="heute-datum" class="zaehler"></span></h2>
+    <div class="filterleiste" id="sport-filter" aria-label="Nach Sportart filtern">
+      <button type="button" data-sport="Alle" class="aktiv">Alle</button>
+      <button type="button" data-sport="Fußball">⚽ Fußball</button>
+      <button type="button" data-sport="Tennis">🎾 Tennis</button>
+    </div>
     <div id="heute-karten" class="karten"></div>
     <p id="heute-leer" class="leer" hidden>Für heute sind noch keine Tipps eingetragen. Die tägliche Aktualisierung um 09:00 Uhr trägt neue Tipps ein.</p>
   </section>
@@ -28,13 +33,21 @@
   <!-- Tab: Statistik -->
   <section id="tab-statistik" class="tab" hidden>
     <h2>Statistik</h2>
+    <div id="auszahlung-banner" class="auszahlung-banner" hidden>
+      💸 <strong>Auszahlung!</strong> <span id="auszahlung-text"></span><br>
+      <em>„Wir wollen gewinnen und nicht riskieren.“</em>
+    </div>
     <div class="kennzahlen">
-      <div class="kennzahl gross"><span class="wert" id="st-guthaben">–</span><span class="name">Virtuelles Guthaben (Start: 1.000 €)</span></div>
-      <div class="kennzahl"><span class="wert" id="st-gewinn">–</span><span class="name">Reingewinn</span></div>
+      <div class="kennzahl gross"><span class="wert" id="st-guthaben">–</span><span class="name">Virtuelles Guthaben (Start: 50 €)</span></div>
+      <div class="kennzahl"><span class="wert" id="st-gewinn">–</span><span class="name">Reingewinn (gesamt)</span></div>
+      <div class="kennzahl"><span class="wert" id="st-ausgezahlt">–</span><span class="name">Bereits ausgezahlt (virtuell)</span></div>
       <div class="kennzahl"><span class="wert" id="st-treffer">–</span><span class="name">Trefferquote</span></div>
       <div class="kennzahl"><span class="wert" id="st-roi">–</span><span class="name">ROI</span></div>
       <div class="kennzahl"><span class="wert" id="st-tipps">–</span><span class="name">Tipps entschieden / gesamt</span></div>
     </div>
+    <h3 class="kurven-titel">Guthaben-Verlauf</h3>
+    <div id="kurve" class="kurve-box"></div>
+    <p class="fussnote">Auszahl-Regel: Steigt das Guthaben nach einer Abrechnung über 70 €, wird der Überschuss über 50 € als Auszahlung verbucht und das Konto startet wieder bei 50 €.</p>
     <p class="fussnote">Alle Werte werden aus der <code>predictions.json</code> berechnet: Gewinn pro gewonnenem Tipp = Einsatz × Quote − Einsatz, verlorene Tipps zählen mit vollem Einsatz als Verlust. Virtuelles Guthaben – keine echten Wetten.</p>
   </section>
 

@@ -136,3 +136,54 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
 .unten-nav button.aktiv { color: var(--akzent); font-weight: 700; }
 
 .fuss { max-width: 640px; margin: 0 auto; padding: 10px 16px 0; color: var(--gedaempft); font-size: 0.82rem; }
+
+/* Sport-Filter */
+.filterleiste { display: flex; gap: 8px; margin-bottom: 12px; }
+.filterleiste button {
+  background: var(--flaeche);
+  color: var(--text);
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.filterleiste button.aktiv {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: #06130a;
+  font-weight: 700;
+}
+
+/* Value-Abzeichen */
+.value-ja { background: rgba(34, 197, 94, 0.18); color: var(--akzent); }
+.value-knapp { background: rgba(227, 179, 65, 0.16); color: var(--gelb); }
+.value-nein { background: rgba(229, 83, 75, 0.16); color: var(--rot); }
+
+/* Auszahl-Banner */
+.auszahlung-banner {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.08));
+  border: 1px solid var(--akzent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: 0.97rem;
+}
+.auszahlung-banner em { color: var(--akzent); }
+
+/* Guthaben-Kurve */
+.kurven-titel { margin: 20px 0 8px; font-size: 1rem; }
+.kurve-box {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.kurve-svg { width: 100%; height: 140px; display: block; }
+.kurve-legende {
+  display: flex;
+  justify-content: space-between;
+  color: var(--gedaempft);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}

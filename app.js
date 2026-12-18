@@ -5,12 +5,14 @@
 // Öffnen per file:// blockiert der Browser fetch() auf lokale Dateien,
 // dann greift der Fallback mit denselben Beispieldaten.
 let DATEN = null;
+let filterSport = "Alle";
 const FALLBACK = {
   "meta": {
     "app": "BetAI Pro",
     "hinweis": "Beispieldaten. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
     "stand": "2026-12-18",
-    "startguthaben": 1000
+    "startguthaben": 50,
+    "auszahlGrenze": 70
   },
   "tipps": [
     {
@@ -109,17 +111,46 @@ function tippBilanz(t) {
   return 0;
 }
 
-function berechneStatistik() {
-  const start = (DATEN.meta && DATEN.meta.startguthaben) || 1000;
-  const entschieden = DATEN.tipps.filter(t => t.status === "gewonnen" || t.status === "verloren");
+// Value-Indikator: Erwartungswert = Wahrscheinlichkeit × Quote − 1
+function valueInfo(t) {
+  const ev = (t.wahrscheinlichkeit / 100) * t.quote - 1;
+  const prozent = (ev * 100).toFixed(1).replace(".", ",");
+  if (ev >= 0.05) return { klasse: "value-ja", text: "Value +" + prozent + " %" };
+  if (ev >= 0) return { klasse: "value-knapp", text: "Grenzwertig +" + prozent + " %" };
+  return { klasse: "value-nein", text: "Kein Value " + prozent + " %" };
+}
+
+// Simuliert das Konto chronologisch und wendet die Auszahl-Regel an:
+// Steigt das Guthaben nach einer Abrechnung über die Grenze (Standard 70 €),
+// wird der Überschuss über das Startguthaben (50 €) als Auszahlung verbucht
+// und das Konto startet wieder bei 50 €.
+function simuliereKonto() {
+  const start = (DATEN.meta && DATEN.meta.startguthaben) || 50;
+  const grenze = (DATEN.meta && DATEN.meta.auszahlGrenze) || 70;
+  const entschieden = DATEN.tipps
+    .filter(t => t.status === "gewonnen" || t.status === "verloren")
+    .sort((a, b) => (a.datum + a.anstoss).localeCompare(b.datum + b.anstoss));
+  let konto = start;
+  let ausgezahlt = 0;
+  const auszahlungen = [];
+  const verlauf = [{ label: "Start", wert: start }];
+  for (const t of entschieden) {
+    konto += tippBilanz(t);
+    if (konto > grenze) {
+      const ueberschuss = konto - start;
+      auszahlungen.push({ datum: t.datum, betrag: ueberschuss, nachTipp: t.id });
+      ausgezahlt += ueberschuss;
+      konto = start;
+    }
+    verlauf.push({ label: t.datum, wert: konto });
+  }
   const gewonnen = entschieden.filter(t => t.status === "gewonnen");
-  const bilanz = entschieden.reduce((s, t) => s + tippBilanz(t), 0);
   const einsaetze = entschieden.reduce((s, t) => s + t.einsatz, 0);
+  const reingewinn = (konto - start) + ausgezahlt;
   return {
-    start,
-    guthaben: start + bilanz,
-    bilanz,
-    roi: einsaetze > 0 ? (bilanz / einsaetze) * 100 : 0,
+    start, grenze, guthaben: konto, ausgezahlt, auszahlungen, verlauf,
+    reingewinn,
+    roi: einsaetze > 0 ? (reingewinn / einsaetze) * 100 : 0,
     treffer: entschieden.length ? Math.round((gewonnen.length / entschieden.length) * 100) : 0,
     entschieden: entschieden.length,
     gesamt: DATEN.tipps.length
@@ -127,11 +158,12 @@ function berechneStatistik() {
 }
 
 function karteHeute(t) {
+  const v = valueInfo(t);
   return `
   <article class="karte">
     <div class="karte-kopf">
       <span class="liga">${t.sportart} · ${t.liga}</span>
-      <span class="abzeichen status-offen">offen</span>
+      <span class="abzeichen ${v.klasse}">${v.text}</span>
     </div>
     <div class="teams">${t.heim} – ${t.gast}</div>
     <div class="anstoss">Anstoß: ${formatAnstoss(t.anstoss)}</div>
@@ -167,15 +199,43 @@ function karteVerlauf(t) {
   </article>`;
 }
 
+// Guthaben-Kurve als SVG-Linie (inkl. 70-€-Auszahl-Linie)
+function zeichneKurve(sim) {
+  const box = document.getElementById("kurve");
+  const punkte = sim.verlauf;
+  if (punkte.length < 2) {
+    box.innerHTML = '<p class="leer">Noch keine abgerechneten Tipps – die Kurve startet mit dem ersten Ergebnis.</p>';
+    return;
+  }
+  const W = 320, H = 140, PAD = 10;
+  const werte = punkte.map(p => p.wert).concat([sim.grenze, sim.start]);
+  const min = Math.min(...werte) - 5;
+  const max = Math.max(...werte) + 5;
+  const x = i => PAD + (i * (W - 2 * PAD)) / (punkte.length - 1);
+  const y = w => H - PAD - ((w - min) / (max - min)) * (H - 2 * PAD);
+  const linie = punkte.map((p, i) => `${x(i).toFixed(1)},${y(p.wert).toFixed(1)}`).join(" ");
+  const kreise = punkte.map((p, i) =>
+    `<circle cx="${x(i).toFixed(1)}" cy="${y(p.wert).toFixed(1)}" r="3.5" fill="#22c55e"><title>${p.label}: ${euro(p.wert)}</title></circle>`).join("");
+  box.innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Guthaben-Verlauf" preserveAspectRatio="none" class="kurve-svg">
+    <line x1="${PAD}" y1="${y(sim.grenze).toFixed(1)}" x2="${W - PAD}" y2="${y(sim.grenze).toFixed(1)}" stroke="#e3b341" stroke-dasharray="5 4" stroke-width="1"/>
+    <text x="${W - PAD}" y="${(y(sim.grenze) - 4).toFixed(1)}" fill="#e3b341" font-size="9" text-anchor="end">Auszahl-Grenze ${sim.grenze} €</text>
+    <polyline points="${linie}" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linejoin="round"/>
+    ${kreise}
+  </svg>
+  <div class="kurve-legende"><span>Start: ${euro(sim.start)}</span><span>Aktuell: ${euro(sim.guthaben)}</span></div>`;
+}
+
 function zeichneAlles() {
   const heute = new Date().toLocaleDateString("en-CA");
-  const statistik = berechneStatistik();
+  const sim = simuliereKonto();
 
   // Kopf-Chip
-  document.getElementById("chip-guthaben").textContent = euro(statistik.guthaben);
+  document.getElementById("chip-guthaben").textContent = euro(sim.guthaben);
 
-  // Tab Heute
-  const heutige = DATEN.tipps.filter(t => t.datum === heute);
+  // Tab Heute (mit Sport-Filter)
+  const heutige = DATEN.tipps.filter(t =>
+    t.datum === heute && (filterSport === "Alle" || t.sportart === filterSport));
   document.getElementById("heute-datum").textContent =
     "(" + new Date().toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "2-digit" }) + ")";
   document.getElementById("heute-leer").hidden = heutige.length > 0;
@@ -193,20 +253,34 @@ function zeichneAlles() {
   };
 
   // Tab Statistik
-  document.getElementById("st-guthaben").textContent = euro(statistik.guthaben);
+  document.getElementById("st-guthaben").textContent = euro(sim.guthaben);
   const gewinnEl = document.getElementById("st-gewinn");
-  gewinnEl.textContent = vorzeichenEuro(statistik.bilanz);
-  gewinnEl.classList.toggle("positiv", statistik.bilanz >= 0);
-  gewinnEl.classList.toggle("negativ", statistik.bilanz < 0);
+  gewinnEl.textContent = vorzeichenEuro(sim.reingewinn);
+  gewinnEl.classList.toggle("positiv", sim.reingewinn >= 0);
+  gewinnEl.classList.toggle("negativ", sim.reingewinn < 0);
+  document.getElementById("st-ausgezahlt").textContent = euro(sim.ausgezahlt);
   document.getElementById("st-treffer").textContent =
-    statistik.entschieden ? statistik.treffer + " %" : "–";
+    sim.entschieden ? sim.treffer + " %" : "–";
   const roiEl = document.getElementById("st-roi");
-  roiEl.textContent = statistik.entschieden
-    ? (statistik.roi >= 0 ? "+" : "−") + " " + Math.abs(statistik.roi).toFixed(1).replace(".", ",") + " %"
+  roiEl.textContent = sim.entschieden
+    ? (sim.roi >= 0 ? "+" : "−") + " " + Math.abs(sim.roi).toFixed(1).replace(".", ",") + " %"
     : "–";
-  roiEl.classList.toggle("positiv", statistik.roi >= 0 && statistik.entschieden > 0);
-  roiEl.classList.toggle("negativ", statistik.roi < 0);
-  document.getElementById("st-tipps").textContent = statistik.entschieden + " / " + statistik.gesamt;
+  roiEl.classList.toggle("positiv", sim.roi >= 0 && sim.entschieden > 0);
+  roiEl.classList.toggle("negativ", sim.roi < 0);
+  document.getElementById("st-tipps").textContent = sim.entschieden + " / " + sim.gesamt;
+
+  // Auszahl-Banner (zeigt die letzte Auszahlung, falls es eine gab)
+  const banner = document.getElementById("auszahlung-banner");
+  if (sim.auszahlungen.length) {
+    const letzte = sim.auszahlungen[sim.auszahlungen.length - 1];
+    document.getElementById("auszahlung-text").textContent =
+      `Überschuss von ${euro(letzte.betrag)} auszahlen – Konto startet wieder bei ${euro(sim.start)}.`;
+    banner.hidden = false;
+  } else {
+    banner.hidden = true;
+  }
+
+  zeichneKurve(sim);
 
   // Tab Verlauf
   const vergangene = DATEN.tipps
@@ -215,6 +289,16 @@ function zeichneAlles() {
   document.getElementById("verlauf-leer").hidden = vergangene.length > 0;
   document.getElementById("verlauf-liste").innerHTML = vergangene.map(karteVerlauf).join("");
 }
+
+// Sport-Filter im Heute-Tab
+document.getElementById("sport-filter").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-sport]");
+  if (!btn) return;
+  filterSport = btn.dataset.sport;
+  document.querySelectorAll("#sport-filter button").forEach(b =>
+    b.classList.toggle("aktiv", b === btn));
+  if (DATEN) zeichneAlles();
+});
 
 // Tab-Navigation
 document.querySelector(".unten-nav").addEventListener("click", (e) => {
