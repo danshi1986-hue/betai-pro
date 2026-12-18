@@ -77,7 +77,7 @@ const FALLBACK = {
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 5,
+      "einsatz": 10,
       "ergebnis": null,
       "id": 1,
       "name": "Tages-Kombi",
@@ -118,7 +118,7 @@ const FALLBACK = {
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 5,
+      "einsatz": 10,
       "ergebnis": null,
       "id": 2,
       "name": "Tor-Kombi",
@@ -159,7 +159,7 @@ const FALLBACK = {
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 5,
+      "einsatz": 10,
       "ergebnis": null,
       "id": 3,
       "name": "Favoriten-Kombi",
@@ -210,7 +210,7 @@ const FALLBACK = {
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 5,
+      "einsatz": 10,
       "ergebnis": null,
       "id": 4,
       "name": "Absicherungs-Kombi",
@@ -261,7 +261,7 @@ const FALLBACK = {
         }
       ],
       "datum": "2026-12-18",
-      "einsatz": 5,
+      "einsatz": 10,
       "ergebnis": null,
       "id": 5,
       "name": "Mix-Kombi",
