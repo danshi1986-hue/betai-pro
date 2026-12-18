@@ -555,7 +555,9 @@ const FALLBACK = {
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
     "stand": "2026-12-19",
-    "startguthaben": 50
+    "startguthaben": 50,
+    "startDatum": "2026-12-19",
+    "tag": 1
   },
   "tipps": [],
   "kombis": [],
