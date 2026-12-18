@@ -224,7 +224,7 @@ body.eingeloggt #login-schirm { display: none; }
   cursor: pointer;
 }
 .konto-btn.sekundaer { background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand); }
-.konto-meldung { min-height: 1.2em; font-size: 0.9rem; color: var(--gold); }
+.konto-meldung { min-height: 1.2em; font-size: 0.9rem; color: var(--gelb); }
 
 .setzen-btn {
   flex-shrink: 0;
@@ -253,7 +253,7 @@ body.eingeloggt #login-schirm { display: none; }
   cursor: pointer;
 }
 .schein-status { margin-top: 12px; font-weight: 700; }
-.schein-status.gewonnen { color: var(--gruen); }
+.schein-status.gewonnen { color: var(--akzent); }
 .schein-status.verloren { color: var(--rot); }
 
 .einsatz-feld {
