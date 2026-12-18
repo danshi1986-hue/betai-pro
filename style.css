@@ -137,6 +137,14 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
 
 .fuss { max-width: 640px; margin: 0 auto; padding: 10px 16px 0; color: var(--gedaempft); font-size: 0.82rem; }
 
+.budget-zeile {
+  color: var(--gedaempft);
+  font-size: 0.92rem;
+  margin: -6px 0 12px;
+}
+.budget-zeile strong { color: var(--text); }
+.budget-zeile .warnung { color: var(--rot); font-weight: 700; }
+
 /* Sport-Filter */
 .filterleiste { display: flex; gap: 8px; margin-bottom: 12px; }
 .filterleiste button {

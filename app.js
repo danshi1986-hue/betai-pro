@@ -9,17 +9,17 @@ let filterSport = "Alle";
 const FALLBACK = {
   "meta": {
     "app": "Chanti's Wettlounge",
+    "auszahlGrenze": 70,
     "hinweis": "Beispieldaten. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
     "stand": "2026-12-18",
-    "startguthaben": 50,
-    "auszahlGrenze": 70
+    "startguthaben": 50
   },
   "tipps": [
     {
       "anstoss": "2026-12-18T20:30:00",
-      "begruendung": "Bayern stellt die stärkste Offensive der Liga und ist zu Hause seit Wochen ungeschlagen. Bremen fehlen mehrere Stammspieler in der Defensive, was die KI als klaren Vorteil für den Favoriten wertet.",
+      "begruendung": "Bayern ist klarer Favorit: In den letzten 8 direkten Duellen 7 Bayern-Siege, dazu Heimspiel. Ehrlich dazu: Bayern fehlen laut FotMob u. a. Kane, Musiala und Neuer (verletzt) sowie Kimmich (gesperrt), und in der Tabelle steht Bayern nur auf Platz 4 - deshalb kein hoeherer Einsatz und Wahrscheinlichkeit bei 74 % belassen.",
       "datum": "2026-12-18",
-      "einsatz": 15,
+      "einsatz": 5,
       "ergebnis": null,
       "gast": "Werder Bremen",
       "heim": "FC Bayern München",
@@ -35,7 +35,7 @@ const FALLBACK = {
       "anstoss": "2026-12-18T18:30:00",
       "begruendung": "Nürnberg ist heimstark und hat die bessere Formkurve der letzten Spiele. Die Draw-No-Bet-Variante sichert den Einsatz bei einem Unentschieden ab, daher der kleinere empfohlene Einsatz.",
       "datum": "2026-12-18",
-      "einsatz": 10,
+      "einsatz": 5,
       "ergebnis": null,
       "gast": "VfL Osnabrück",
       "heim": "1. FC Nürnberg",
@@ -46,80 +46,281 @@ const FALLBACK = {
       "status": "offen",
       "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
       "wahrscheinlichkeit": 68
+    },
+    {
+      "anstoss": "2026-12-18T20:45:00",
+      "begruendung": "Inter ist bei Lecce der klare Favorit: Mehrere Modelle sehen Inter bei 70-76 % Siegchance, Lecce nur bei ca. 10 %. Erwartetes Ergebnis laut Modellen 0:2 oder 0:3 fuer Inter. Kleine Quote, dafuer die hoechste Einzel-Wahrscheinlichkeit des Tages - trotzdem keine Garantie.",
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "gast": "Inter Mailand",
+      "heim": "US Lecce",
+      "id": 3,
+      "liga": "Serie A",
+      "quote": 1.3,
+      "sportart": "Fußball",
+      "status": "offen",
+      "tipp": "Sieg Inter Mailand",
+      "wahrscheinlichkeit": 74
+    },
+    {
+      "anstoss": "2026-12-18T18:00:00",
+      "begruendung": "Fenerbahce ist auswaerts Favorit (Siegchance je nach Modell 55-67 %), mit der Doppelten Chance X2 ist auch das Unentschieden abgedeckt (zusammen ca. 79-87 %). Sehr kleine Quote als Sicherheits-Baustein, Erwartungswert dadurch eher negativ - ehrlich als Absicherung gedacht, nicht als Value-Tipp.",
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "gast": "Fenerbahçe",
+      "heim": "Kasımpaşa",
+      "id": 4,
+      "liga": "Süper Lig",
+      "quote": 1.12,
+      "sportart": "Fußball",
+      "status": "offen",
+      "tipp": "Doppelte Chance X2: Fenerbahçe oder Unentschieden",
+      "wahrscheinlichkeit": 82
+    },
+    {
+      "anstoss": "2026-12-18T18:30:00",
+      "begruendung": "Frankfurt ist Dritter mit 26 Punkten, Freiburg Achter mit 13 Punkten. Modelle sehen Frankfurt bei ca. 72 % Siegchance, erwartete Tore ca. 2,5 zu 0,8. Das letzte direkte Duell im Februar 2026 gewann Frankfurt 3:0.",
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "gast": "SC Freiburg (Frauen)",
+      "heim": "Eintracht Frankfurt (Frauen)",
+      "id": 5,
+      "liga": "Frauen-Bundesliga",
+      "quote": 1.3,
+      "sportart": "Fußball",
+      "status": "offen",
+      "tipp": "Sieg Eintracht Frankfurt (Frauen)",
+      "wahrscheinlichkeit": 72
     }
   ],
   "kombis": [
     {
-      "id": 1,
-      "datum": "2026-12-18",
-      "name": "Tages-Kombi",
-      "einsatz": 10,
-      "begruendung": "Drei Beine, Gesamtquote über 2,50. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, der Erwartungswert ist leicht negativ – deshalb nur kleiner Einsatz und als Kombi des Tages gekennzeichnet, nicht als Value-Tipp.",
-      "status": "offen",
-      "ergebnis": null,
+      "begruendung": "Drei Favoriten-Beine, Gesamtquote ca. 2,55. Korrektur gegenueber der alten Version: Das frueher eingetragene Tennis-Bein Alcaraz - de Minaur findet heute nach Pruefung gar nicht statt (naechstes Duell erst Ende Dezember) und wurde durch Inter ersetzt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 33 %.",
       "beine": [
         {
-          "sportart": "Fußball",
-          "liga": "Bundesliga",
-          "spiel": "FC Bayern München – Werder Bremen",
           "anstoss": "2026-12-18T20:30:00",
-          "tipp": "Sieg FC Bayern München",
-          "wahrscheinlichkeit": 74,
+          "liga": "Bundesliga",
           "quote": 1.36,
-          "status": "offen"
-        },
-        {
+          "spiel": "FC Bayern München – Werder Bremen",
           "sportart": "Fußball",
-          "liga": "2. Bundesliga",
-          "spiel": "1. FC Nürnberg – VfL Osnabrück",
-          "anstoss": "2026-12-18T18:30:00",
-          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
-          "wahrscheinlichkeit": 68,
-          "quote": 1.31,
-          "status": "offen"
+          "status": "offen",
+          "tipp": "Sieg FC Bayern München",
+          "wahrscheinlichkeit": 74
         },
         {
-          "sportart": "Tennis",
-          "liga": "ATP Finals",
-          "spiel": "Carlos Alcaraz – Alex de Minaur",
-          "anstoss": "2026-12-18T21:00:00",
-          "tipp": "Sieg Carlos Alcaraz",
-          "wahrscheinlichkeit": 69,
-          "quote": 1.45,
-          "status": "offen"
+          "anstoss": "2026-12-18T20:45:00",
+          "liga": "Serie A",
+          "quote": 1.3,
+          "spiel": "US Lecce – Inter Mailand",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Sieg Inter Mailand",
+          "wahrscheinlichkeit": 74
+        },
+        {
+          "anstoss": "2026-12-18T18:00:00",
+          "liga": "Süper Lig",
+          "quote": 1.44,
+          "spiel": "Kasımpaşa – Fenerbahçe",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Sieg Fenerbahçe",
+          "wahrscheinlichkeit": 60
         }
-      ]
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "id": 1,
+      "name": "Tages-Kombi",
+      "status": "offen"
     },
     {
-      "id": 2,
-      "datum": "2026-12-18",
-      "name": "Tor-Kombi",
-      "einsatz": 5,
-      "begruendung": "Zwei Beine mit Tor-Fokus. Auch hier gilt ehrlich: Die kombinierte Trefferchance liegt deutlich unter den Einzelwerten, die Quote über 2,50 erkauft man sich mit Risiko.",
-      "status": "offen",
-      "ergebnis": null,
+      "begruendung": "Drei Beine, Gesamtquote ca. 2,51. Korrektur: Die Telstar-Quote wurde von 1,70 auf die am Markt bestaetigten ca. 1,45 (Draw No Bet) gesenkt. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 38 %.",
       "beine": [
         {
-          "sportart": "Fußball",
-          "liga": "Bundesliga",
-          "spiel": "FC Bayern München – Werder Bremen",
           "anstoss": "2026-12-18T20:30:00",
-          "tipp": "Über 2,5 Tore",
-          "wahrscheinlichkeit": 68,
+          "liga": "Bundesliga",
           "quote": 1.52,
-          "status": "offen"
+          "spiel": "FC Bayern München – Werder Bremen",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 2,5 Tore",
+          "wahrscheinlichkeit": 68
         },
         {
-          "sportart": "Fußball",
-          "liga": "Eredivisie",
-          "spiel": "Telstar – Willem II",
           "anstoss": "2026-12-18T20:00:00",
+          "liga": "Eredivisie",
+          "quote": 1.45,
+          "spiel": "Telstar – Willem II",
+          "sportart": "Fußball",
+          "status": "offen",
           "tipp": "Draw No Bet: Sieg Telstar",
-          "wahrscheinlichkeit": 70,
-          "quote": 1.7,
-          "status": "offen"
+          "wahrscheinlichkeit": 69
+        },
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "2. Bundesliga",
+          "quote": 1.14,
+          "spiel": "Energie Cottbus – Holstein Kiel",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 82
         }
-      ]
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "id": 2,
+      "name": "Tor-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Drei Beine, Gesamtquote ca. 2,51. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 29 %.",
+      "beine": [
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "2. Bundesliga",
+          "quote": 1.31,
+          "spiel": "1. FC Nürnberg – VfL Osnabrück",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
+          "wahrscheinlichkeit": 68
+        },
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "Serie A",
+          "quote": 1.33,
+          "spiel": "Frosinone – Lazio Rom",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 2,5 Tore",
+          "wahrscheinlichkeit": 71
+        },
+        {
+          "anstoss": "2026-12-18T18:00:00",
+          "liga": "Süper Lig",
+          "quote": 1.44,
+          "spiel": "Kasımpaşa – Fenerbahçe",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Sieg Fenerbahçe",
+          "wahrscheinlichkeit": 60
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "id": 3,
+      "name": "Favoriten-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Vier eher defensive Beine, Gesamtquote ca. 2,57. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 31 %.",
+      "beine": [
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "Frauen-Bundesliga",
+          "quote": 1.3,
+          "spiel": "Eintracht Frankfurt (Frauen) – SC Freiburg (Frauen)",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Sieg Eintracht Frankfurt (Frauen)",
+          "wahrscheinlichkeit": 72
+        },
+        {
+          "anstoss": "2026-12-18T21:00:00",
+          "liga": "Championship",
+          "quote": 1.26,
+          "spiel": "West Bromwich Albion – Sheffield United",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Doppelte Chance 1X: West Bromwich oder Unentschieden",
+          "wahrscheinlichkeit": 76
+        },
+        {
+          "anstoss": "2026-12-18T20:45:00",
+          "liga": "Jupiler Pro League",
+          "quote": 1.18,
+          "spiel": "Royal Antwerp – OH Leuven",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 79
+        },
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "Serie A",
+          "quote": 1.33,
+          "spiel": "Frosinone – Lazio Rom",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 2,5 Tore",
+          "wahrscheinlichkeit": 71
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "id": 4,
+      "name": "Absicherungs-Kombi",
+      "status": "offen"
+    },
+    {
+      "begruendung": "Vier Beine aus vier Ligen, Gesamtquote ca. 2,82. Ehrlich gerechnet: Kombis vervielfachen die Buchmacher-Marge, die echte Kombi-Chance liegt deutlich unter den Einzelwerten - deshalb nur kleiner Einsatz, keine Garantie. Geschaetzte Kombi-Chance ca. 29 %.",
+      "beine": [
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "2. Bundesliga",
+          "quote": 1.31,
+          "spiel": "1. FC Nürnberg – VfL Osnabrück",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Draw No Bet: Sieg 1. FC Nürnberg",
+          "wahrscheinlichkeit": 68
+        },
+        {
+          "anstoss": "2026-12-18T20:45:00",
+          "liga": "Serie A",
+          "quote": 1.3,
+          "spiel": "US Lecce – Inter Mailand",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Sieg Inter Mailand",
+          "wahrscheinlichkeit": 74
+        },
+        {
+          "anstoss": "2026-12-18T20:00:00",
+          "liga": "Eredivisie",
+          "quote": 1.45,
+          "spiel": "Telstar – Willem II",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Draw No Bet: Sieg Telstar",
+          "wahrscheinlichkeit": 69
+        },
+        {
+          "anstoss": "2026-12-18T18:30:00",
+          "liga": "2. Bundesliga",
+          "quote": 1.14,
+          "spiel": "Energie Cottbus – Holstein Kiel",
+          "sportart": "Fußball",
+          "status": "offen",
+          "tipp": "Über 1,5 Tore",
+          "wahrscheinlichkeit": 82
+        }
+      ],
+      "datum": "2026-12-18",
+      "einsatz": 5,
+      "ergebnis": null,
+      "id": 5,
+      "name": "Mix-Kombi",
+      "status": "offen"
     }
   ]
 };
@@ -206,9 +407,16 @@ function simuliereKonto() {
   const gewonnen = entschieden.filter(t => t.status === "gewonnen");
   const einsaetze = entschieden.reduce((s, t) => s + t.einsatz, 0);
   const reingewinn = (konto - start) + ausgezahlt;
+  // Offene Einsätze werden virtuell vom Guthaben abgezogen (gebunden),
+  // damit die Summe der Empfehlungen nie das Guthaben übersteigt.
+  const offeneEinsaetze =
+    DATEN.tipps.filter(t => t.status === "offen").reduce((s, t) => s + t.einsatz, 0) +
+    (DATEN.kombis || []).filter(k => k.status === "offen").reduce((s, k) => s + k.einsatz, 0);
   return {
     start, grenze, guthaben: konto, ausgezahlt, auszahlungen, verlauf,
     reingewinn,
+    offeneEinsaetze,
+    frei: konto - offeneEinsaetze,
     roi: einsaetze > 0 ? (reingewinn / einsaetze) * 100 : 0,
     treffer: entschieden.length ? Math.round((gewonnen.length / entschieden.length) * 100) : 0,
     entschieden: entschieden.length,
@@ -372,6 +580,14 @@ function zeichneAlles() {
   gewinnEl.classList.toggle("positiv", sim.reingewinn >= 0);
   gewinnEl.classList.toggle("negativ", sim.reingewinn < 0);
   document.getElementById("st-ausgezahlt").textContent = euro(sim.ausgezahlt);
+  document.getElementById("st-gebunden").textContent = euro(sim.offeneEinsaetze);
+  const freiEl = document.getElementById("st-frei");
+  freiEl.textContent = euro(sim.frei);
+  freiEl.classList.toggle("negativ", sim.frei < 0);
+  const budgetEl = document.getElementById("budget-zeile");
+  budgetEl.innerHTML = sim.frei < 0
+    ? `Offene Einsätze: <strong>${euro(sim.offeneEinsaetze)}</strong> von ${euro(sim.guthaben)} Guthaben – <span class="warnung">über dem Guthaben! Einsätze bitte kürzen.</span>`
+    : `Offene Einsätze: <strong>${euro(sim.offeneEinsaetze)}</strong> von ${euro(sim.guthaben)} Guthaben · Frei verfügbar: <strong>${euro(sim.frei)}</strong>`;
   document.getElementById("st-treffer").textContent =
     sim.entschieden ? sim.treffer + " %" : "–";
   const roiEl = document.getElementById("st-roi");
