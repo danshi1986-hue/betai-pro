@@ -677,6 +677,56 @@ function zeichneAlles() {
     banner.hidden = true;
   }
 
+  // Statistik: gesetzte Scheine mit möglichen Gewinnen (netto nach Gebühr)
+  // und Szenarien „k von n Scheinen gewinnen“ mit Von-bis-Spannen.
+  const gesetzteOffene = (DATEN.kombis || []).filter(k => k.status === "offen" && istGesetzt(k));
+  const scheineBox = document.getElementById("st-scheine");
+  const szenarienBox = document.getElementById("st-szenarien");
+  const szenarienLeer = document.getElementById("st-szenarien-leer");
+  szenarienLeer.hidden = gesetzteOffene.length > 0;
+  if (gesetzteOffene.length) {
+    const einzel = gesetzteOffene.map(k => {
+      const e = einsatzVon(k);
+      const ausz = auszahlungNachGebuehr(e, kombiGesamtquote(k));
+      return { name: k.name, einsatz: e, auszahlung: ausz, gewinn: ausz - e };
+    });
+    scheineBox.innerHTML = einzel.map(s => `
+      <div class="szenario-zeile">
+        <span class="sz-name">${s.name}<span class="sz-detail">Einsatz ${euro(s.einsatz)} · Auszahlung netto ${euro(s.auszahlung)}</span></span>
+        <span class="sz-wert ${s.gewinn >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(s.gewinn)}</span>
+      </div>`).join("");
+    const gesamtEinsatz = einzel.reduce((sum, s) => sum + s.einsatz, 0);
+    const n = einzel.length;
+    const zeilen = [];
+    for (let k = 0; k <= n; k++) {
+      let min = Infinity, max = -Infinity;
+      // Alle Teilmengen der Größe k durchprobieren (n ist klein, max. 5–6)
+      const kombisIdx = [];
+      const waehle = (start, tiefe) => {
+        if (tiefe === k) {
+          const netto = kombisIdx.reduce((sum, i) => sum + einzel[i].auszahlung, 0) - gesamtEinsatz;
+          if (netto < min) min = netto;
+          if (netto > max) max = netto;
+          return;
+        }
+        for (let i = start; i < n; i++) { kombisIdx.push(i); waehle(i + 1, tiefe + 1); kombisIdx.pop(); }
+      };
+      waehle(0, 0);
+      const wert = (min === max)
+        ? `<span class="sz-wert ${min >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(min)}</span>`
+        : `<span class="sz-wert">von <span class="${min >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(min)}</span> bis <span class="${max >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(max)}</span></span>`;
+      zeilen.push(`
+      <div class="szenario-zeile">
+        <span class="sz-name">${k === 0 ? "Kein Schein gewinnt" : k === n ? "Alle " + n + " Scheine gewinnen" : k + " von " + n + " Scheinen gewinnt/gewinnen"}<span class="sz-detail">Reingewinn nach Gebühr und allen Einsätzen (${euro(gesamtEinsatz)})</span></span>
+        ${wert}
+      </div>`);
+    }
+    szenarienBox.innerHTML = zeilen.join("");
+  } else {
+    scheineBox.innerHTML = "";
+    szenarienBox.innerHTML = "";
+  }
+
   zeichneKurve(sim);
 
   // Kombis von heute (Sport-Filter: Kombi zählt, wenn ein Bein passt).

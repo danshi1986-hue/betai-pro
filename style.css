@@ -150,6 +150,22 @@ body:not(.eingeloggt) .unten-nav { display: none !important; }
 body.eingeloggt #login-schirm { display: none; }
 #login-schirm { max-width: 640px; margin: 18px auto; }
 
+.szenarien { display: grid; gap: 8px; margin-bottom: 8px; }
+.szenario-zeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+.szenario-zeile .sz-name { color: var(--text); }
+.szenario-zeile .sz-wert { font-weight: 800; white-space: nowrap; }
+.szenario-zeile .sz-detail { display: block; color: var(--gedaempft); font-size: 0.82rem; font-weight: 400; }
+
 .konto-box {
   background: var(--flaeche);
   border: 1px solid var(--rand);
