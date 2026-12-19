@@ -15,8 +15,8 @@
       "datum": "2026-12-19",
       "name": "Ersatz-Kombi 1",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "FC Utrecht – SC Heerenveen 0:0, Bein verloren",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). FC Barcelona schießt 4,00 Tore pro Spiel (68 Tore in 17 Spielen, Ligabestwert) und Real Sociedad kassiert 2,00 pro Spiel; dazu Über 2,5 Tore als Marktquote 1,17 (keine Betano-Quote auffindbar, Markt-Schätzung). FC Utrecht kassiert 2,75 Tore pro Spiel, der SC Heerenveen schießt 2,12 pro Spiel, und alle letzten 6 direkten Duelle hatten mindestens 2 Tore – Über 1,5 Tore (Quote 1,17, Markt-Schätzung, aus der Über-2,5-Linie des Marktes abgeleitet). Ehrlich: Ohne Mehrwert-Prüfung ist die Buchmacher-Marge nicht geschlagen, und die Kombi-Chance (ca. 69 %) liegt deutlich unter den Einzel-Chancen.",
       "beine": [
@@ -28,15 +28,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.17,
           "wahrscheinlichkeit": 82,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "3:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-19T13:14:05",
               "quote": 1.17
+            },
+            {
+              "zeit": "2026-12-19T23:03:40+01:00",
+              "quote": 1.17
             }
           ],
-          "form": "Barcelona: 4,00 Tore/Spiel geschossen · Real Sociedad: 2,00/Spiel kassiert"
+          "form": "Barcelona: 4,00 Tore/Spiel geschossen · Real Sociedad: 2,00/Spiel kassiert",
+          "quoteSchluss": 1.17
         },
         {
           "spiel": "FC Utrecht – SC Heerenveen",
@@ -46,15 +51,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.17,
           "wahrscheinlichkeit": 84,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "0:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-19T13:14:05",
               "quote": 1.17
+            },
+            {
+              "zeit": "2026-12-19T23:03:40+01:00",
+              "quote": 1.14
             }
           ],
-          "form": "Utrecht: 2,75 Tore/Spiel kassiert · Heerenveen: 2,12/Spiel geschossen · letzte 6 Duelle alle über 1,5 Tore"
+          "form": "Utrecht: 2,75 Tore/Spiel kassiert · Heerenveen: 2,12/Spiel geschossen · letzte 6 Duelle alle über 1,5 Tore",
+          "quoteSchluss": 1.14
         }
       ]
     },
