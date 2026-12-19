@@ -423,6 +423,20 @@ body.passwort-modus #login-schirm { display: block; }
 /* Auswertung (Punkt 2): Gruppen-Überschriften */
 .auswertung-titel { margin: 14px 0 6px; font-size: 0.95rem; }
 
+/* Transparenz-Tabelle (Punkt 4): Bilanz nach Zeitraum */
+.transparenz-wrap { overflow-x: auto; }
+.transparenz-tabelle {
+  width: 100%; border-collapse: collapse; font-size: 0.9rem;
+  background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px;
+}
+.transparenz-tabelle th, .transparenz-tabelle td {
+  padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--rand);
+  white-space: nowrap;
+}
+.transparenz-tabelle thead th { color: var(--gedaempft); font-weight: 600; font-size: 0.82rem; }
+.transparenz-tabelle tbody tr:last-child td { border-bottom: none; }
+.transparenz-tabelle .zahl { text-align: right; }
+
 /* Kombi-Warnung (Punkt 7): Füll-Spiel / Korrelation */
 .kombi-warnung { color: var(--gelb); font-size: 0.88rem; margin: 6px 0 0; }
 

@@ -760,6 +760,17 @@ function prozentText(anteil, stellen) {
   return (v > 0 ? "+" : v < 0 ? "−" : "") + t + " %";
 }
 
+// Stichproben-Ehrlichkeit (Punkt 5): Kennzahlen, die aus weniger als 100
+// abgerechneten Spielen eines Segments berechnet sind, werden sichtbar
+// gekennzeichnet und ohne Best-/Schlechtest-Hervorhebung (grün/rot)
+// gezeigt – die Kennzahl selbst bleibt stehen.
+const STICHPROBEN_GRENZE = 100;
+function stichprobenHinweis(n) {
+  return n < STICHPROBEN_GRENZE
+    ? "Stichprobe zu klein (n = " + n + ") – noch keine belastbare Aussage"
+    : "";
+}
+
 // Punkt 1: Preisqualität – durchschnittliche CLV aller abgerechneten Spiele
 // gesetzter Scheine und der Anteil mit positiver CLV.
 // Dazu der Schein-CLV: ganze Kombi statt einzelner Spiele – die effektive
@@ -792,20 +803,100 @@ function zeichnePreisqualitaet() {
   if (scheinWerte.length) {
     const sSchnitt = scheinWerte.reduce((s, w) => s + w.clv, 0) / scheinWerte.length;
     const mitEigener = scheinWerte.filter(w => w.eigeneQuote).length;
+    const kleinSchein = scheinWerte.length < STICHPROBEN_GRENZE;
     scheinBlock = `
     <div class="kennzahlen">
-      <div class="kennzahl"><span class="wert ${sSchnitt >= 0 ? "positiv" : "negativ"}">${prozentText(sSchnitt)}</span><span class="name">Ø Schein-CLV (deine Quote)</span></div>
+      <div class="kennzahl"><span class="wert ${kleinSchein ? "" : (sSchnitt >= 0 ? "positiv" : "negativ")}">${prozentText(sSchnitt)}</span><span class="name">Ø Schein-CLV (deine Quote)</span></div>
       <div class="kennzahl"><span class="wert">${scheinWerte.length}</span><span class="name">${scheinWerte.length === 1 ? "Schein" : "Scheine"} mit Schlussquoten für alle Spiele</span></div>
-    </div>
+    </div>${kleinSchein ? '<p class="fussnote">' + stichprobenHinweis(scheinWerte.length) + "</p>" : ""}
     <p class="fussnote">Unterschied der beiden Werte: Die CLV oben vergleicht jedes Spiel einzeln – App-Quote gegen Schlussquote des Spiels. Der Schein-CLV hier vergleicht den ganzen Schein auf einmal: deine effektive Gesamtquote gegen das Produkt aller Schlussquoten des Scheins. ${mitEigener ? "Bei " + mitEigener + " von " + scheinWerte.length + " Scheinen zählt deine eingetragene Betano-Quote, sonst die App-Quote." : "Es zählt die App-Quote, weil du noch keine eigene Betano-Quote eingetragen hast – mit deiner echten Quote wird der Wert für dich persönlich genauer."}</p>`;
   }
+  const kleinSpiel = werte.length < STICHPROBEN_GRENZE;
   box.innerHTML = `
     <div class="kennzahlen">
-      <div class="kennzahl"><span class="wert ${schnitt >= 0 ? "positiv" : "negativ"}">${prozentText(schnitt)}</span><span class="name">Ø CLV (Schlussquoten-Vergleich)</span></div>
+      <div class="kennzahl"><span class="wert ${kleinSpiel ? "" : (schnitt >= 0 ? "positiv" : "negativ")}">${prozentText(schnitt)}</span><span class="name">Ø CLV (Schlussquoten-Vergleich)</span></div>
       <div class="kennzahl"><span class="wert">${positiv} von ${werte.length}</span><span class="name">Spiele besser als der Schlusskurs</span></div>
       <div class="kennzahl"><span class="wert">${Math.round(positiv / werte.length * 100)} %</span><span class="name">Anteil Spiele mit positiver CLV</span></div>
-    </div>${scheinBlock}
+    </div>${kleinSpiel ? '<p class="fussnote">' + stichprobenHinweis(werte.length) + "</p>" : ""}${scheinBlock}
     <p class="fussnote">So liest du das: Die Schlussquote ist der Marktpreis kurz vor Anpfiff – sie enthält bereits alle Informationen (Aufstellungen, Nachrichten, Wetter). Wer regelmäßig eine bessere Quote bekommt als diese Schlussquote (positive CLV), schlägt den Markt an seiner stärksten Stelle. Das gilt als ehrlichstes Qualitätszeichen überhaupt – ehrlicher als die Trefferquote, weil es nicht vom Zufall einzelner Ergebnisse abhängt.</p>`;
+}
+
+// Transparenz nach Zeitraum (Punkt 4): Bilanz der eigenen abgerechneten
+// Scheine – gesetzte System-Scheine plus eigene eingetragene Scheine – für
+// die laufende Kalenderwoche (ab Montag), den laufenden Kalendermonat und
+// gesamt. Der Zeitraum zählt nach dem Datum des Scheins. CLV-Schnitt und
+// Brier-Wert kommen aus den abgerechneten Spielen der gesetzten
+// System-Scheine (eigene Scheine haben keine Einzelspiele mit
+// Schlussquoten/Wahrscheinlichkeiten). Nicht berechenbare Werte zeigt die
+// Tabelle als „–“ statt als 0.
+function zeitraumGrenzen() {
+  const jetzt = new Date();
+  const iso = (d) => d.toLocaleDateString("en-CA");
+  const montag = new Date(jetzt.getFullYear(), jetzt.getMonth(),
+    jetzt.getDate() - ((jetzt.getDay() + 6) % 7));
+  const monatsStart = new Date(jetzt.getFullYear(), jetzt.getMonth(), 1);
+  return [
+    { name: "Woche", von: iso(montag), bis: iso(jetzt) },
+    { name: "Monat", von: iso(monatsStart), bis: iso(jetzt) },
+    { name: "Gesamt", von: null, bis: null }
+  ];
+}
+function transparenzZeile(grenze) {
+  const imZeitraum = (datum) => !grenze.von || (datum >= grenze.von && datum <= grenze.bis);
+  const kombis = (DATEN.kombis || []).filter(k => istGesetzt(k) &&
+    (k.status === "gewonnen" || k.status === "verloren") && imZeitraum(k.datum));
+  const eigene = EIGENE_SCHEINE.filter(s =>
+    (s.status === "gewonnen" || s.status === "verloren") && imZeitraum(s.datum));
+  const alle = kombis.map(kombiAlsTipp).concat(eigene.map(eigenerAlsTipp));
+  const einsaetze = alle.reduce((s, t) => s + t.einsatz, 0);
+  const bilanz = alle.reduce((s, t) => s + rundeCent(tippBilanz(t)), 0);
+  const clvWerte = [];
+  let brierSumme = 0, brierAnzahl = 0;
+  kombis.forEach(k => (k.beine || []).forEach(b => {
+    if (b.status !== "gewonnen" && b.status !== "verloren") return;
+    const clv = clvWert(b);
+    if (clv !== null) clvWerte.push(clv);
+    const p = (b.wahrscheinlichkeit || 0) / 100;
+    const y = b.status === "gewonnen" ? 1 : 0;
+    brierSumme += (p - y) * (p - y);
+    brierAnzahl++;
+  }));
+  return {
+    name: grenze.name,
+    anzahl: alle.length,
+    trefferquote: alle.length ? alle.filter(t => t.status === "gewonnen").length / alle.length * 100 : null,
+    bilanz: alle.length ? bilanz : null,
+    ertrag: einsaetze > 0 ? bilanz / einsaetze : null,
+    clv: clvWerte.length ? clvWerte.reduce((s, v) => s + v, 0) / clvWerte.length : null,
+    brier: brierAnzahl ? brierSumme / brierAnzahl : null
+  };
+}
+function zeichneTransparenz() {
+  const box = document.getElementById("st-transparenz");
+  if (!box || !DATEN) return;
+  const zeilen = zeitraumGrenzen().map(transparenzZeile);
+  if (!zeilen[zeilen.length - 1].anzahl) {
+    box.innerHTML = '<p class="leer">Noch keine abgerechneten Scheine – sobald dein erster Schein entschieden ist, siehst du hier deine Bilanz nach Woche, Monat und Gesamt.</p>';
+    return;
+  }
+  const zeileHtml = (z) => `
+    <tr>
+      <td>${z.name}</td>
+      <td class="zahl">${z.anzahl}</td>
+      <td class="zahl">${z.trefferquote === null ? "–" : Math.round(z.trefferquote) + " %"}</td>
+      <td class="zahl">${z.bilanz === null ? "–" : `<span class="${z.bilanz >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(z.bilanz)}</span>`}</td>
+      <td class="zahl">${z.ertrag === null ? "–" : prozentText(z.ertrag)}</td>
+      <td class="zahl">${z.clv === null ? "–" : prozentText(z.clv)}</td>
+      <td class="zahl">${z.brier === null ? "–" : z.brier.toFixed(3).replace(".", ",")}</td>
+    </tr>`;
+  box.innerHTML = `
+    <div class="transparenz-wrap">
+    <table class="transparenz-tabelle">
+      <thead><tr><th>Zeitraum</th><th class="zahl">Scheine</th><th class="zahl">Trefferquote</th><th class="zahl">Bilanz</th><th class="zahl">Ertrag</th><th class="zahl">CLV-Schnitt</th><th class="zahl">Brier-Wert</th></tr></thead>
+      <tbody>${zeilen.map(zeileHtml).join("")}</tbody>
+    </table>
+    </div>
+    <p class="fussnote">So wird gerechnet: Bilanz ist der Reingewinn nach Abzug der 5,3 % Gebühr, Ertrag ist die Bilanz geteilt durch die Summe der Einsätze. CLV-Schnitt und Brier-Wert stammen aus den Spielen der gesetzten System-Scheine, weil nur diese Schlussquoten und Wahrscheinlichkeiten haben. Ein „–“ heißt: Für diesen Zeitraum gibt es dafür noch keine Daten.</p>`;
 }
 
 // Punkt 2: Segment-Auswertung. Die Bilanz eines abgerechneten Scheins wird
@@ -841,11 +932,17 @@ function segmentZeilen(schluesselFn) {
 }
 function segmentTabelle(titel, zeilen) {
   if (!zeilen.length) return "";
-  return `<h4 class="auswertung-titel">${titel}</h4><div class="szenarien">` + zeilen.map(z => `
-    <div class="szenario-zeile ${z.bilanz < 0 ? "sz-minus" : z.bilanz > 0 ? "sz-plus" : "sz-mix"}">
-      <span class="sz-name">${z.name}<span class="sz-detail">${z.n} ${z.n === 1 ? "Spiel" : "Spiele"} · Trefferquote ${Math.round(z.treffer / z.n * 100)} %</span></span>
-      <span class="sz-wert ${z.bilanz >= 0 ? "positiv" : "negativ"}">${vorzeichenEuro(z.bilanz)}</span>
-    </div>`).join("") + "</div>";
+  return `<h4 class="auswertung-titel">${titel}</h4><div class="szenarien">` + zeilen.map(z => {
+    // Stichproben-Ehrlichkeit: Segmente mit weniger als 100 Spielen ohne
+    // Grün/Rot-Betonung zeigen und in der Zeile sichtbar kennzeichnen.
+    const klein = z.n < STICHPROBEN_GRENZE;
+    const rahmen = klein ? "" : (z.bilanz < 0 ? "sz-minus" : z.bilanz > 0 ? "sz-plus" : "sz-mix");
+    return `
+    <div class="szenario-zeile ${rahmen}">
+      <span class="sz-name">${z.name}<span class="sz-detail">${z.n} ${z.n === 1 ? "Spiel" : "Spiele"} · Trefferquote ${Math.round(z.treffer / z.n * 100)} %${klein ? " · " + stichprobenHinweis(z.n) : ""}</span></span>
+      <span class="sz-wert ${klein ? "" : (z.bilanz >= 0 ? "positiv" : "negativ")}">${vorzeichenEuro(z.bilanz)}</span>
+    </div>`;
+  }).join("") + "</div>";
 }
 function zeichneAuswertung() {
   const box = document.getElementById("st-auswertung");
@@ -907,17 +1004,20 @@ function zeichneKalibrierung() {
     const prognose = bk.prognoseSumme / bk.n;
     const ist = bk.treffer / bk.n * 100;
     const abweichung = ist - prognose;
+    // Stichproben-Ehrlichkeit: Buckets mit weniger als 100 Spielen ohne
+    // Grün/Rot-Betonung zeigen und in der Zeile sichtbar kennzeichnen.
+    const klein = bk.n < STICHPROBEN_GRENZE;
     return `
-    <div class="szenario-zeile ${Math.abs(abweichung) <= 10 ? "sz-plus" : "sz-mix"}">
-      <span class="sz-name">Vorhersage ${bk.name}<span class="sz-detail">${bk.n} ${bk.n === 1 ? "Spiel" : "Spiele"} · vorhergesagt Ø ${prognose.toFixed(1).replace(".", ",")} % · tatsächlich getroffen ${ist.toFixed(1).replace(".", ",")} %</span></span>
-      <span class="sz-wert ${abweichung >= 0 ? "positiv" : "negativ"}">${abweichung >= 0 ? "+" : "−"}${Math.abs(abweichung).toFixed(1).replace(".", ",")} %</span>
+    <div class="szenario-zeile ${klein ? "" : (Math.abs(abweichung) <= 10 ? "sz-plus" : "sz-mix")}">
+      <span class="sz-name">Vorhersage ${bk.name}<span class="sz-detail">${bk.n} ${bk.n === 1 ? "Spiel" : "Spiele"} · vorhergesagt Ø ${prognose.toFixed(1).replace(".", ",")} % · tatsächlich getroffen ${ist.toFixed(1).replace(".", ",")} %${klein ? " · " + stichprobenHinweis(bk.n) : ""}</span></span>
+      <span class="sz-wert ${klein ? "" : (abweichung >= 0 ? "positiv" : "negativ")}">${abweichung >= 0 ? "+" : "−"}${Math.abs(abweichung).toFixed(1).replace(".", ",")} %</span>
     </div>`;
   }).join("");
   box.innerHTML = `
     <div class="kennzahlen">
       <div class="kennzahl"><span class="wert">${k.brier.toFixed(3).replace(".", ",")}</span><span class="name">Brier-Wert (0 = perfekt, kleiner = besser)</span></div>
       <div class="kennzahl"><span class="wert">${k.anzahl}</span><span class="name">Spiele mit Ergebnis ausgewertet</span></div>
-    </div>
+    </div>${k.anzahl < STICHPROBEN_GRENZE ? '<p class="fussnote">' + stichprobenHinweis(k.anzahl) + "</p>" : ""}
     <div class="szenarien">${zeilen}</div>
     <p class="fussnote">So liest du das: Steht bei „Vorhersage 70–80 %“ auch tatsächlich ungefähr 70–80 % Trefferquote, sind die Prozentzahlen der App ehrlich. Liegt die Wirklichkeit deutlich darunter, sind die Vorhersagen zu optimistisch.${k.anzahl < 30 ? " Achtung: Erst " + k.anzahl + " Spiele ausgewertet – unter 30 Spielen ist dieser Check noch wenig aussagekräftig." : ""}</p>`;
 }
@@ -1373,6 +1473,7 @@ function zeichneAlles() {
   }
 
   zeichneKurve(sim);
+  zeichneTransparenz();
   zeichnePreisqualitaet();
   zeichneAuswertung();
   zeichneKalibrierung();
