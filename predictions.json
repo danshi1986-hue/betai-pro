@@ -9,7 +9,248 @@
     "tag": 1
   },
   "tipps": [],
-  "kombis": [],
+  "kombis": [
+    {
+      "id": 1,
+      "datum": "2026-12-19",
+      "name": "Ersatz-Kombi 1",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). FC Barcelona schießt 4,00 Tore pro Spiel (68 Tore in 17 Spielen, Ligabestwert) und Real Sociedad kassiert 2,00 pro Spiel; dazu Über 2,5 Tore als Marktquote 1,17 (keine Betano-Quote auffindbar, Markt-Schätzung). FC Utrecht kassiert 2,75 Tore pro Spiel, der SC Heerenveen schießt 2,12 pro Spiel, und alle letzten 6 direkten Duelle hatten mindestens 2 Tore – Über 1,5 Tore (Quote 1,17, Markt-Schätzung, aus der Über-2,5-Linie des Marktes abgeleitet). Ehrlich: Ohne Mehrwert-Prüfung ist die Buchmacher-Marge nicht geschlagen, und die Kombi-Chance (ca. 69 %) liegt deutlich unter den Einzel-Chancen.",
+      "beine": [
+        {
+          "spiel": "FC Barcelona – Real Sociedad",
+          "sportart": "Fußball",
+          "liga": "La Liga",
+          "anstoss": "2026-12-19T21:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.17,
+          "wahrscheinlichkeit": 82,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.17
+            }
+          ],
+          "form": "Barcelona: 4,00 Tore/Spiel geschossen · Real Sociedad: 2,00/Spiel kassiert"
+        },
+        {
+          "spiel": "FC Utrecht – SC Heerenveen",
+          "sportart": "Fußball",
+          "liga": "Eredivisie",
+          "anstoss": "2026-12-19T21:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.17,
+          "wahrscheinlichkeit": 84,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.17
+            }
+          ],
+          "form": "Utrecht: 2,75 Tore/Spiel kassiert · Heerenveen: 2,12/Spiel geschossen · letzte 6 Duelle alle über 1,5 Tore"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "datum": "2026-12-19",
+      "name": "Ersatz-Kombi 2",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). Bayer Leverkusen schießt 2,46 Tore pro Spiel, Eintracht Frankfurt kassiert 1,92 pro Spiel; alle letzten 6 direkten Duelle endeten mit mindestens 3 Toren und Leverkusen gewann alle 6 (klarer Lieblingsgegner) – Über 2,5 Tore (Marktquote 1,21, keine Betano-Quote auffindbar, Markt-Schätzung). RB Leipzigs Spiele haben im Schnitt 4,54 Tore (2,77 geschossen, 1,77 kassiert), und 4 der letzten 6 Duelle gegen Borussia Dortmund gingen über 2,5 Tore – Über 2,5 Tore (Marktquote 1,23, Markt-Schätzung). Ehrlich: Ohne Mehrwert-Prüfung ist die Marge nicht geschlagen; Kombi-Chance ca. 61 %.",
+      "beine": [
+        {
+          "spiel": "Bayer 04 Leverkusen – Eintracht Frankfurt",
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "anstoss": "2026-12-19T15:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.21,
+          "wahrscheinlichkeit": 79,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.21
+            }
+          ],
+          "form": "Leverkusen: 2,46 Tore/Spiel geschossen · Frankfurt: 1,92/Spiel kassiert · letzte 6 Duelle alle über 2,5 Tore"
+        },
+        {
+          "spiel": "RB Leipzig – Borussia Dortmund",
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "anstoss": "2026-12-19T18:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.23,
+          "wahrscheinlichkeit": 77,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.23
+            }
+          ],
+          "form": "Leipzig: 4,54 Tore je Spiel (2,77 geschossen, 1,77 kassiert) · 4 der letzten 6 Duelle über 2,5 Tore"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "datum": "2026-12-19",
+      "name": "Ersatz-Kombi 3",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). Der FC Augsburg schießt 2,38 und kassiert 1,92 Tore pro Spiel (4,31 Tore je Spiel, zweithöchster Wert der Liga), Paderborn kassiert 1,62 pro Spiel – Über 2,5 Tore (Marktquote 1,35, keine Betano-Quote auffindbar, Markt-Schätzung). Mainz' Spiele haben 4,08 Tore im Schnitt (1,92 geschossen, 2,15 kassiert), und 4 der letzten 6 Duelle gegen Köln hatten mindestens 2 Tore – Über 1,5 Tore (Quote 1,20, Markt-Schätzung, aus der Über-2,5-Linie abgeleitet). Ehrlich: Kombi-Chance nur ca. 57 %, Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "FC Augsburg – SC Paderborn 07",
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "anstoss": "2026-12-19T15:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.35,
+          "wahrscheinlichkeit": 70,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.35
+            }
+          ],
+          "form": "Augsburg: 2,38 Tore/Spiel geschossen, 1,92 kassiert · Paderborn: 1,62/Spiel kassiert"
+        },
+        {
+          "spiel": "1. FSV Mainz 05 – 1. FC Köln",
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "anstoss": "2026-12-19T15:30:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.2,
+          "wahrscheinlichkeit": 81,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.2
+            }
+          ],
+          "form": "Mainz: 4,08 Tore je Spiel (1,92 geschossen, 2,15 kassiert) · 4 der letzten 6 Duelle über 1,5 Tore"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "datum": "2026-12-19",
+      "name": "Ersatz-Kombi 4",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). Manchester City (Tabellenplatz 2, 2,00 Tore pro Spiel) gegen Hull City (Platz 6) – Sieg Manchester City (Marktquote 1,21, keine Betano-Quote auffindbar, Markt-Schätzung). Norwich Citys Spiele haben 3,48 Tore im Schnitt (1,95 geschossen, 1,52 kassiert), die der Wolverhampton Wanderers 2,76 – Über 1,5 Tore (Quote 1,21, Markt-Schätzung, aus der Über-2,5-Linie abgeleitet). Ehrlich: Kombi-Chance ca. 63 %, Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "Manchester City – Hull City",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-19T16:00:00",
+          "tipp": "Sieg Manchester City",
+          "quote": 1.21,
+          "wahrscheinlichkeit": 79,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.21
+            }
+          ],
+          "form": "Man City: Platz 2, 2,00 Tore/Spiel · Hull: Platz 6"
+        },
+        {
+          "spiel": "Norwich City – Wolverhampton Wanderers",
+          "sportart": "Fußball",
+          "liga": "Championship",
+          "anstoss": "2026-12-19T16:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.21,
+          "wahrscheinlichkeit": 80,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.21
+            }
+          ],
+          "form": "Norwich: 3,48 Tore je Spiel (1,95 geschossen, 1,52 kassiert) · Wolves: 2,76 Tore je Spiel"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "datum": "2026-12-19",
+      "name": "Ersatz-Kombi 5",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). Elversbergs Spiele haben 4,08 Tore im Schnitt (2,00 geschossen, 2,08 kassiert) und der Hamburger SV kassiert 2,15 Tore pro Spiel – Über 2,5 Tore (Marktquote 1,50, keine Betano-Quote auffindbar, Markt-Schätzung). Coventry City kassiert 2,20 Tore pro Spiel, und Bournemouth ist in den letzten 4 direkten Duellen ungeschlagen (3 Siege, 1 Unentschieden) – Sieg AFC Bournemouth (Marktquote 1,41, Markt-Schätzung). Ehrlich: Das ist der schwächste der fünf Ersatz-Scheine (Kombi-Chance nur ca. 43 %).",
+      "beine": [
+        {
+          "spiel": "SV 07 Elversberg – Hamburger SV",
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "anstoss": "2026-12-19T15:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.5,
+          "wahrscheinlichkeit": 63,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.5
+            }
+          ],
+          "form": "Elversberg: 4,08 Tore je Spiel (2,00 geschossen, 2,08 kassiert) · HSV: 2,15/Spiel kassiert"
+        },
+        {
+          "spiel": "AFC Bournemouth – Coventry City",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-19T16:00:00",
+          "tipp": "Sieg AFC Bournemouth",
+          "quote": 1.41,
+          "wahrscheinlichkeit": 68,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-19T13:14:05",
+              "quote": 1.41
+            }
+          ],
+          "form": "Coventry: 2,20 Tore/Spiel kassiert · Bournemouth in den letzten 4 Duellen ungeschlagen (3 Siege)"
+        }
+      ]
+    }
+  ],
   "systemSchatten": [],
   "einzelSchatten": []
 }

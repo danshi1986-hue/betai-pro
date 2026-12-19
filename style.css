@@ -394,6 +394,16 @@ body.passwort-modus #login-schirm { display: block; }
 }
 .fehler-hinweis { color: #fbbf24; font-weight: 700; }
 
+/* Ersatz-Scheine: sichtbar gekennzeichnet */
+.ersatz-abzeichen {
+  background: var(--blau);
+  color: var(--bg);
+  border: 1px solid var(--blau);
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.ersatz-hinweis { color: var(--blau); font-weight: 700; margin: 4px 0 8px; }
+
 /* Betano-Button (Meine Scheine) */
 .betano-zeile { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
 .betano-btn {
