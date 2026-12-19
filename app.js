@@ -561,7 +561,8 @@ const FALLBACK = {
   },
   "tipps": [],
   "kombis": [],
-  "systemSchatten": []
+  "systemSchatten": [],
+  "einzelSchatten": []
 };
 
 async function ladeDaten() {
