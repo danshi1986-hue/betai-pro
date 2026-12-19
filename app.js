@@ -614,8 +614,8 @@ const FALLBACK = {
       "datum": "2026-12-19",
       "name": "Ersatz-Kombi 2",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "RB Leipzig – Borussia Dortmund 2:0, Bein verloren",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). Bayer Leverkusen schießt 2,46 Tore pro Spiel, Eintracht Frankfurt kassiert 1,92 pro Spiel; alle letzten 6 direkten Duelle endeten mit mindestens 3 Toren und Leverkusen gewann alle 6 (klarer Lieblingsgegner) – Über 2,5 Tore (Marktquote 1,21, keine Betano-Quote auffindbar, Markt-Schätzung). RB Leipzigs Spiele haben im Schnitt 4,54 Tore (2,77 geschossen, 1,77 kassiert), und 4 der letzten 6 Duelle gegen Borussia Dortmund gingen über 2,5 Tore – Über 2,5 Tore (Marktquote 1,23, Markt-Schätzung). Ehrlich: Ohne Mehrwert-Prüfung ist die Marge nicht geschlagen; Kombi-Chance ca. 61 %.",
       "beine": [
@@ -650,15 +650,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.23,
           "wahrscheinlichkeit": 77,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "2:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-19T13:14:05",
               "quote": 1.23
+            },
+            {
+              "zeit": "2026-12-19T20:29:32",
+              "quote": 1.25
             }
           ],
-          "form": "Leipzig: 4,54 Tore je Spiel (2,77 geschossen, 1,77 kassiert) · 4 der letzten 6 Duelle über 2,5 Tore"
+          "form": "Leipzig: 4,54 Tore je Spiel (2,77 geschossen, 1,77 kassiert) · 4 der letzten 6 Duelle über 2,5 Tore",
+          "quoteSchluss": 1.25
         }
       ]
     },
