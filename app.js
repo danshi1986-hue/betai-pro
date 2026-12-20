@@ -856,8 +856,8 @@ const FALLBACK = {
       "datum": "2026-12-20",
       "name": "Ersatz-Kombi 1",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "SC Freiburg – VfB Stuttgart 1:1, Spiel verloren",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). SC Freiburg schießt 2,15 Tore pro Spiel und der VfB Stuttgart kassiert 1,77 pro Spiel; Freiburgs Spiele haben 3,23 Tore im Schnitt, Stuttgarts 3,38 – Über 2,5 Tore (beste Marktquote 1,64, keine Betano-Quote auffindbar, Markt-Schätzung). Union Berlins Spiele haben 3,31 Tore im Schnitt, Hoffenheims 3,38, und die direkten Duelle waren torreich: 3,5 bis 3,7 Tore pro Duell, 71 bis 80 Prozent über 2,5 Tore – Über 2,5 Tore (beste Marktquote 1,42, Markt-Schätzung). Ehrlich: Ohne Mehrwert-Prüfung ist die Buchmacher-Marge nicht geschlagen; Kombi-Chance nur ca. 42 Prozent.",
       "beine": [
@@ -869,15 +869,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.64,
           "wahrscheinlichkeit": 62,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "1:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.64
+            },
+            {
+              "zeit": "2026-12-20T17:26:38+01:00",
+              "quote": 1.6
             }
           ],
-          "form": "Freiburg: 2,15 Tore/Spiel geschossen, 1,08 kassiert · Stuttgart: 1,62 geschossen, 1,77 kassiert"
+          "form": "Freiburg: 2,15 Tore/Spiel geschossen, 1,08 kassiert · Stuttgart: 1,62 geschossen, 1,77 kassiert",
+          "quoteSchluss": 1.6
         },
         {
           "spiel": "1. FC Union Berlin – TSG Hoffenheim",
@@ -917,15 +922,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.54,
           "wahrscheinlichkeit": 60,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "4:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.54
+            },
+            {
+              "zeit": "2026-12-20T17:26:38+01:00",
+              "quote": 1.49
             }
           ],
-          "form": "Brighton: 1,87 Tore/Spiel geschossen, 0,73 kassiert · Ipswich: 2,07/Spiel kassiert · Modelle erwarten 3,1–3,3 Tore"
+          "form": "Brighton: 1,87 Tore/Spiel geschossen, 0,73 kassiert · Ipswich: 2,07/Spiel kassiert · Modelle erwarten 3,1–3,3 Tore",
+          "quoteSchluss": 1.49
         },
         {
           "spiel": "FC Arsenal – Manchester United",
@@ -1084,15 +1094,20 @@ const FALLBACK = {
           "tipp": "Über 1,5 Tore",
           "quote": 1.28,
           "wahrscheinlichkeit": 78,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.28
+            },
+            {
+              "zeit": "2026-12-20T17:26:38+01:00",
+              "quote": 1.28
             }
           ],
-          "form": "Monza: 3,60 Tore je Spiel, 2,00/Spiel kassiert · Venedig: 2,40 Tore je Spiel"
+          "form": "Monza: 3,60 Tore je Spiel, 2,00/Spiel kassiert · Venedig: 2,40 Tore je Spiel",
+          "quoteSchluss": 1.28
         }
       ]
     }
