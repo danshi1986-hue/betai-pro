@@ -1056,15 +1056,20 @@ const FALLBACK = {
           "tipp": "Über 1,5 Tore",
           "quote": 1.25,
           "wahrscheinlichkeit": 80,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.25
+            },
+            {
+              "zeit": "2026-12-20T21:29:21+01:00",
+              "quote": 1.2
             }
           ],
-          "form": "Gladbach: 4,00 Tore je Spiel, 2,62/Spiel kassiert · Schalke: 0,69/Spiel geschossen"
+          "form": "Gladbach: 4,00 Tore je Spiel, 2,62/Spiel kassiert · Schalke: 0,69/Spiel geschossen",
+          "quoteSchluss": 1.2
         }
       ]
     },
