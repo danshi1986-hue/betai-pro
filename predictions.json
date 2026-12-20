@@ -3,10 +3,10 @@
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-19",
+    "stand": "2026-12-20",
     "startguthaben": 50,
     "startDatum": "2026-12-19",
-    "tag": 1
+    "tag": 2
   },
   "tipps": [],
   "kombis": [
@@ -297,6 +297,246 @@
           ],
           "form": "Coventry: 2,20 Tore/Spiel kassiert · Bournemouth in den letzten 4 Duellen ungeschlagen (3 Siege)",
           "quoteSchluss": 1.4
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "datum": "2026-12-20",
+      "name": "Ersatz-Kombi 1",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). SC Freiburg schießt 2,15 Tore pro Spiel und der VfB Stuttgart kassiert 1,77 pro Spiel; Freiburgs Spiele haben 3,23 Tore im Schnitt, Stuttgarts 3,38 – Über 2,5 Tore (beste Marktquote 1,64, keine Betano-Quote auffindbar, Markt-Schätzung). Union Berlins Spiele haben 3,31 Tore im Schnitt, Hoffenheims 3,38, und die direkten Duelle waren torreich: 3,5 bis 3,7 Tore pro Duell, 71 bis 80 Prozent über 2,5 Tore – Über 2,5 Tore (beste Marktquote 1,42, Markt-Schätzung). Ehrlich: Ohne Mehrwert-Prüfung ist die Buchmacher-Marge nicht geschlagen; Kombi-Chance nur ca. 42 Prozent.",
+      "beine": [
+        {
+          "spiel": "SC Freiburg – VfB Stuttgart",
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "anstoss": "2026-12-20T15:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.64,
+          "wahrscheinlichkeit": 62,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.64
+            }
+          ],
+          "form": "Freiburg: 2,15 Tore/Spiel geschossen, 1,08 kassiert · Stuttgart: 1,62 geschossen, 1,77 kassiert"
+        },
+        {
+          "spiel": "1. FC Union Berlin – TSG Hoffenheim",
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "anstoss": "2026-12-20T17:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.42,
+          "wahrscheinlichkeit": 68,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.42
+            }
+          ],
+          "form": "Union: 3,31 Tore je Spiel, 2,46/Spiel kassiert · Hoffenheim: 3,38 Tore je Spiel · direkte Duelle 3,5–3,7 Tore pro Spiel"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "datum": "2026-12-20",
+      "name": "Ersatz-Kombi 2",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt. Brighton schießt 1,87 Tore pro Spiel und Ipswich kassiert 2,07 pro Spiel; mehrere Prognose-Modelle erwarten 3,1 bis 3,3 Tore in diesem Spiel – Über 2,5 Tore (beste Marktquote 1,54, keine Betano-Quote auffindbar, Markt-Schätzung). Manchester United kassiert 2,13 Tore pro Spiel, Arsenals Spiele und Uniteds Spiele (3,40 Tore im Schnitt) sind torreich, eine Vorschau sagt 3:1 für Arsenal voraus – Über 2,5 Tore (beste Marktquote 1,45, Markt-Schätzung). Ehrlich: Kombi-Chance nur ca. 38 Prozent, Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "Brighton & Hove Albion – Ipswich Town",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-20T15:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.54,
+          "wahrscheinlichkeit": 60,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.54
+            }
+          ],
+          "form": "Brighton: 1,87 Tore/Spiel geschossen, 0,73 kassiert · Ipswich: 2,07/Spiel kassiert · Modelle erwarten 3,1–3,3 Tore"
+        },
+        {
+          "spiel": "FC Arsenal – Manchester United",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-20T17:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.45,
+          "wahrscheinlichkeit": 63,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.45
+            }
+          ],
+          "form": "Arsenal: 1,67 Tore/Spiel geschossen · Man United: 3,40 Tore je Spiel, 2,13/Spiel kassiert"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "datum": "2026-12-20",
+      "name": "Ersatz-Kombi 3",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik, Tabelle und direkten Duellen ausgewählt. Málaga ist Tabellenletzter, noch ohne Sieg (0 Siege, 5 Unentschieden, 11 Niederlagen, 5 Punkte) und kassiert 2,50 Tore pro Spiel; Rayo Vallecano hat 18 Punkte – Sieg Rayo Vallecano (beste Marktquote 1,56, keine Betano-Quote auffindbar, Markt-Schätzung; ehrlich: Rayo schießt selbst nur 1,13 Tore pro Spiel). Real Madrid ist Zweiter mit 40 Punkten, schießt 2,59 Tore pro Spiel und hat die letzten 10 direkten Duelle gegen Deportivo alle gewonnen (8 davon über 2,5 Tore) – Sieg Real Madrid (beste Marktquote 1,19, Markt-Schätzung). Ehrlich: Kombi-Chance ca. 52 Prozent, Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "Rayo Vallecano – FC Málaga",
+          "sportart": "Fußball",
+          "liga": "La Liga",
+          "anstoss": "2026-12-20T14:00:00",
+          "tipp": "Sieg Rayo Vallecano",
+          "quote": 1.56,
+          "wahrscheinlichkeit": 62,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.56
+            }
+          ],
+          "form": "Rayo: Platz 14, 18 Punkte · Málaga: Platz 20, 5 Punkte, 0 Siege, 2,50 Tore/Spiel kassiert"
+        },
+        {
+          "spiel": "Deportivo La Coruña – Real Madrid",
+          "sportart": "Fußball",
+          "liga": "La Liga",
+          "anstoss": "2026-12-20T21:00:00",
+          "tipp": "Sieg Real Madrid",
+          "quote": 1.19,
+          "wahrscheinlichkeit": 84,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.19
+            }
+          ],
+          "form": "Real Madrid: Platz 2, 40 Punkte, 2,59 Tore/Spiel · letzte 10 direkten Duelle alle gewonnen"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "datum": "2026-12-20",
+      "name": "Ersatz-Kombi 4",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt. Atalantas Spiele haben 3,67 Tore im Schnitt, Atalanta schießt 1,87 Tore pro Spiel – Über 2,5 Tore (beste Marktquote 1,42, keine Betano-Quote auffindbar, Markt-Schätzung). Borussia Mönchengladbachs Spiele haben 4,00 Tore im Schnitt und Gladbach kassiert 2,62 Tore pro Spiel – Über 1,5 Tore (Quote 1,25, Markt-Schätzung, aus der Über-2,5-Linie des Marktes abgeleitet; ehrlich: Schalke schießt nur 0,69 Tore pro Spiel, das Tor-Signal kommt fast nur von Gladbach). Ehrlich: Kombi-Chance ca. 53 Prozent, Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "Atalanta Bergamo – SSC Neapel",
+          "sportart": "Fußball",
+          "liga": "Serie A",
+          "anstoss": "2026-12-20T20:45:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.42,
+          "wahrscheinlichkeit": 66,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.42
+            }
+          ],
+          "form": "Atalanta: 3,67 Tore je Spiel, 1,87/Spiel geschossen · Neapel: 1,33 geschossen, 1,07 kassiert"
+        },
+        {
+          "spiel": "FC Schalke 04 – Borussia Mönchengladbach",
+          "sportart": "Fußball",
+          "liga": "Bundesliga",
+          "anstoss": "2026-12-20T19:30:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.25,
+          "wahrscheinlichkeit": 80,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.25
+            }
+          ],
+          "form": "Gladbach: 4,00 Tore je Spiel, 2,62/Spiel kassiert · Schalke: 0,69/Spiel geschossen"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "datum": "2026-12-20",
+      "name": "Ersatz-Kombi 5",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik und Tabelle ausgewählt. Deportivo Alavés steht mit 21 Punkten auf Platz 10, Elche mit 12 Punkten auf Platz 19; Elche kassiert 1,63 Tore pro Spiel, Alavés schießt 1,56 – Sieg Deportivo Alavés (beste Marktquote 1,85, keine Betano-Quote auffindbar, Markt-Schätzung). Monzas Spiele haben 3,60 Tore im Schnitt und Monza kassiert 2,00 Tore pro Spiel, Venedigs Spiele 2,40 – Über 1,5 Tore (Quote 1,28, Markt-Schätzung, aus der Über-2,5-Linie abgeleitet). Ehrlich: Das ist der schwächste Ersatz-Schein (Kombi-Chance ca. 44 Prozent), Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "Deportivo Alavés – FC Elche",
+          "sportart": "Fußball",
+          "liga": "La Liga",
+          "anstoss": "2026-12-20T18:30:00",
+          "tipp": "Sieg Deportivo Alavés",
+          "quote": 1.85,
+          "wahrscheinlichkeit": 56,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.85
+            }
+          ],
+          "form": "Alavés: Platz 10, 21 Punkte, 1,56 Tore/Spiel · Elche: Platz 19, 12 Punkte, 1,63/Spiel kassiert"
+        },
+        {
+          "spiel": "FC Venedig – AC Monza",
+          "sportart": "Fußball",
+          "liga": "Serie A",
+          "anstoss": "2026-12-20T15:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.28,
+          "wahrscheinlichkeit": 78,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-20T08:03:29+00:00",
+              "quote": 1.28
+            }
+          ],
+          "form": "Monza: 3,60 Tore je Spiel, 2,00/Spiel kassiert · Venedig: 2,40 Tore je Spiel"
         }
       ]
     }
