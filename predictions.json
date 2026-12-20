@@ -414,15 +414,20 @@
           "tipp": "Sieg Rayo Vallecano",
           "quote": 1.56,
           "wahrscheinlichkeit": 62,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "3:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.56
+            },
+            {
+              "zeit": "2026-12-20T15:56:01+01:00",
+              "quote": 1.5
             }
           ],
-          "form": "Rayo: Platz 14, 18 Punkte · Málaga: Platz 20, 5 Punkte, 0 Siege, 2,50 Tore/Spiel kassiert"
+          "form": "Rayo: Platz 14, 18 Punkte · Málaga: Platz 20, 5 Punkte, 0 Siege, 2,50 Tore/Spiel kassiert",
+          "quoteSchluss": 1.5
         },
         {
           "spiel": "Deportivo La Coruña – Real Madrid",
