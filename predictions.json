@@ -421,8 +421,8 @@
       "datum": "2026-12-20",
       "name": "Ersatz-Kombi 3",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Deportivo La Coruña – Real Madrid 0:3, Spiel gewonnen",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik, Tabelle und direkten Duellen ausgewählt. Málaga ist Tabellenletzter, noch ohne Sieg (0 Siege, 5 Unentschieden, 11 Niederlagen, 5 Punkte) und kassiert 2,50 Tore pro Spiel; Rayo Vallecano hat 18 Punkte – Sieg Rayo Vallecano (beste Marktquote 1,56, keine Betano-Quote auffindbar, Markt-Schätzung; ehrlich: Rayo schießt selbst nur 1,13 Tore pro Spiel). Real Madrid ist Zweiter mit 40 Punkten, schießt 2,59 Tore pro Spiel und hat die letzten 10 direkten Duelle gegen Deportivo alle gewonnen (8 davon über 2,5 Tore) – Sieg Real Madrid (beste Marktquote 1,19, Markt-Schätzung). Ehrlich: Kombi-Chance ca. 52 Prozent, Marge nicht geschlagen.",
       "beine": [
@@ -457,15 +457,20 @@
           "tipp": "Sieg Real Madrid",
           "quote": 1.19,
           "wahrscheinlichkeit": 84,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "0:3",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.19
+            },
+            {
+              "zeit": "2026-12-20T22:59:53+01:00",
+              "quote": 1.22
             }
           ],
-          "form": "Real Madrid: Platz 2, 40 Punkte, 2,59 Tore/Spiel · letzte 10 direkten Duelle alle gewonnen"
+          "form": "Real Madrid: Platz 2, 40 Punkte, 2,59 Tore/Spiel · letzte 10 direkten Duelle alle gewonnen",
+          "quoteSchluss": 1.22
         }
       ]
     },
@@ -474,8 +479,8 @@
       "datum": "2026-12-20",
       "name": "Ersatz-Kombi 4",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Atalanta Bergamo – SSC Neapel 2:2, Spiel gewonnen",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt. Atalantas Spiele haben 3,67 Tore im Schnitt, Atalanta schießt 1,87 Tore pro Spiel – Über 2,5 Tore (beste Marktquote 1,42, keine Betano-Quote auffindbar, Markt-Schätzung). Borussia Mönchengladbachs Spiele haben 4,00 Tore im Schnitt und Gladbach kassiert 2,62 Tore pro Spiel – Über 1,5 Tore (Quote 1,25, Markt-Schätzung, aus der Über-2,5-Linie des Marktes abgeleitet; ehrlich: Schalke schießt nur 0,69 Tore pro Spiel, das Tor-Signal kommt fast nur von Gladbach). Ehrlich: Kombi-Chance ca. 53 Prozent, Marge nicht geschlagen.",
       "beine": [
@@ -487,15 +492,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.42,
           "wahrscheinlichkeit": 66,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.42
+            },
+            {
+              "zeit": "2026-12-20T22:59:53+01:00",
+              "quote": 1.44
             }
           ],
-          "form": "Atalanta: 3,67 Tore je Spiel, 1,87/Spiel geschossen · Neapel: 1,33 geschossen, 1,07 kassiert"
+          "form": "Atalanta: 3,67 Tore je Spiel, 1,87/Spiel geschossen · Neapel: 1,33 geschossen, 1,07 kassiert",
+          "quoteSchluss": 1.44
         },
         {
           "spiel": "FC Schalke 04 – Borussia Mönchengladbach",
