@@ -1073,8 +1073,8 @@ const FALLBACK = {
       "datum": "2026-12-20",
       "name": "Ersatz-Kombi 5",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Deportivo Alavés – FC Elche 2:0, Spiel gewonnen",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik und Tabelle ausgewählt. Deportivo Alavés steht mit 21 Punkten auf Platz 10, Elche mit 12 Punkten auf Platz 19; Elche kassiert 1,63 Tore pro Spiel, Alavés schießt 1,56 – Sieg Deportivo Alavés (beste Marktquote 1,85, keine Betano-Quote auffindbar, Markt-Schätzung). Monzas Spiele haben 3,60 Tore im Schnitt und Monza kassiert 2,00 Tore pro Spiel, Venedigs Spiele 2,40 – Über 1,5 Tore (Quote 1,28, Markt-Schätzung, aus der Über-2,5-Linie abgeleitet). Ehrlich: Das ist der schwächste Ersatz-Schein (Kombi-Chance ca. 44 Prozent), Marge nicht geschlagen.",
       "beine": [
@@ -1086,15 +1086,20 @@ const FALLBACK = {
           "tipp": "Sieg Deportivo Alavés",
           "quote": 1.85,
           "wahrscheinlichkeit": 56,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.85
+            },
+            {
+              "zeit": "2026-12-20T20:29:15+01:00",
+              "quote": 1.74
             }
           ],
-          "form": "Alavés: Platz 10, 21 Punkte, 1,56 Tore/Spiel · Elche: Platz 19, 12 Punkte, 1,63/Spiel kassiert"
+          "form": "Alavés: Platz 10, 21 Punkte, 1,56 Tore/Spiel · Elche: Platz 19, 12 Punkte, 1,63/Spiel kassiert",
+          "quoteSchluss": 1.74
         },
         {
           "spiel": "FC Venedig – AC Monza",
