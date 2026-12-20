@@ -341,15 +341,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.42,
           "wahrscheinlichkeit": 68,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:5",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.42
+            },
+            {
+              "zeit": "2026-12-20T19:28:20+01:00",
+              "quote": 1.4
             }
           ],
-          "form": "Union: 3,31 Tore je Spiel, 2,46/Spiel kassiert · Hoffenheim: 3,38 Tore je Spiel · direkte Duelle 3,5–3,7 Tore pro Spiel"
+          "form": "Union: 3,31 Tore je Spiel, 2,46/Spiel kassiert · Hoffenheim: 3,38 Tore je Spiel · direkte Duelle 3,5–3,7 Tore pro Spiel",
+          "quoteSchluss": 1.4
         }
       ]
     },
@@ -358,8 +363,8 @@
       "datum": "2026-12-20",
       "name": "Ersatz-Kombi 2",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "FC Arsenal – Manchester United 3:2, Spiel gewonnen",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt. Brighton schießt 1,87 Tore pro Spiel und Ipswich kassiert 2,07 pro Spiel; mehrere Prognose-Modelle erwarten 3,1 bis 3,3 Tore in diesem Spiel – Über 2,5 Tore (beste Marktquote 1,54, keine Betano-Quote auffindbar, Markt-Schätzung). Manchester United kassiert 2,13 Tore pro Spiel, Arsenals Spiele und Uniteds Spiele (3,40 Tore im Schnitt) sind torreich, eine Vorschau sagt 3:1 für Arsenal voraus – Über 2,5 Tore (beste Marktquote 1,45, Markt-Schätzung). Ehrlich: Kombi-Chance nur ca. 38 Prozent, Marge nicht geschlagen.",
       "beine": [
@@ -394,15 +399,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.45,
           "wahrscheinlichkeit": 63,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "3:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-20T08:03:29+00:00",
               "quote": 1.45
+            },
+            {
+              "zeit": "2026-12-20T19:28:20+01:00",
+              "quote": 1.41
             }
           ],
-          "form": "Arsenal: 1,67 Tore/Spiel geschossen · Man United: 3,40 Tore je Spiel, 2,13/Spiel kassiert"
+          "form": "Arsenal: 1,67 Tore/Spiel geschossen · Man United: 3,40 Tore je Spiel, 2,13/Spiel kassiert",
+          "quoteSchluss": 1.41
         }
       ]
     },
