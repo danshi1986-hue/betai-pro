@@ -787,8 +787,8 @@
       "datum": "2026-12-21",
       "name": "Ersatz-Kombi 5",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "FK Safa Baku – Qarabag FK 2:2, Spiel verloren",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt. Bei HamKam gegen Kongsvinger (Aufstiegs-Endspiel, Hinspiel 1:1) erwarten zwei Modelle 3,4 bis 3,5 Tore und geben Über 2,5 Tore 63 bis 66 Prozent – Über 2,5 Tore (beste Marktquote 1,48, keine Betano-Quote auffindbar, Markt-Schätzung; ehrlich: Es ist ein Endspiel, das kann vorsichtig werden). Qarabag steht mit 23:12 Toren auf Platz 3, Safa Baku mit 11:25 auf Platz 11 und ist zu Hause seit 7 Spielen ohne Sieg; die Modelle erwarten 3,15 Tore und geben Qarabag 73 Prozent – Sieg Qarabag FK (beste Marktquote 1,28, Markt-Schätzung). Ehrlich: Kombi-Chance nur ca. 48 Prozent, Marge nicht geschlagen.",
       "beine": [
@@ -818,15 +818,20 @@
           "tipp": "Sieg Qarabag FK",
           "quote": 1.28,
           "wahrscheinlichkeit": 73,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "2:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.28
+            },
+            {
+              "zeit": "2026-12-21T16:59:58+01:00",
+              "quote": 1.25
             }
           ],
-          "form": "Qarabag: Platz 3, 23:12 Tore · Safa: Platz 11, 11:25 Tore, zu Hause 7 Spiele ohne Sieg"
+          "form": "Qarabag: Platz 3, 23:12 Tore · Safa: Platz 11, 11:25 Tore, zu Hause 7 Spiele ohne Sieg",
+          "quoteSchluss": 1.25
         }
       ]
     }
