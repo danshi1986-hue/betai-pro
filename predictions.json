@@ -769,8 +769,8 @@
       "datum": "2026-12-21",
       "name": "Ersatz-Kombi 4",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "FC Famalicao – FC Porto 3:4, Spiel gewonnen",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik und Tabelle ausgewählt. Athletic Bilbao schießt 1,63 Tore pro Spiel, Real Betis 1,75, und Betis kassiert 1,44 pro Spiel; die Modelle erwarten 3,0 Tore – Über 2,5 Tore (beste Marktquote 1,70, keine Betano-Quote auffindbar, Markt-Schätzung). Der FC Porto ist Tabellenführer, ungeschlagen (13 Siege, 1 Unentschieden) mit 2,43 Toren pro Spiel, Famalicao kassiert 1,50 pro Spiel und hat in 9 direkten Duellen noch nie gegen Porto gewonnen (6 Porto-Siege) – Sieg FC Porto (beste Marktquote 1,42, Markt-Schätzung). Ehrlich: Das ist der schwächste Ersatz-Schein, Kombi-Chance nur ca. 39 Prozent.",
       "beine": [
@@ -805,15 +805,20 @@
           "tipp": "Sieg FC Porto",
           "quote": 1.42,
           "wahrscheinlichkeit": 67,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "3:4",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.42
+            },
+            {
+              "zeit": "2026-12-21T23:45:34+01:00",
+              "quote": 1.36
             }
           ],
-          "form": "Porto: Platz 1, 40 Punkte, 13 Siege in 14 Spielen, 34:9 Tore · Famalicao: Platz 10, 20:21 Tore · 9 Duelle ohne Famalicao-Sieg"
+          "form": "Porto: Platz 1, 40 Punkte, 13 Siege in 14 Spielen, 34:9 Tore · Famalicao: Platz 10, 20:21 Tore · 9 Duelle ohne Famalicao-Sieg",
+          "quoteSchluss": 1.36
         }
       ]
     },
