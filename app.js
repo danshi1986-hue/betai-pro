@@ -335,7 +335,6 @@ document.getElementById("admin-inhalt").addEventListener("click", async (e) => {
 // predictions.json wird nicht verändert. Gerechnet wird mit den
 // empfohlenen Einsätzen, Auszahlungen netto nach 5,3 % Gebühr,
 // wie überall in der App.
-let ADMIN_TREND_FILTER = "alle"; // alle | offiziell | ersatz
 
 function scheinBilanzVeroeffentlicht(k) {
   if (k.status === "gewonnen") return rundeCent(auszahlungNachGebuehr(k.einsatz, kombiGesamtquote(k)) - k.einsatz);
@@ -432,7 +431,6 @@ function zeichneAdminTrend() {
     else if (k.status === "verloren") { ziel.verloren++; ziel.bilanz += scheinBilanzVeroeffentlicht(k); }
     else ziel.offen++;
   }
-  const summe = { off: leerTag(), ers: leerTag() };
   const gwText = (z) => z.anzahl
     ? z.gewonnen + " / " + z.verloren + (z.offen ? " (" + z.offen + " offen)" : "")
     : "–";
@@ -441,13 +439,6 @@ function zeichneAdminTrend() {
     : "–";
   const zeilen = Object.keys(tageMap).sort().map(d => {
     const t = tageMap[d];
-    for (const kat of ["off", "ers"]) {
-      summe[kat].anzahl += t[kat].anzahl;
-      summe[kat].gewonnen += t[kat].gewonnen;
-      summe[kat].verloren += t[kat].verloren;
-      summe[kat].offen += t[kat].offen;
-      summe[kat].bilanz += t[kat].bilanz;
-    }
     return `<tr>
       <td>Tag ${tagNummerVon(d)}</td>
       <td>${new Date(d + "T00:00:00").toLocaleDateString("de-DE")}</td>
@@ -455,10 +446,8 @@ function zeichneAdminTrend() {
       <td class="zahl">${bilanzZelle(t.off)}</td>
       <td class="zahl">${gwText(t.ers)}</td>
       <td class="zahl">${bilanzZelle(t.ers)}</td>
-      <td class="zahl">${bilanzZelle({ anzahl: t.off.anzahl + t.ers.anzahl, bilanz: t.off.bilanz + t.ers.bilanz })}</td>
     </tr>`;
   }).join("");
-  const gesamtBilanz = { anzahl: summe.off.anzahl + summe.ers.anzahl, bilanz: summe.off.bilanz + summe.ers.bilanz };
 
   box.innerHTML = `
     <div class="karten">
@@ -469,66 +458,11 @@ function zeichneAdminTrend() {
     <p class="zaehler">Gewonnene / verlorene Kombis und die Tages-Netto-Bilanz je Kategorie – so siehst du, ob Ersatz über die Tage besser oder schlechter läuft als Offiziell.</p>
     <div class="transparenz-wrap">
     <table class="transparenz-tabelle">
-      <thead><tr><th>Tag</th><th>Datum</th><th class="zahl">Offiziell gew. / verl.</th><th class="zahl">Offiziell Bilanz</th><th class="zahl">Ersatz gew. / verl.</th><th class="zahl">Ersatz Bilanz</th><th class="zahl">Gesamt Bilanz</th></tr></thead>
+      <thead><tr><th>Tag</th><th>Datum</th><th class="zahl">Offiziell gew. / verl.</th><th class="zahl">Offiziell Bilanz</th><th class="zahl">Ersatz gew. / verl.</th><th class="zahl">Ersatz Bilanz</th></tr></thead>
       <tbody>${zeilen}</tbody>
-      <tfoot><tr class="trend-fuss">
-        <td colspan="2">Gesamt</td>
-        <td class="zahl">${gwText(summe.off)}</td>
-        <td class="zahl">${bilanzZelle(summe.off)}</td>
-        <td class="zahl">${gwText(summe.ers)}</td>
-        <td class="zahl">${bilanzZelle(summe.ers)}</td>
-        <td class="zahl">${bilanzZelle(gesamtBilanz)}</td>
-      </tr></tfoot>
     </table>
-    </div>
-    <h4 class="bereich-titel">🎯 Alle veröffentlichten Spiele</h4>
-    <div class="besten-filter">
-      <button type="button" data-trend-filter="alle" class="${ADMIN_TREND_FILTER === "alle" ? "aktiv" : ""}">Alle</button>
-      <button type="button" data-trend-filter="offiziell" class="${ADMIN_TREND_FILTER === "offiziell" ? "aktiv" : ""}">Offiziell</button>
-      <button type="button" data-trend-filter="ersatz" class="${ADMIN_TREND_FILTER === "ersatz" ? "aktiv" : ""}">Ersatz</button>
-    </div>
-    <div id="admin-trend-spiele"></div>`;
-  zeichneAdminTrendSpiele();
+    </div>`;
 }
-
-function zeichneAdminTrendSpiele() {
-  const box = document.getElementById("admin-trend-spiele");
-  if (!box || !DATEN) return;
-  const eintraege = [];
-  for (const k of (DATEN.kombis || [])) {
-    for (const b of (k.beine || [])) eintraege.push({ kombi: k, bein: b });
-  }
-  // Neueste zuerst: Datum, dann Anstoßzeit, dann Kombi-Nummer.
-  eintraege.sort((a, z) =>
-    (z.kombi.datum + "|" + (z.bein.anstoss || "")).localeCompare(a.kombi.datum + "|" + (a.bein.anstoss || ""))
-    || (z.kombi.id - a.kombi.id));
-  const gefiltert = eintraege.filter(e =>
-    ADMIN_TREND_FILTER === "alle" ? true
-    : ADMIN_TREND_FILTER === "ersatz" ? !!e.kombi.ersatz
-    : !e.kombi.ersatz);
-  if (!gefiltert.length) {
-    box.innerHTML = '<p class="leer">Keine Spiele in dieser Auswahl.</p>';
-    return;
-  }
-  box.innerHTML = `<div class="spiele-scroll"><ul class="beine">` + gefiltert.map(e => {
-    const b = e.bein, k = e.kombi;
-    const statusTxt = b.status === "gewonnen" ? "✓ Gewonnen" : b.status === "verloren" ? "✗ Verloren" : "• Offen";
-    return `<li>
-      <span class="bein-spiel">${b.spiel} <span class="abzeichen status-${b.status}">${statusTxt}${b.ergebnis ? " · " + b.ergebnis : ""}</span> ${k.ersatz ? '<span class="abzeichen ersatz-abzeichen">🔄 ERSATZ</span>' : '<span class="abzeichen offiziell-abzeichen">Offiziell</span>'}</span>
-      <span class="bein-meta">${new Date(k.datum + "T00:00:00").toLocaleDateString("de-DE")} · Kombi #${k.id} (${k.name}) · ${b.liga || ""} · Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)}</span>
-    </li>`;
-  }).join("") + `</ul></div>
-  <p class="zaehler">${gefiltert.length} von ${eintraege.length} Spielen angezeigt (neueste zuerst).</p>`;
-}
-
-document.getElementById("admin-trend").addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-trend-filter]");
-  if (!btn || !istAdmin()) return;
-  ADMIN_TREND_FILTER = btn.dataset.trendFilter;
-  document.querySelectorAll("#admin-trend [data-trend-filter]").forEach(b =>
-    b.classList.toggle("aktiv", b === btn));
-  zeichneAdminTrendSpiele();
-});
 
 function kontoUI() {
   // Login-Sperre: Inhalte und Navigation nur, wenn angemeldet.

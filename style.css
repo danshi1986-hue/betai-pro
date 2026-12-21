@@ -408,12 +408,6 @@ body.passwort-modus #login-schirm { display: block; }
 .offiziell-abzeichen { background: var(--flaeche-2); color: var(--gedaempft); border: 1px solid var(--rand); font-weight: 800; }
 #admin-trend .trend-kz { margin-top: 10px; }
 .stichproben-hinweis { color: var(--gelb); font-size: 0.88rem; margin: 8px 0 0; }
-.transparenz-tabelle .trend-fuss td { font-weight: 800; border-top: 2px solid var(--rand); border-bottom: none; }
-.spiele-scroll {
-  max-height: 430px; overflow-y: auto;
-  background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px;
-  padding: 10px 12px;
-}
 
 /* Betano-Button (Meine Scheine) */
 .betano-zeile { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
