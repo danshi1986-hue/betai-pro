@@ -711,8 +711,8 @@
       "datum": "2026-12-21",
       "name": "Ersatz-Kombi 3",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "FC Chelsea – Aston Villa 0:2, Spiel verloren",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik und Tabelle ausgewählt. Chelseas Spiele haben 3,80 Tore im Schnitt (30 geschossen, 27 kassiert in 15 Spielen), Aston Villas 3,33 (27 zu 23); die Modelle erwarten 3,2 bis 3,8 Tore – Über 2,5 Tore (beste Marktquote 1,53, keine Betano-Quote auffindbar, Markt-Schätzung). Universitatea Craiova hat die letzten 5 Heimspiele alle gewonnen (16:2 Tore, 3,2 Tore pro Spiel) und führt die Torbilanz 44:13 gegen 21:29 von Otelul an – Sieg Universitatea Craiova (beste Marktquote 1,35, Markt-Schätzung). Ehrlich: Kombi-Chance nur ca. 47 Prozent, Marge nicht geschlagen.",
       "beine": [
@@ -724,15 +724,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.53,
           "wahrscheinlichkeit": 64,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "0:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.53
+            },
+            {
+              "zeit": "2026-12-21T23:01:01+01:00",
+              "quote": 1.57
             }
           ],
-          "form": "Chelsea: 3,80 Tore je Spiel (30:27) · Aston Villa: 3,33 Tore je Spiel (27:23) · Modelle erwarten 3,2–3,8 Tore"
+          "form": "Chelsea: 3,80 Tore je Spiel (30:27) · Aston Villa: 3,33 Tore je Spiel (27:23) · Modelle erwarten 3,2–3,8 Tore",
+          "quoteSchluss": 1.57
         },
         {
           "spiel": "Universitatea Craiova – Otelul Galati",
@@ -777,15 +782,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.7,
           "wahrscheinlichkeit": 58,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.7
+            },
+            {
+              "zeit": "2026-12-21T23:01:01+01:00",
+              "quote": 1.57
             }
           ],
-          "form": "Athletic: 26:17 Tore in 16 Spielen · Betis: 28:23 · Modelle erwarten 3,0 Tore"
+          "form": "Athletic: 26:17 Tore in 16 Spielen · Betis: 28:23 · Modelle erwarten 3,0 Tore",
+          "quoteSchluss": 1.57
         },
         {
           "spiel": "FC Famalicao – FC Porto",
