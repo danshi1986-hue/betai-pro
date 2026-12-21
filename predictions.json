@@ -608,15 +608,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.33,
           "wahrscheinlichkeit": 74,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:5",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.33
+            },
+            {
+              "zeit": "2026-12-21T21:43:20+01:00",
+              "quote": 1.28
             }
           ],
-          "form": "Benfica: 41 Saisontore, 3,25 Tore/Spiel in den letzten 8 Spielen · Rio Ave: 1,38/Spiel kassiert · Modelle erwarten 3,5–3,9 Tore"
+          "form": "Benfica: 41 Saisontore, 3,25 Tore/Spiel in den letzten 8 Spielen · Rio Ave: 1,38/Spiel kassiert · Modelle erwarten 3,5–3,9 Tore",
+          "quoteSchluss": 1.28
         },
         {
           "spiel": "Trabzonspor – Kocaelispor",
@@ -648,8 +653,8 @@
       "datum": "2026-12-21",
       "name": "Ersatz-Kombi 2",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Maccabi Haifa – Maccabi Tel Aviv 0:1, Spiel verloren",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt. Wolfsburg schießt 2,83 Tore pro Spiel (34 Tore in 12 Spielen, Platz 2) und Union Berlin kassiert 1,83 pro Spiel (22 in 12); die letzten beiden direkten Duelle endeten 3:3 und 4:1 – Über 2,5 Tore (beste Marktquote 1,28, keine Betano-Quote auffindbar, Markt-Schätzung). Bei Maccabi Haifa gegen Maccabi Tel Aviv erwarten die Modelle 3,6 Tore (erwartete Tore 1,47 zu 2,18) und geben Über 2,5 Tore 68 bis 70 Prozent – Über 2,5 Tore (beste Marktquote 1,44, Markt-Schätzung). Ehrlich: Kombi-Chance nur ca. 50 Prozent, Marge nicht geschlagen.",
       "beine": [
@@ -684,15 +689,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.44,
           "wahrscheinlichkeit": 69,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "0:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.44
+            },
+            {
+              "zeit": "2026-12-21T21:43:20+01:00",
+              "quote": 1.44
             }
           ],
-          "form": "Modelle erwarten 3,6 Tore (erwartete Tore 1,47 zu 2,18) · Über 2,5 Tore bei 68–70 Prozent in zwei Modellen"
+          "form": "Modelle erwarten 3,6 Tore (erwartete Tore 1,47 zu 2,18) · Über 2,5 Tore bei 68–70 Prozent in zwei Modellen",
+          "quoteSchluss": 1.44
         }
       ]
     },
@@ -732,15 +742,20 @@
           "tipp": "Sieg Universitatea Craiova",
           "quote": 1.35,
           "wahrscheinlichkeit": 73,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "6:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.35
+            },
+            {
+              "zeit": "2026-12-21T21:43:20+01:00",
+              "quote": 1.25
             }
           ],
-          "form": "Craiova: letzte 5 Heimspiele alle gewonnen, 16:2 Tore · Torbilanz 44:13 gegen 21:29"
+          "form": "Craiova: letzte 5 Heimspiele alle gewonnen, 16:2 Tore · Torbilanz 44:13 gegen 21:29",
+          "quoteSchluss": 1.25
         }
       ]
     },
