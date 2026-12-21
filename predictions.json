@@ -595,8 +595,8 @@
       "datum": "2026-12-21",
       "name": "Ersatz-Kombi 1",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Trabzonspor – Kocaelispor 0:1, Spiel verloren",
       "ersatz": true,
       "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). Benfica schießt 41 Tore in dieser Saison, in den letzten 8 Spielen 3,25 Tore pro Spiel, Rio Ave kassiert 1,38 pro Spiel; die Modelle erwarten 3,5 bis 3,9 Tore in diesem Spiel – Über 2,5 Tore (Betano-Quote 1,33). Trabzonspor hat die letzten 5 Heimspiele alle gewonnen (12:0 Tore, 2,4 Tore pro Spiel) und die Modelle erwarten 2,6 bis 3,1 Tore – Über 1,5 Tore (beste Marktquote 1,20, keine Betano-Quote auffindbar, Markt-Schätzung). Ehrlich: Ohne Mehrwert-Prüfung ist die Buchmacher-Marge nicht geschlagen; Kombi-Chance nur ca. 56 Prozent.",
       "beine": [
@@ -626,15 +626,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.2,
           "wahrscheinlichkeit": 76,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "0:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.2
+            },
+            {
+              "zeit": "2026-12-21T19:56:21+01:00",
+              "quote": 1.22
             }
           ],
-          "form": "Trabzonspor: letzte 5 Heimspiele alle gewonnen, 12:0 Tore · Modelle erwarten 2,6–3,1 Tore"
+          "form": "Trabzonspor: letzte 5 Heimspiele alle gewonnen, 12:0 Tore · Modelle erwarten 2,6–3,1 Tore",
+          "quoteSchluss": 1.22
         }
       ]
     },
@@ -656,15 +661,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.28,
           "wahrscheinlichkeit": 73,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "4:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.28
+            },
+            {
+              "zeit": "2026-12-21T19:56:21+01:00",
+              "quote": 1.28
             }
           ],
-          "form": "Wolfsburg: 34:14 Tore in 12 Spielen, Platz 2 · Union: 15:22, Platz 10 · letzte Duelle 3:3 und 4:1"
+          "form": "Wolfsburg: 34:14 Tore in 12 Spielen, Platz 2 · Union: 15:22, Platz 10 · letzte Duelle 3:3 und 4:1",
+          "quoteSchluss": 1.28
         },
         {
           "spiel": "Maccabi Haifa – Maccabi Tel Aviv",
@@ -800,15 +810,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.48,
           "wahrscheinlichkeit": 66,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "1:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-21T09:01:55+01:00",
               "quote": 1.48
+            },
+            {
+              "zeit": "2026-12-21T19:56:21+01:00",
+              "quote": 1.48
             }
           ],
-          "form": "Modelle erwarten 3,4–3,5 Tore · Über 2,5 Tore bei 63–66 Prozent · Hinspiel 1:1"
+          "form": "Modelle erwarten 3,4–3,5 Tore · Über 2,5 Tore bei 63–66 Prozent · Hinspiel 1:1",
+          "quoteSchluss": 1.48
         },
         {
           "spiel": "FK Safa Baku – Qarabag FK",
