@@ -554,10 +554,10 @@ const FALLBACK = {
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-20",
+    "stand": "2026-12-21",
     "startguthaben": 50,
     "startDatum": "2026-12-19",
-    "tag": 2
+    "tag": 3
   },
   "tipps": [],
   "kombis": [
@@ -1138,6 +1138,246 @@ const FALLBACK = {
           ],
           "form": "Monza: 3,60 Tore je Spiel, 2,00/Spiel kassiert · Venedig: 2,40 Tore je Spiel",
           "quoteSchluss": 1.28
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "datum": "2026-12-21",
+      "name": "Ersatz-Kombi 1",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt (Tore, Tabelle, direkte Duelle). Benfica schießt 41 Tore in dieser Saison, in den letzten 8 Spielen 3,25 Tore pro Spiel, Rio Ave kassiert 1,38 pro Spiel; die Modelle erwarten 3,5 bis 3,9 Tore in diesem Spiel – Über 2,5 Tore (Betano-Quote 1,33). Trabzonspor hat die letzten 5 Heimspiele alle gewonnen (12:0 Tore, 2,4 Tore pro Spiel) und die Modelle erwarten 2,6 bis 3,1 Tore – Über 1,5 Tore (beste Marktquote 1,20, keine Betano-Quote auffindbar, Markt-Schätzung). Ehrlich: Ohne Mehrwert-Prüfung ist die Buchmacher-Marge nicht geschlagen; Kombi-Chance nur ca. 56 Prozent.",
+      "beine": [
+        {
+          "spiel": "Rio Ave FC – SL Benfica",
+          "sportart": "Fußball",
+          "liga": "Liga Portugal",
+          "anstoss": "2026-12-21T19:45:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.33,
+          "wahrscheinlichkeit": 74,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.33
+            }
+          ],
+          "form": "Benfica: 41 Saisontore, 3,25 Tore/Spiel in den letzten 8 Spielen · Rio Ave: 1,38/Spiel kassiert · Modelle erwarten 3,5–3,9 Tore"
+        },
+        {
+          "spiel": "Trabzonspor – Kocaelispor",
+          "sportart": "Fußball",
+          "liga": "Süper Lig",
+          "anstoss": "2026-12-21T18:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.2,
+          "wahrscheinlichkeit": 76,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.2
+            }
+          ],
+          "form": "Trabzonspor: letzte 5 Heimspiele alle gewonnen, 12:0 Tore · Modelle erwarten 2,6–3,1 Tore"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "datum": "2026-12-21",
+      "name": "Ersatz-Kombi 2",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt. Wolfsburg schießt 2,83 Tore pro Spiel (34 Tore in 12 Spielen, Platz 2) und Union Berlin kassiert 1,83 pro Spiel (22 in 12); die letzten beiden direkten Duelle endeten 3:3 und 4:1 – Über 2,5 Tore (beste Marktquote 1,28, keine Betano-Quote auffindbar, Markt-Schätzung). Bei Maccabi Haifa gegen Maccabi Tel Aviv erwarten die Modelle 3,6 Tore (erwartete Tore 1,47 zu 2,18) und geben Über 2,5 Tore 68 bis 70 Prozent – Über 2,5 Tore (beste Marktquote 1,44, Markt-Schätzung). Ehrlich: Kombi-Chance nur ca. 50 Prozent, Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "VfL Wolfsburg (Frauen) – 1. FC Union Berlin (Frauen)",
+          "sportart": "Fußball",
+          "liga": "Frauen-Bundesliga",
+          "anstoss": "2026-12-21T18:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.28,
+          "wahrscheinlichkeit": 73,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.28
+            }
+          ],
+          "form": "Wolfsburg: 34:14 Tore in 12 Spielen, Platz 2 · Union: 15:22, Platz 10 · letzte Duelle 3:3 und 4:1"
+        },
+        {
+          "spiel": "Maccabi Haifa – Maccabi Tel Aviv",
+          "sportart": "Fußball",
+          "liga": "Ligat ha'Al",
+          "anstoss": "2026-12-21T19:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.44,
+          "wahrscheinlichkeit": 69,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.44
+            }
+          ],
+          "form": "Modelle erwarten 3,6 Tore (erwartete Tore 1,47 zu 2,18) · Über 2,5 Tore bei 68–70 Prozent in zwei Modellen"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "datum": "2026-12-21",
+      "name": "Ersatz-Kombi 3",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik und Tabelle ausgewählt. Chelseas Spiele haben 3,80 Tore im Schnitt (30 geschossen, 27 kassiert in 15 Spielen), Aston Villas 3,33 (27 zu 23); die Modelle erwarten 3,2 bis 3,8 Tore – Über 2,5 Tore (beste Marktquote 1,53, keine Betano-Quote auffindbar, Markt-Schätzung). Universitatea Craiova hat die letzten 5 Heimspiele alle gewonnen (16:2 Tore, 3,2 Tore pro Spiel) und führt die Torbilanz 44:13 gegen 21:29 von Otelul an – Sieg Universitatea Craiova (beste Marktquote 1,35, Markt-Schätzung). Ehrlich: Kombi-Chance nur ca. 47 Prozent, Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "FC Chelsea – Aston Villa",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-21T21:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.53,
+          "wahrscheinlichkeit": 64,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.53
+            }
+          ],
+          "form": "Chelsea: 3,80 Tore je Spiel (30:27) · Aston Villa: 3,33 Tore je Spiel (27:23) · Modelle erwarten 3,2–3,8 Tore"
+        },
+        {
+          "spiel": "Universitatea Craiova – Otelul Galati",
+          "sportart": "Fußball",
+          "liga": "Liga I (Rumänien)",
+          "anstoss": "2026-12-21T19:00:00",
+          "tipp": "Sieg Universitatea Craiova",
+          "quote": 1.35,
+          "wahrscheinlichkeit": 73,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.35
+            }
+          ],
+          "form": "Craiova: letzte 5 Heimspiele alle gewonnen, 16:2 Tore · Torbilanz 44:13 gegen 21:29"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "datum": "2026-12-21",
+      "name": "Ersatz-Kombi 4",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik und Tabelle ausgewählt. Athletic Bilbao schießt 1,63 Tore pro Spiel, Real Betis 1,75, und Betis kassiert 1,44 pro Spiel; die Modelle erwarten 3,0 Tore – Über 2,5 Tore (beste Marktquote 1,70, keine Betano-Quote auffindbar, Markt-Schätzung). Der FC Porto ist Tabellenführer, ungeschlagen (13 Siege, 1 Unentschieden) mit 2,43 Toren pro Spiel, Famalicao kassiert 1,50 pro Spiel und hat in 9 direkten Duellen noch nie gegen Porto gewonnen (6 Porto-Siege) – Sieg FC Porto (beste Marktquote 1,42, Markt-Schätzung). Ehrlich: Das ist der schwächste Ersatz-Schein, Kombi-Chance nur ca. 39 Prozent.",
+      "beine": [
+        {
+          "spiel": "Athletic Bilbao – Real Betis Sevilla",
+          "sportart": "Fußball",
+          "liga": "La Liga",
+          "anstoss": "2026-12-21T21:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.7,
+          "wahrscheinlichkeit": 58,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.7
+            }
+          ],
+          "form": "Athletic: 26:17 Tore in 16 Spielen · Betis: 28:23 · Modelle erwarten 3,0 Tore"
+        },
+        {
+          "spiel": "FC Famalicao – FC Porto",
+          "sportart": "Fußball",
+          "liga": "Liga Portugal",
+          "anstoss": "2026-12-21T21:45:00",
+          "tipp": "Sieg FC Porto",
+          "quote": 1.42,
+          "wahrscheinlichkeit": 67,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.42
+            }
+          ],
+          "form": "Porto: Platz 1, 40 Punkte, 13 Siege in 14 Spielen, 34:9 Tore · Famalicao: Platz 10, 20:21 Tore · 9 Duelle ohne Famalicao-Sieg"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "datum": "2026-12-21",
+      "name": "Ersatz-Kombi 5",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "ersatz": true,
+      "begruendung": "ERSATZ-Schein – ohne Mehrwert-Nachweis, nur nach Tor-Statistik ausgewählt. Bei HamKam gegen Kongsvinger (Aufstiegs-Endspiel, Hinspiel 1:1) erwarten zwei Modelle 3,4 bis 3,5 Tore und geben Über 2,5 Tore 63 bis 66 Prozent – Über 2,5 Tore (beste Marktquote 1,48, keine Betano-Quote auffindbar, Markt-Schätzung; ehrlich: Es ist ein Endspiel, das kann vorsichtig werden). Qarabag steht mit 23:12 Toren auf Platz 3, Safa Baku mit 11:25 auf Platz 11 und ist zu Hause seit 7 Spielen ohne Sieg; die Modelle erwarten 3,15 Tore und geben Qarabag 73 Prozent – Sieg Qarabag FK (beste Marktquote 1,28, Markt-Schätzung). Ehrlich: Kombi-Chance nur ca. 48 Prozent, Marge nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "HamKam – Kongsvinger IL",
+          "sportart": "Fußball",
+          "liga": "Eliteserien (Aufstiegs-Endspiel)",
+          "anstoss": "2026-12-21T18:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.48,
+          "wahrscheinlichkeit": 66,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.48
+            }
+          ],
+          "form": "Modelle erwarten 3,4–3,5 Tore · Über 2,5 Tore bei 63–66 Prozent · Hinspiel 1:1"
+        },
+        {
+          "spiel": "FK Safa Baku – Qarabag FK",
+          "sportart": "Fußball",
+          "liga": "Premyer Liqa (Aserbaidschan)",
+          "anstoss": "2026-12-21T15:00:00",
+          "tipp": "Sieg Qarabag FK",
+          "quote": 1.28,
+          "wahrscheinlichkeit": 73,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-21T09:01:55+01:00",
+              "quote": 1.28
+            }
+          ],
+          "form": "Qarabag: Platz 3, 23:12 Tore · Safa: Platz 11, 11:25 Tore, zu Hause 7 Spiele ohne Sieg"
         }
       ]
     }
