@@ -260,6 +260,7 @@ function statistikFuer(einsaetzeMap, gesetztMap, quotenMap, eigeneListe) {
 }
 let ADMIN_ROWS = {};
 async function ladeAdmin() {
+  zeichneAdminTrend();
   const meldung = document.getElementById("admin-meldung");
   const inhalt = document.getElementById("admin-inhalt");
   if (!istAdmin() || !SB) return;
@@ -325,6 +326,208 @@ document.getElementById("admin-inhalt").addEventListener("click", async (e) => {
     meldung.textContent = error ? "Fehler: " + fehlermeldung(error) : "Daten gelöscht. ✅";
     if (!error) ladeAdmin();
   }
+});
+
+// ---------- Admin-Statistik: Ersatz gegen Offiziell ----------
+// Zeigt ALLE veröffentlichten Scheine und Spiele der Wettlounge
+// (DATEN.kombis), getrennt nach Ersatz-Scheinen („ersatz“: true) und
+// offiziellen (regulären) Scheinen. Reine Anzeige auf den geladenen Daten –
+// predictions.json wird nicht verändert. Gerechnet wird mit den
+// empfohlenen Einsätzen, Auszahlungen netto nach 5,3 % Gebühr,
+// wie überall in der App.
+let ADMIN_TREND_FILTER = "alle"; // alle | offiziell | ersatz
+
+function scheinBilanzVeroeffentlicht(k) {
+  if (k.status === "gewonnen") return rundeCent(auszahlungNachGebuehr(k.einsatz, kombiGesamtquote(k)) - k.einsatz);
+  if (k.status === "verloren") return -k.einsatz;
+  return 0;
+}
+
+function trefferQuoteText(gewonnen, entschieden) {
+  if (!entschieden) return "–";
+  return (gewonnen / entschieden * 100).toFixed(1).replace(".", ",") + " %";
+}
+
+function kategorieWerte(liste) {
+  const w = {
+    kombis: liste.length, kombisOffen: 0, kombisGewonnen: 0, kombisVerloren: 0,
+    spiele: 0, spieleOffen: 0, spieleGewonnen: 0, spieleVerloren: 0,
+    einsaetze: 0, auszahlungen: 0, bilanz: 0
+  };
+  for (const k of liste) {
+    w.einsaetze += k.einsatz;
+    if (k.status === "offen") w.kombisOffen++;
+    else if (k.status === "gewonnen" || k.status === "verloren") {
+      if (k.status === "gewonnen") {
+        w.kombisGewonnen++;
+        w.auszahlungen += rundeCent(auszahlungNachGebuehr(k.einsatz, kombiGesamtquote(k)));
+      } else w.kombisVerloren++;
+      w.bilanz += scheinBilanzVeroeffentlicht(k);
+    }
+    for (const b of (k.beine || [])) {
+      w.spiele++;
+      if (b.status === "gewonnen") w.spieleGewonnen++;
+      else if (b.status === "verloren") w.spieleVerloren++;
+      else w.spieleOffen++;
+    }
+  }
+  w.einsaetze = rundeCent(w.einsaetze);
+  w.auszahlungen = rundeCent(w.auszahlungen);
+  w.bilanz = rundeCent(w.bilanz);
+  return w;
+}
+
+function tagNummerVon(datum) {
+  const start = (DATEN && DATEN.meta && DATEN.meta.startDatum) || "2026-12-19";
+  const diff = Math.round((new Date(datum + "T00:00:00") - new Date(start + "T00:00:00")) / 86400000);
+  return diff + 1;
+}
+
+function kategorieKarte(titel, abzeichenHtml, w) {
+  const kombiEntschieden = w.kombisGewonnen + w.kombisVerloren;
+  const spieleEntschieden = w.spieleGewonnen + w.spieleVerloren;
+  const hinweis = spieleEntschieden < STICHPROBEN_GRENZE
+    ? `<p class="stichproben-hinweis">⚠️ Stichprobe zu klein – Trend nur vorläufig (${spieleEntschieden} abgerechnete Spiele, belastbar ab ${STICHPROBEN_GRENZE}).</p>`
+    : "";
+  return `
+  <article class="karte">
+    <div class="karte-kopf"><span class="liga">${titel}</span>${abzeichenHtml}</div>
+    <div class="kennzahlen-zeile">
+      <div class="kz"><span class="wert">${w.kombis}</span><span class="name">Kombis gesamt</span></div>
+      <div class="kz"><span class="wert">${w.kombisGewonnen} / ${w.kombisVerloren}</span><span class="name">Kombis gewonnen / verloren</span></div>
+      <div class="kz"><span class="wert">${w.kombisOffen}</span><span class="name">Kombis offen</span></div>
+      <div class="kz"><span class="wert">${trefferQuoteText(w.kombisGewonnen, kombiEntschieden)}</span><span class="name">Kombi-Trefferquote</span></div>
+    </div>
+    <div class="kennzahlen-zeile trend-kz">
+      <div class="kz"><span class="wert">${w.spiele}</span><span class="name">Spiele gesamt</span></div>
+      <div class="kz"><span class="wert">${w.spieleGewonnen} / ${w.spieleVerloren}</span><span class="name">Spiele gewonnen / verloren</span></div>
+      <div class="kz"><span class="wert">${w.spieleOffen}</span><span class="name">Spiele offen</span></div>
+      <div class="kz"><span class="wert">${trefferQuoteText(w.spieleGewonnen, spieleEntschieden)}</span><span class="name">Spiele-Trefferquote</span></div>
+    </div>
+    <div class="kennzahlen-zeile trend-kz">
+      <div class="kz"><span class="wert">${euro(w.einsaetze)}</span><span class="name">Einsätze gesamt</span></div>
+      <div class="kz"><span class="wert">${euro(w.auszahlungen)}</span><span class="name">Auszahlungen netto</span></div>
+      <div class="kz"><span class="wert ${w.bilanz > 0 ? "positiv" : w.bilanz < 0 ? "negativ" : ""}">${vorzeichenEuro(w.bilanz)}</span><span class="name">Netto-Bilanz (abgerechnet)</span></div>
+    </div>
+    ${hinweis}
+  </article>`;
+}
+
+function zeichneAdminTrend() {
+  const box = document.getElementById("admin-trend");
+  if (!box) return;
+  if (!istAdmin() || !DATEN) { box.innerHTML = ""; return; }
+  const kombis = DATEN.kombis || [];
+  const wOff = kategorieWerte(kombis.filter(k => !k.ersatz));
+  const wErs = kategorieWerte(kombis.filter(k => k.ersatz));
+
+  // Trend je Spieltag, getrennt nach Kategorie.
+  const leerTag = () => ({ anzahl: 0, gewonnen: 0, verloren: 0, offen: 0, bilanz: 0 });
+  const tageMap = {};
+  for (const k of kombis) {
+    const tag = tageMap[k.datum] || (tageMap[k.datum] = { off: leerTag(), ers: leerTag() });
+    const ziel = k.ersatz ? tag.ers : tag.off;
+    ziel.anzahl++;
+    if (k.status === "gewonnen") { ziel.gewonnen++; ziel.bilanz += scheinBilanzVeroeffentlicht(k); }
+    else if (k.status === "verloren") { ziel.verloren++; ziel.bilanz += scheinBilanzVeroeffentlicht(k); }
+    else ziel.offen++;
+  }
+  const summe = { off: leerTag(), ers: leerTag() };
+  const gwText = (z) => z.anzahl
+    ? z.gewonnen + " / " + z.verloren + (z.offen ? " (" + z.offen + " offen)" : "")
+    : "–";
+  const bilanzZelle = (z) => z.anzahl
+    ? `<span class="${z.bilanz > 0 ? "positiv" : z.bilanz < 0 ? "negativ" : ""}">${vorzeichenEuro(rundeCent(z.bilanz))}</span>`
+    : "–";
+  const zeilen = Object.keys(tageMap).sort().map(d => {
+    const t = tageMap[d];
+    for (const kat of ["off", "ers"]) {
+      summe[kat].anzahl += t[kat].anzahl;
+      summe[kat].gewonnen += t[kat].gewonnen;
+      summe[kat].verloren += t[kat].verloren;
+      summe[kat].offen += t[kat].offen;
+      summe[kat].bilanz += t[kat].bilanz;
+    }
+    return `<tr>
+      <td>Tag ${tagNummerVon(d)}</td>
+      <td>${new Date(d + "T00:00:00").toLocaleDateString("de-DE")}</td>
+      <td class="zahl">${gwText(t.off)}</td>
+      <td class="zahl">${bilanzZelle(t.off)}</td>
+      <td class="zahl">${gwText(t.ers)}</td>
+      <td class="zahl">${bilanzZelle(t.ers)}</td>
+      <td class="zahl">${bilanzZelle({ anzahl: t.off.anzahl + t.ers.anzahl, bilanz: t.off.bilanz + t.ers.bilanz })}</td>
+    </tr>`;
+  }).join("");
+  const gesamtBilanz = { anzahl: summe.off.anzahl + summe.ers.anzahl, bilanz: summe.off.bilanz + summe.ers.bilanz };
+
+  box.innerHTML = `
+    <div class="karten">
+      ${kategorieKarte("Offizielle Scheine (regulär)", '<span class="abzeichen offiziell-abzeichen">Offiziell</span>', wOff)}
+      ${kategorieKarte("Ersatz-Scheine", '<span class="abzeichen ersatz-abzeichen">🔄 ERSATZ</span>', wErs)}
+    </div>
+    <h4 class="bereich-titel">📅 Trend je Tag</h4>
+    <p class="zaehler">Gewonnene / verlorene Kombis und die Tages-Netto-Bilanz je Kategorie – so siehst du, ob Ersatz über die Tage besser oder schlechter läuft als Offiziell.</p>
+    <div class="transparenz-wrap">
+    <table class="transparenz-tabelle">
+      <thead><tr><th>Tag</th><th>Datum</th><th class="zahl">Offiziell gew. / verl.</th><th class="zahl">Offiziell Bilanz</th><th class="zahl">Ersatz gew. / verl.</th><th class="zahl">Ersatz Bilanz</th><th class="zahl">Gesamt Bilanz</th></tr></thead>
+      <tbody>${zeilen}</tbody>
+      <tfoot><tr class="trend-fuss">
+        <td colspan="2">Gesamt</td>
+        <td class="zahl">${gwText(summe.off)}</td>
+        <td class="zahl">${bilanzZelle(summe.off)}</td>
+        <td class="zahl">${gwText(summe.ers)}</td>
+        <td class="zahl">${bilanzZelle(summe.ers)}</td>
+        <td class="zahl">${bilanzZelle(gesamtBilanz)}</td>
+      </tr></tfoot>
+    </table>
+    </div>
+    <h4 class="bereich-titel">🎯 Alle veröffentlichten Spiele</h4>
+    <div class="besten-filter">
+      <button type="button" data-trend-filter="alle" class="${ADMIN_TREND_FILTER === "alle" ? "aktiv" : ""}">Alle</button>
+      <button type="button" data-trend-filter="offiziell" class="${ADMIN_TREND_FILTER === "offiziell" ? "aktiv" : ""}">Offiziell</button>
+      <button type="button" data-trend-filter="ersatz" class="${ADMIN_TREND_FILTER === "ersatz" ? "aktiv" : ""}">Ersatz</button>
+    </div>
+    <div id="admin-trend-spiele"></div>`;
+  zeichneAdminTrendSpiele();
+}
+
+function zeichneAdminTrendSpiele() {
+  const box = document.getElementById("admin-trend-spiele");
+  if (!box || !DATEN) return;
+  const eintraege = [];
+  for (const k of (DATEN.kombis || [])) {
+    for (const b of (k.beine || [])) eintraege.push({ kombi: k, bein: b });
+  }
+  // Neueste zuerst: Datum, dann Anstoßzeit, dann Kombi-Nummer.
+  eintraege.sort((a, z) =>
+    (z.kombi.datum + "|" + (z.bein.anstoss || "")).localeCompare(a.kombi.datum + "|" + (a.bein.anstoss || ""))
+    || (z.kombi.id - a.kombi.id));
+  const gefiltert = eintraege.filter(e =>
+    ADMIN_TREND_FILTER === "alle" ? true
+    : ADMIN_TREND_FILTER === "ersatz" ? !!e.kombi.ersatz
+    : !e.kombi.ersatz);
+  if (!gefiltert.length) {
+    box.innerHTML = '<p class="leer">Keine Spiele in dieser Auswahl.</p>';
+    return;
+  }
+  box.innerHTML = `<div class="spiele-scroll"><ul class="beine">` + gefiltert.map(e => {
+    const b = e.bein, k = e.kombi;
+    const statusTxt = b.status === "gewonnen" ? "✓ Gewonnen" : b.status === "verloren" ? "✗ Verloren" : "• Offen";
+    return `<li>
+      <span class="bein-spiel">${b.spiel} <span class="abzeichen status-${b.status}">${statusTxt}${b.ergebnis ? " · " + b.ergebnis : ""}</span> ${k.ersatz ? '<span class="abzeichen ersatz-abzeichen">🔄 ERSATZ</span>' : '<span class="abzeichen offiziell-abzeichen">Offiziell</span>'}</span>
+      <span class="bein-meta">${new Date(k.datum + "T00:00:00").toLocaleDateString("de-DE")} · Kombi #${k.id} (${k.name}) · ${b.liga || ""} · Tipp: ${b.tipp} · Quote ${quoteFormat(b.quote)}</span>
+    </li>`;
+  }).join("") + `</ul></div>
+  <p class="zaehler">${gefiltert.length} von ${eintraege.length} Spielen angezeigt (neueste zuerst).</p>`;
+}
+
+document.getElementById("admin-trend").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-trend-filter]");
+  if (!btn || !istAdmin()) return;
+  ADMIN_TREND_FILTER = btn.dataset.trendFilter;
+  document.querySelectorAll("#admin-trend [data-trend-filter]").forEach(b =>
+    b.classList.toggle("aktiv", b === btn));
+  zeichneAdminTrendSpiele();
 });
 
 function kontoUI() {
