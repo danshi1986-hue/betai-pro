@@ -944,16 +944,21 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.33,
           "wahrscheinlichkeit": 72,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "6:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-22T09:02:57+01:00",
               "quote": 1.33
+            },
+            {
+              "zeit": "2026-12-22T20:28:00+01:00",
+              "quote": 1.17
             }
           ],
           "form": "Fenerbahçe: 2,9 Tore/Spiel zu Hause · Erzincanspor: 2,0 Tore/Spiel · Spiele beider Teams im Schnitt 3,2–3,3 Tore",
-          "warnung": "Wechsel in der Startelf im Pokal möglich"
+          "warnung": "Wechsel in der Startelf im Pokal möglich",
+          "quoteSchluss": 1.17
         },
         {
           "spiel": "Istanbul Başakşehir – Bursaspor",
