@@ -990,8 +990,8 @@
       "datum": "2026-12-22",
       "name": "Kombi 3",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Sporting Braga – Académico Viseu 3:2, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. ES Tunis ist Zweiter mit 21 Punkten, hat die letzten 5 Heimspiele alle gewonnen und in 35 direkten Duellen 21-mal gegen Zarzis gewonnen; Zarzis ist Dreizehnter mit 10 Punkten und hat die letzten 5 Auswärtsspiele alle verloren – Sieg ES Tunis (Quote 1,27, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 72 Prozent. Braga schießt zu Hause 2,2 Tore pro Spiel und nimmt 2,0 Punkte pro Heimspiel; mehrere Modelle erwarten 2,0 Tore von Braga und 2,7 bis 3,0 Tore gesamt gegen den Aufsteiger Académico Viseu – Sieg Sporting Braga (Quote 1,41 aus dem Quotenvergleich mit mehreren Anbietern, Markt-Schätzung), ehrliche Chance etwa 62 Prozent; ehrlich: Einzelne Modelle geben Braga nur 43 bis 56 Prozent, deshalb ist das das unsicherste Spiel des Scheins. Kombi-Chance nur etwa 45 Prozent.",
       "beine": [
         {
@@ -1025,15 +1025,20 @@
           "tipp": "Sieg Sporting Braga",
           "quote": 1.41,
           "wahrscheinlichkeit": 62,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "3:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-22T09:02:57+01:00",
               "quote": 1.41
+            },
+            {
+              "zeit": "2026-12-22T21:42:01+01:00",
+              "quote": 1.42
             }
           ],
-          "form": "Braga: 2,2 Tore/Spiel zu Hause, 2,0 Punkte pro Heimspiel · Modelle erwarten 2,0 Braga-Tore, gesamt 2,7–3,0 Tore"
+          "form": "Braga: 2,2 Tore/Spiel zu Hause, 2,0 Punkte pro Heimspiel · Modelle erwarten 2,0 Braga-Tore, gesamt 2,7–3,0 Tore",
+          "quoteSchluss": 1.42
         }
       ]
     },
