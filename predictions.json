@@ -932,8 +932,8 @@
       "datum": "2026-12-22",
       "name": "Kombi 2",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Istanbul Başakşehir – Bursaspor 2:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Fenerbahçe schießt zu Hause 2,9 Tore pro Spiel, Erzincanspor schießt 2,0 bis 2,4 pro Spiel; die Spiele beider Teams haben im Schnitt 3,2 bis 3,3 Tore und 75 Prozent der letzten Spiele beider Teams gingen über 2,5 Tore – Über 2,5 Tore (Quote 1,33, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 72 Prozent. Die Spiele von Başakşehir und Bursaspor haben im Schnitt je 3,5 Tore; Başakşehir schießt zu Hause 2,8 Tore pro Spiel und kassiert 1,4, Bursaspor schießt auswärts 2,5 pro Spiel; zwei Modelle erwarten rund 4,0 Tore – Über 2,5 Tore (Quote 1,62, Markt-Schätzung), ehrliche Chance etwa 65 Prozent. Ehrlich: Pokalspiele können durch Wechsel in der Startelf anders laufen; die Kombi-Chance liegt nur bei etwa 47 Prozent.",
       "beine": [
         {
@@ -963,15 +963,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.62,
           "wahrscheinlichkeit": 65,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "2:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-22T09:02:57+01:00",
               "quote": 1.62
+            },
+            {
+              "zeit": "2026-12-22T18:30:17+01:00",
+              "quote": 1.6
             }
           ],
-          "form": "Başakşehir: Spiele im Schnitt 3,5 Tore, 2,8 Tore/Spiel zu Hause · Bursaspor: 2,5 Tore/Spiel auswärts · Modelle erwarten rund 4,0 Tore"
+          "form": "Başakşehir: Spiele im Schnitt 3,5 Tore, 2,8 Tore/Spiel zu Hause · Bursaspor: 2,5 Tore/Spiel auswärts · Modelle erwarten rund 4,0 Tore",
+          "quoteSchluss": 1.6
         }
       ]
     },
@@ -1032,8 +1037,8 @@
       "datum": "2026-12-22",
       "name": "Kombi 4",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "FC Goa – Mohun Bagan Super Giant 2:1, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Die Spiele von Yeşilyurt Belediyespor haben im Schnitt 4,2 Tore, das Team schießt 2,8 Tore pro Spiel; Kasımpaşa schießt 1,7 pro Spiel und die Modelle erwarten 3,1 bis 3,2 Tore gesamt – Über 2,5 Tore (Quote 1,50, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 62 Prozent. Goa schießt 1,89 Tore pro Spiel (17 in 9) und kassiert 1,44; in den letzten 5 Goa-Spielen fielen 12:8 Tore, Mohun Bagan steht mit 15:11 Toren auf Platz 2; die Modelle erwarten 2,9 Tore – Über 1,5 Tore (Quote 1,19, Markt-Schätzung), ehrliche Chance etwa 78 Prozent. Ehrlich: Die Kombi-Chance liegt trotz der hohen Einzel-Chance bei Goa nur bei etwa 48 Prozent.",
       "beine": [
         {
@@ -1067,15 +1072,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.19,
           "wahrscheinlichkeit": 78,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-22T09:02:57+01:00",
               "quote": 1.19
+            },
+            {
+              "zeit": "2026-12-22T18:30:17+01:00",
+              "quote": 1.18
             }
           ],
-          "form": "Goa: 17:13 Tore in 9 Spielen, letzte 5 Spiele 12:8 Tore · Mohun Bagan: 15:11 in 10 Spielen, Platz 2 · Modelle erwarten 2,9 Tore"
+          "form": "Goa: 17:13 Tore in 9 Spielen, letzte 5 Spiele 12:8 Tore · Mohun Bagan: 15:11 in 10 Spielen, Platz 2 · Modelle erwarten 2,9 Tore",
+          "quoteSchluss": 1.18
         }
       ]
     },
