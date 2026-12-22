@@ -3,10 +3,10 @@
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-21",
+    "stand": "2026-12-22",
     "startguthaben": 50,
     "startDatum": "2026-12-19",
-    "tag": 3
+    "tag": 4
   },
   "tipps": [],
   "kombis": [
@@ -877,6 +877,243 @@
           ],
           "form": "Qarabag: Platz 3, 23:12 Tore · Safa: Platz 11, 11:25 Tore, zu Hause 7 Spiele ohne Sieg",
           "quoteSchluss": 1.25
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "datum": "2026-12-22",
+      "name": "Kombi 1",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Inter Mailand schießt 3,00 Tore pro Spiel (48 Tore in 16 Ligaspielen) und kassiert 1,56; Lazio Rom schießt 2,50 pro Spiel (40:15) und ist als Tabellenführer ungeschlagen; Über 2,5 Tore kam in 13 von 16 Inter-Spielen und 12 von 16 Lazio-Spielen, die Modelle erwarten 3,1 bis 3,2 Tore – Über 2,5 Tore (Quote 1,56, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 65 Prozent. Sporting Lissabon schießt 2,36 Tore pro Spiel (33 in 14), Estoril kassiert 1,77 pro Spiel (23 in 13) und steht auf Platz 18; die letzten 5 direkten Duelle gewann alle Sporting, die Modelle erwarten 3,3 bis 3,9 Tore – Über 2,5 Tore (Quote 1,35 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 70 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf nur etwa 46 Prozent.",
+      "beine": [
+        {
+          "spiel": "Inter Mailand – Lazio Rom",
+          "sportart": "Fußball",
+          "liga": "Italienischer Supercup",
+          "anstoss": "2026-12-22T21:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.56,
+          "wahrscheinlichkeit": 65,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.56
+            }
+          ],
+          "form": "Inter: 48 Tore in 16 Ligaspielen (3,00/Spiel), 25 kassiert · Lazio: 40:15 Tore, Platz 1, ungeschlagen · Über 2,5 in 13 von 16 Inter-Spielen"
+        },
+        {
+          "spiel": "Sporting Lissabon – GD Estoril Praia",
+          "sportart": "Fußball",
+          "liga": "Liga Portugal",
+          "anstoss": "2026-12-22T21:45:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.35,
+          "wahrscheinlichkeit": 70,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.35
+            }
+          ],
+          "form": "Sporting: 33 Tore in 14 Spielen (2,36/Spiel) · Estoril: 7:23 in 13 Spielen, Platz 18 · letzte 5 Duelle alle Sporting-Siege"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "datum": "2026-12-22",
+      "name": "Kombi 2",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Fenerbahçe schießt zu Hause 2,9 Tore pro Spiel, Erzincanspor schießt 2,0 bis 2,4 pro Spiel; die Spiele beider Teams haben im Schnitt 3,2 bis 3,3 Tore und 75 Prozent der letzten Spiele beider Teams gingen über 2,5 Tore – Über 2,5 Tore (Quote 1,33, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 72 Prozent. Die Spiele von Başakşehir und Bursaspor haben im Schnitt je 3,5 Tore; Başakşehir schießt zu Hause 2,8 Tore pro Spiel und kassiert 1,4, Bursaspor schießt auswärts 2,5 pro Spiel; zwei Modelle erwarten rund 4,0 Tore – Über 2,5 Tore (Quote 1,62, Markt-Schätzung), ehrliche Chance etwa 65 Prozent. Ehrlich: Pokalspiele können durch Wechsel in der Startelf anders laufen; die Kombi-Chance liegt nur bei etwa 47 Prozent.",
+      "beine": [
+        {
+          "spiel": "Fenerbahçe Istanbul – 24 Erzincanspor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-22T18:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.33,
+          "wahrscheinlichkeit": 72,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.33
+            }
+          ],
+          "form": "Fenerbahçe: 2,9 Tore/Spiel zu Hause · Erzincanspor: 2,0 Tore/Spiel · Spiele beider Teams im Schnitt 3,2–3,3 Tore",
+          "warnung": "Wechsel in der Startelf im Pokal möglich"
+        },
+        {
+          "spiel": "Istanbul Başakşehir – Bursaspor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-22T16:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.62,
+          "wahrscheinlichkeit": 65,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.62
+            }
+          ],
+          "form": "Başakşehir: Spiele im Schnitt 3,5 Tore, 2,8 Tore/Spiel zu Hause · Bursaspor: 2,5 Tore/Spiel auswärts · Modelle erwarten rund 4,0 Tore"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "datum": "2026-12-22",
+      "name": "Kombi 3",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. ES Tunis ist Zweiter mit 21 Punkten, hat die letzten 5 Heimspiele alle gewonnen und in 35 direkten Duellen 21-mal gegen Zarzis gewonnen; Zarzis ist Dreizehnter mit 10 Punkten und hat die letzten 5 Auswärtsspiele alle verloren – Sieg ES Tunis (Quote 1,27, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 72 Prozent. Braga schießt zu Hause 2,2 Tore pro Spiel und nimmt 2,0 Punkte pro Heimspiel; mehrere Modelle erwarten 2,0 Tore von Braga und 2,7 bis 3,0 Tore gesamt gegen den Aufsteiger Académico Viseu – Sieg Sporting Braga (Quote 1,41 aus dem Quotenvergleich mit mehreren Anbietern, Markt-Schätzung), ehrliche Chance etwa 62 Prozent; ehrlich: Einzelne Modelle geben Braga nur 43 bis 56 Prozent, deshalb ist das das unsicherste Spiel des Scheins. Kombi-Chance nur etwa 45 Prozent.",
+      "beine": [
+        {
+          "spiel": "ES Tunis – ES Zarzis",
+          "sportart": "Fußball",
+          "liga": "Ligue 1 (Tunesien)",
+          "anstoss": "2026-12-22T14:00:00",
+          "tipp": "Sieg ES Tunis",
+          "quote": 1.27,
+          "wahrscheinlichkeit": 72,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.27
+            }
+          ],
+          "form": "ES Tunis: Platz 2, 21 Punkte, letzte 5 Heimspiele alle gewonnen · Zarzis: Platz 13, 10 Punkte, letzte 5 Auswärtsspiele alle verloren · 21 Tunis-Siege in 35 Duellen"
+        },
+        {
+          "spiel": "Sporting Braga – Académico Viseu",
+          "sportart": "Fußball",
+          "liga": "Liga Portugal",
+          "anstoss": "2026-12-22T19:45:00",
+          "tipp": "Sieg Sporting Braga",
+          "quote": 1.41,
+          "wahrscheinlichkeit": 62,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.41
+            }
+          ],
+          "form": "Braga: 2,2 Tore/Spiel zu Hause, 2,0 Punkte pro Heimspiel · Modelle erwarten 2,0 Braga-Tore, gesamt 2,7–3,0 Tore"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "datum": "2026-12-22",
+      "name": "Kombi 4",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Die Spiele von Yeşilyurt Belediyespor haben im Schnitt 4,2 Tore, das Team schießt 2,8 Tore pro Spiel; Kasımpaşa schießt 1,7 pro Spiel und die Modelle erwarten 3,1 bis 3,2 Tore gesamt – Über 2,5 Tore (Quote 1,50, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 62 Prozent. Goa schießt 1,89 Tore pro Spiel (17 in 9) und kassiert 1,44; in den letzten 5 Goa-Spielen fielen 12:8 Tore, Mohun Bagan steht mit 15:11 Toren auf Platz 2; die Modelle erwarten 2,9 Tore – Über 1,5 Tore (Quote 1,19, Markt-Schätzung), ehrliche Chance etwa 78 Prozent. Ehrlich: Die Kombi-Chance liegt trotz der hohen Einzel-Chance bei Goa nur bei etwa 48 Prozent.",
+      "beine": [
+        {
+          "spiel": "Kasımpaşa Istanbul – Malatya Yeşilyurtspor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-22T14:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.5,
+          "wahrscheinlichkeit": 62,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.5
+            }
+          ],
+          "form": "Yeşilyurt: Spiele im Schnitt 4,2 Tore, 2,8 Tore/Spiel · Kasımpaşa: 1,7 Tore/Spiel · Modelle erwarten 3,1–3,2 Tore"
+        },
+        {
+          "spiel": "FC Goa – Mohun Bagan Super Giant",
+          "sportart": "Fußball",
+          "liga": "Indian Super League",
+          "anstoss": "2026-12-22T15:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.19,
+          "wahrscheinlichkeit": 78,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.19
+            }
+          ],
+          "form": "Goa: 17:13 Tore in 9 Spielen, letzte 5 Spiele 12:8 Tore · Mohun Bagan: 15:11 in 10 Spielen, Platz 2 · Modelle erwarten 2,9 Tore"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "datum": "2026-12-22",
+      "name": "Kombi 5",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Bei Konyaspor gegen Ümraniyespor erwarten die Modelle 2,85 bis 3,5 Tore gesamt und geben Über 1,5 Tore 71 bis 78 Prozent – Über 1,5 Tore (Quote 1,20, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 76 Prozent. Bengaluru ist Tabellenführer und ungeschlagen (6 Siege, 2 Unentschieden, 16:8 Tore) gegen Punjab auf Platz 8 (12 Punkte, 9:10 Tore); in 14 direkten Duellen gewann Bengaluru 8-mal bei nur 2 Punjab-Siegen – Sieg oder Unentschieden Bengaluru (Quote 1,25, Markt-Schätzung), ehrliche Chance etwa 79 Prozent; ehrlich als Warnung: Punjab gewann die letzten zwei Gastspiele in Bengaluru. Kombi-Chance etwa 60 Prozent, der stärkste Schein des Tages, aber keine Garantie.",
+      "beine": [
+        {
+          "spiel": "Konyaspor – Ümraniyespor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-22T12:30:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.2,
+          "wahrscheinlichkeit": 76,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.2
+            }
+          ],
+          "form": "Modelle erwarten 2,85–3,5 Tore gesamt · Über 1,5 Tore bei 71–78 Prozent in drei Modellen"
+        },
+        {
+          "spiel": "Bengaluru FC – Punjab FC",
+          "sportart": "Fußball",
+          "liga": "Indian Super League",
+          "anstoss": "2026-12-22T12:30:00",
+          "tipp": "Sieg oder Unentschieden Bengaluru FC",
+          "quote": 1.25,
+          "wahrscheinlichkeit": 79,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-22T09:02:57+01:00",
+              "quote": 1.25
+            }
+          ],
+          "form": "Bengaluru: Platz 1, ungeschlagen (6 Siege, 2 Unentschieden), 16:8 Tore · Punjab: Platz 8, 12 Punkte, 9:10 Tore · 8 Bengaluru-Siege in 14 Duellen",
+          "warnung": "Punjab gewann die letzten zwei Gastspiele in Bengaluru"
         }
       ]
     }
