@@ -1762,8 +1762,8 @@ const FALLBACK = {
       "datum": "2026-12-22",
       "name": "Kombi 5",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Bengaluru FC – Punjab FC 0:0, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Bei Konyaspor gegen Ümraniyespor erwarten die Modelle 2,85 bis 3,5 Tore gesamt und geben Über 1,5 Tore 71 bis 78 Prozent – Über 1,5 Tore (Quote 1,20, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 76 Prozent. Bengaluru ist Tabellenführer und ungeschlagen (6 Siege, 2 Unentschieden, 16:8 Tore) gegen Punjab auf Platz 8 (12 Punkte, 9:10 Tore); in 14 direkten Duellen gewann Bengaluru 8-mal bei nur 2 Punjab-Siegen – Sieg oder Unentschieden Bengaluru (Quote 1,25, Markt-Schätzung), ehrliche Chance etwa 79 Prozent; ehrlich als Warnung: Punjab gewann die letzten zwei Gastspiele in Bengaluru. Kombi-Chance etwa 60 Prozent, der stärkste Schein des Tages, aber keine Garantie.",
       "beine": [
         {
@@ -1774,15 +1774,20 @@ const FALLBACK = {
           "tipp": "Über 1,5 Tore",
           "quote": 1.2,
           "wahrscheinlichkeit": 76,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-22T09:02:57+01:00",
               "quote": 1.2
+            },
+            {
+              "zeit": "2026-12-22T14:28:08+01:00",
+              "quote": 1.22
             }
           ],
-          "form": "Modelle erwarten 2,85–3,5 Tore gesamt · Über 1,5 Tore bei 71–78 Prozent in drei Modellen"
+          "form": "Modelle erwarten 2,85–3,5 Tore gesamt · Über 1,5 Tore bei 71–78 Prozent in drei Modellen",
+          "quoteSchluss": 1.22
         },
         {
           "spiel": "Bengaluru FC – Punjab FC",
@@ -1792,16 +1797,21 @@ const FALLBACK = {
           "tipp": "Sieg oder Unentschieden Bengaluru FC",
           "quote": 1.25,
           "wahrscheinlichkeit": 79,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "0:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-22T09:02:57+01:00",
               "quote": 1.25
+            },
+            {
+              "zeit": "2026-12-22T14:28:08+01:00",
+              "quote": 1.22
             }
           ],
           "form": "Bengaluru: Platz 1, ungeschlagen (6 Siege, 2 Unentschieden), 16:8 Tore · Punjab: Platz 8, 12 Punkte, 9:10 Tore · 8 Bengaluru-Siege in 14 Duellen",
-          "warnung": "Punjab gewann die letzten zwei Gastspiele in Bengaluru"
+          "warnung": "Punjab gewann die letzten zwei Gastspiele in Bengaluru",
+          "quoteSchluss": 1.22
         }
       ]
     }
