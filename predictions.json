@@ -885,8 +885,8 @@
       "datum": "2026-12-22",
       "name": "Kombi 1",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Sporting Lissabon – GD Estoril Praia 3:1, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Inter Mailand schießt 3,00 Tore pro Spiel (48 Tore in 16 Ligaspielen) und kassiert 1,56; Lazio Rom schießt 2,50 pro Spiel (40:15) und ist als Tabellenführer ungeschlagen; Über 2,5 Tore kam in 13 von 16 Inter-Spielen und 12 von 16 Lazio-Spielen, die Modelle erwarten 3,1 bis 3,2 Tore – Über 2,5 Tore (Quote 1,56, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 65 Prozent. Sporting Lissabon schießt 2,36 Tore pro Spiel (33 in 14), Estoril kassiert 1,77 pro Spiel (23 in 13) und steht auf Platz 18; die letzten 5 direkten Duelle gewann alle Sporting, die Modelle erwarten 3,3 bis 3,9 Tore – Über 2,5 Tore (Quote 1,35 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 70 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf nur etwa 46 Prozent.",
       "beine": [
         {
@@ -897,15 +897,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.56,
           "wahrscheinlichkeit": 65,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-22T09:02:57+01:00",
               "quote": 1.56
+            },
+            {
+              "zeit": "2026-12-22T23:43:14+01:00",
+              "quote": 1.5
             }
           ],
-          "form": "Inter: 48 Tore in 16 Ligaspielen (3,00/Spiel), 25 kassiert · Lazio: 40:15 Tore, Platz 1, ungeschlagen · Über 2,5 in 13 von 16 Inter-Spielen"
+          "form": "Inter: 48 Tore in 16 Ligaspielen (3,00/Spiel), 25 kassiert · Lazio: 40:15 Tore, Platz 1, ungeschlagen · Über 2,5 in 13 von 16 Inter-Spielen",
+          "quoteSchluss": 1.5
         },
         {
           "spiel": "Sporting Lissabon – GD Estoril Praia",
@@ -915,15 +920,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.35,
           "wahrscheinlichkeit": 70,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "3:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-22T09:02:57+01:00",
               "quote": 1.35
+            },
+            {
+              "zeit": "2026-12-22T23:43:14+01:00",
+              "quote": 1.33
             }
           ],
-          "form": "Sporting: 33 Tore in 14 Spielen (2,36/Spiel) · Estoril: 7:23 in 13 Spielen, Platz 18 · letzte 5 Duelle alle Sporting-Siege"
+          "form": "Sporting: 33 Tore in 14 Spielen (2,36/Spiel) · Estoril: 7:23 in 13 Spielen, Platz 18 · letzte 5 Duelle alle Sporting-Siege",
+          "quoteSchluss": 1.33
         }
       ]
     },
