@@ -1285,15 +1285,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.18,
           "wahrscheinlichkeit": 80,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.18
+            },
+            {
+              "zeit": "2026-12-23T16:00:47+01:00",
+              "quote": 1.2
             }
           ],
-          "form": "Aris: 2,67 erwartete Tore · Über 1,5 Tore bei 82 Prozent in den Modellen"
+          "form": "Aris: 2,67 erwartete Tore · Über 1,5 Tore bei 82 Prozent in den Modellen",
+          "quoteSchluss": 1.2
         },
         {
           "spiel": "Al-Ahli – Al-Nassr",
