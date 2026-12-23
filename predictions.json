@@ -1202,16 +1202,21 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.27,
           "wahrscheinlichkeit": 71,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "7:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.27
+            },
+            {
+              "zeit": "2026-12-23T20:57:24+01:00",
+              "quote": 1.2
             }
           ],
           "form": "Galatasaray-Spiele: 3,8 Tore im Schnitt · Modelle erwarten 3,5–3,6 Tore, Über 2,5 Tore bei 70–75 Prozent",
-          "warnung": "Wechsel in der Startelf im Pokal möglich"
+          "warnung": "Wechsel in der Startelf im Pokal möglich",
+          "quoteSchluss": 1.2
         }
       ]
     },
@@ -1255,16 +1260,21 @@
           "tipp": "Sieg PAOK Thessaloniki",
           "quote": 1.15,
           "wahrscheinlichkeit": 74,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "4:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.15
+            },
+            {
+              "zeit": "2026-12-23T20:57:24+01:00",
+              "quote": 1.14
             }
           ],
           "form": "PAOK in 18 direkten Duellen ungeschlagen (13 Siege, 5 Unentschieden) · Modelle: PAOK bei 63–83 Prozent",
-          "warnung": "Wechsel in der Startelf im Pokal möglich"
+          "warnung": "Wechsel in der Startelf im Pokal möglich",
+          "quoteSchluss": 1.14
         }
       ]
     },
@@ -1382,8 +1392,8 @@
       "datum": "2026-12-23",
       "name": "Kombi 5",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Zamalek SC – Talaea El Gaish 1:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Al Masry gegen El Gouna: In 85 Prozent der Al-Masry-Spiele und 77 Prozent der El-Gouna-Spiele fielen über 1,5 Tore, die Modelle erwarten 2,3 Tore und geben Über 1,5 Tore 66 bis 67 Prozent – Über 1,5 Tore (Quote 1,36 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 67 Prozent. Zamalek gegen Talaea El Gaish: Die Modelle erwarten nur 2,1 Tore und geben Über 1,5 Tore 63 Prozent – Über 1,5 Tore (Quote 1,43 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 63 Prozent; ehrlich: Das ist das schwächste Spiel des Tages, weil beide Teams torarm spielen. Die Kombi-Chance liegt nur bei etwa 42 Prozent.",
       "beine": [
         {
@@ -1417,15 +1427,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.43,
           "wahrscheinlichkeit": 63,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "1:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.43
+            },
+            {
+              "zeit": "2026-12-23T20:57:24+01:00",
+              "quote": 1.44
             }
           ],
-          "form": "Modelle erwarten 2,1 Tore, Über 1,5 Tore bei 63 Prozent · schwächstes Tor-Signal des Tages"
+          "form": "Modelle erwarten 2,1 Tore, Über 1,5 Tore bei 63 Prozent · schwächstes Tor-Signal des Tages",
+          "quoteSchluss": 1.44
         }
       ]
     }
