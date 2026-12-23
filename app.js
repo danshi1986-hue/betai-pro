@@ -1860,8 +1860,8 @@ const FALLBACK = {
       "datum": "2026-12-23",
       "name": "Kombi 1",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Johor Darul Ta'zim – Selangor FC 4:0, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Johor Darul Ta'zim schießt 4,0 Tore pro Spiel (36 Tore in 9 Spielen, 0 kassiert) und Selangor 3,3 pro Spiel (30 in 9); beide Teams gingen in 8 von 9 Spielen über 2,5 Tore, die letzten 5 direkten Duelle gewann alle Johor mit insgesamt 18 Toren, die Modelle erwarten 3,7 bis 4,0 Tore – Über 2,5 Tore (Quote 1,36 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 71 Prozent. Galatasaray: Die Spiele haben im Schnitt 3,8 Tore, die Modelle erwarten 3,5 bis 3,6 Tore und geben Über 2,5 Tore 70 bis 75 Prozent – Über 2,5 Tore (Quote 1,27 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 71 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf nur etwa 50 Prozent.",
       "beine": [
         {
@@ -1872,15 +1872,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.36,
           "wahrscheinlichkeit": 71,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "4:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.36
+            },
+            {
+              "zeit": "2026-12-23T22:27:44+01:00",
+              "quote": 1.36
             }
           ],
-          "form": "Johor: 36:0 Tore in 9 Spielen, 8 von 9 Spielen über 2,5 Tore · Selangor: 30:10 Tore · letzte 5 Duelle alle Johor-Siege, 18 Tore"
+          "form": "Johor: 36:0 Tore in 9 Spielen, 8 von 9 Spielen über 2,5 Tore · Selangor: 30:10 Tore · letzte 5 Duelle alle Johor-Siege, 18 Tore",
+          "quoteSchluss": 1.36
         },
         {
           "spiel": "Galatasaray Istanbul – Muşspor",
@@ -2063,15 +2068,20 @@ const FALLBACK = {
           "tipp": "Über 1,5 Tore",
           "quote": 1.22,
           "wahrscheinlichkeit": 75,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "0:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.22
+            },
+            {
+              "zeit": "2026-12-23T22:27:44+01:00",
+              "quote": 1.22
             }
           ],
-          "form": "Arbroath: 6 Heimspiele in Folge mit mindestens 3 Toren · Inverness: 8 von 10 Auswärtsspielen mit mindestens 3 Toren · Über 1,5 Tore bei 74–76 Prozent"
+          "form": "Arbroath: 6 Heimspiele in Folge mit mindestens 3 Toren · Inverness: 8 von 10 Auswärtsspielen mit mindestens 3 Toren · Über 1,5 Tore bei 74–76 Prozent",
+          "quoteSchluss": 1.22
         }
       ]
     },
