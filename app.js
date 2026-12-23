@@ -1908,8 +1908,8 @@ const FALLBACK = {
       "datum": "2026-12-23",
       "name": "Kombi 2",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Uthai Thani FC – Buriram United 1:1, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Buriram United schießt 2,1 Tore pro Spiel (21 in den letzten 10 Spielen), Uthai Thani kassiert 1,7 pro Spiel (17 in 10); die Modelle erwarten 3,2 bis 3,3 Tore und geben Über 2,5 Tore 61 bis 72 Prozent – Über 2,5 Tore (Quote 1,57 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 63 Prozent. PAOK ist klarer Lieblingsgegner von Larissa: 13 Siege und 5 Unentschieden in 18 direkten Duellen, noch keine Niederlage; die Modelle geben PAOK 63 bis 83 Prozent und erwarten 1,8 PAOK-Tore – Sieg PAOK Thessaloniki (Quote 1,15 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 74 Prozent. Ehrlich: Die Kombi-Chance liegt nur bei etwa 47 Prozent.",
       "beine": [
         {
@@ -1920,15 +1920,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.57,
           "wahrscheinlichkeit": 63,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "1:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.57
+            },
+            {
+              "zeit": "2026-12-23T14:59:28+01:00",
+              "quote": 1.57
             }
           ],
-          "form": "Buriram: 21:10 Tore in den letzten 10 Spielen · Uthai Thani: 11:17 · Modelle erwarten 3,2–3,3 Tore"
+          "form": "Buriram: 21:10 Tore in den letzten 10 Spielen · Uthai Thani: 11:17 · Modelle erwarten 3,2–3,3 Tore",
+          "quoteSchluss": 1.57
         },
         {
           "spiel": "PAOK Thessaloniki – AE Larissa",
@@ -2003,8 +2008,8 @@ const FALLBACK = {
       "datum": "2026-12-23",
       "name": "Kombi 4",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Persib Bandung – Bhayangkara FC 0:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Persib Bandung ist zu Hause in den letzten 10 Heimspielen ungeschlagen (8 Siege, 2 Unentschieden), Bhayangkara auswärts in 10 Spielen ohne Sieg; Über 2,5 Tore kam bei 60 Prozent der Persib-Heimspiele und 70 Prozent der Bhayangkara-Auswärtsspiele, die Modelle erwarten 2,8 bis 3,1 Tore – Über 2,5 Tore (Quote 1,54 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 60 Prozent. Arbroath hatte in 6 Heimspielen in Folge mindestens 3 Tore, Inverness in 8 von 10 Auswärtsspielen; die Modelle erwarten 2,7 bis 2,8 Tore und geben Über 1,5 Tore 74 bis 76 Prozent – Über 1,5 Tore (Quote 1,22 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 75 Prozent. Ehrlich: Die Kombi-Chance liegt nur bei etwa 45 Prozent.",
       "beine": [
         {
@@ -2015,15 +2020,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.54,
           "wahrscheinlichkeit": 60,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "0:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.54
+            },
+            {
+              "zeit": "2026-12-23T14:59:28+01:00",
+              "quote": 1.57
             }
           ],
-          "form": "Persib: zu Hause 8 Siege, 2 Unentschieden in 10 Spielen · Über 2,5 Tore in 60 Prozent der Heim- und 70 Prozent der Bhayangkara-Auswärtsspiele"
+          "form": "Persib: zu Hause 8 Siege, 2 Unentschieden in 10 Spielen · Über 2,5 Tore in 60 Prozent der Heim- und 70 Prozent der Bhayangkara-Auswärtsspiele",
+          "quoteSchluss": 1.57
         },
         {
           "spiel": "FC Arbroath – Inverness CT",
