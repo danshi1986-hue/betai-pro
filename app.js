@@ -691,10 +691,10 @@ const FALLBACK = {
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-22",
+    "stand": "2026-12-23",
     "startguthaben": 50,
     "startDatum": "2026-12-19",
-    "tag": 4
+    "tag": 5
   },
   "tipps": [],
   "kombis": [
@@ -1852,6 +1852,243 @@ const FALLBACK = {
           "form": "Bengaluru: Platz 1, ungeschlagen (6 Siege, 2 Unentschieden), 16:8 Tore · Punjab: Platz 8, 12 Punkte, 9:10 Tore · 8 Bengaluru-Siege in 14 Duellen",
           "warnung": "Punjab gewann die letzten zwei Gastspiele in Bengaluru",
           "quoteSchluss": 1.22
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "datum": "2026-12-23",
+      "name": "Kombi 1",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Johor Darul Ta'zim schießt 4,0 Tore pro Spiel (36 Tore in 9 Spielen, 0 kassiert) und Selangor 3,3 pro Spiel (30 in 9); beide Teams gingen in 8 von 9 Spielen über 2,5 Tore, die letzten 5 direkten Duelle gewann alle Johor mit insgesamt 18 Toren, die Modelle erwarten 3,7 bis 4,0 Tore – Über 2,5 Tore (Quote 1,36 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 71 Prozent. Galatasaray: Die Spiele haben im Schnitt 3,8 Tore, die Modelle erwarten 3,5 bis 3,6 Tore und geben Über 2,5 Tore 70 bis 75 Prozent – Über 2,5 Tore (Quote 1,27 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 71 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf nur etwa 50 Prozent.",
+      "beine": [
+        {
+          "spiel": "Johor Darul Ta'zim – Selangor FC",
+          "sportart": "Fußball",
+          "liga": "Super League (Malaysia)",
+          "anstoss": "2026-12-23T13:15:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.36,
+          "wahrscheinlichkeit": 71,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.36
+            }
+          ],
+          "form": "Johor: 36:0 Tore in 9 Spielen, 8 von 9 Spielen über 2,5 Tore · Selangor: 30:10 Tore · letzte 5 Duelle alle Johor-Siege, 18 Tore"
+        },
+        {
+          "spiel": "Galatasaray Istanbul – Muşspor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-23T18:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.27,
+          "wahrscheinlichkeit": 71,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.27
+            }
+          ],
+          "form": "Galatasaray-Spiele: 3,8 Tore im Schnitt · Modelle erwarten 3,5–3,6 Tore, Über 2,5 Tore bei 70–75 Prozent",
+          "warnung": "Wechsel in der Startelf im Pokal möglich"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "datum": "2026-12-23",
+      "name": "Kombi 2",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Buriram United schießt 2,1 Tore pro Spiel (21 in den letzten 10 Spielen), Uthai Thani kassiert 1,7 pro Spiel (17 in 10); die Modelle erwarten 3,2 bis 3,3 Tore und geben Über 2,5 Tore 61 bis 72 Prozent – Über 2,5 Tore (Quote 1,57 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 63 Prozent. PAOK ist klarer Lieblingsgegner von Larissa: 13 Siege und 5 Unentschieden in 18 direkten Duellen, noch keine Niederlage; die Modelle geben PAOK 63 bis 83 Prozent und erwarten 1,8 PAOK-Tore – Sieg PAOK Thessaloniki (Quote 1,15 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 74 Prozent. Ehrlich: Die Kombi-Chance liegt nur bei etwa 47 Prozent.",
+      "beine": [
+        {
+          "spiel": "Uthai Thani FC – Buriram United",
+          "sportart": "Fußball",
+          "liga": "Thai League 1",
+          "anstoss": "2026-12-23T13:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.57,
+          "wahrscheinlichkeit": 63,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.57
+            }
+          ],
+          "form": "Buriram: 21:10 Tore in den letzten 10 Spielen · Uthai Thani: 11:17 · Modelle erwarten 3,2–3,3 Tore"
+        },
+        {
+          "spiel": "PAOK Thessaloniki – AE Larissa",
+          "sportart": "Fußball",
+          "liga": "Griechischer Pokal",
+          "anstoss": "2026-12-23T18:00:00",
+          "tipp": "Sieg PAOK Thessaloniki",
+          "quote": 1.15,
+          "wahrscheinlichkeit": 74,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.15
+            }
+          ],
+          "form": "PAOK in 18 direkten Duellen ungeschlagen (13 Siege, 5 Unentschieden) · Modelle: PAOK bei 63–83 Prozent",
+          "warnung": "Wechsel in der Startelf im Pokal möglich"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "datum": "2026-12-23",
+      "name": "Kombi 3",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Aris Thessaloniki wird mit 2,67 erwarteten Toren gegen Niki Volou gerechnet, Über 1,5 Tore liegt in den Modellen bei 82 Prozent und auch die Statistik-Seite sieht mindestens 2 Tore – Über 1,5 Tore (Quote 1,18, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 80 Prozent; ehrlich: Eine Quelle sieht ein Unentschieden fast gleichauf mit einem Aris-Sieg, deshalb hier nur die Tor-Linie. Al-Ahli gegen Al-Nassr: Die direkten Duelle haben 3,5 Tore im Schnitt, 60 Prozent gingen über 2,5 Tore, das Endspiel im Vorjahr endete 2:2, und die Modelle erwarten 3,0 bis 3,2 Tore – Über 2,5 Tore (Quote 1,53 aus dem Quotenvergleich mit Bet365 bei 1,57, Markt-Schätzung), ehrliche Chance etwa 62 Prozent. Ehrlich: Es ist ein Endspiel und kann vorsichtig beginnen; die Kombi-Chance liegt nur bei etwa 50 Prozent.",
+      "beine": [
+        {
+          "spiel": "Aris Thessaloniki – Niki Volou",
+          "sportart": "Fußball",
+          "liga": "Griechischer Pokal",
+          "anstoss": "2026-12-23T14:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.18,
+          "wahrscheinlichkeit": 80,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.18
+            }
+          ],
+          "form": "Aris: 2,67 erwartete Tore · Über 1,5 Tore bei 82 Prozent in den Modellen"
+        },
+        {
+          "spiel": "Al-Ahli – Al-Nassr",
+          "sportart": "Fußball",
+          "liga": "Saudi Supercup (Finale)",
+          "anstoss": "2026-12-23T17:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.53,
+          "wahrscheinlichkeit": 62,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.53
+            }
+          ],
+          "form": "Direkte Duelle: 3,5 Tore im Schnitt, 60 Prozent über 2,5 Tore · Modelle erwarten 3,0–3,2 Tore · Vorjahres-Endspiel 2:2"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "datum": "2026-12-23",
+      "name": "Kombi 4",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Persib Bandung ist zu Hause in den letzten 10 Heimspielen ungeschlagen (8 Siege, 2 Unentschieden), Bhayangkara auswärts in 10 Spielen ohne Sieg; Über 2,5 Tore kam bei 60 Prozent der Persib-Heimspiele und 70 Prozent der Bhayangkara-Auswärtsspiele, die Modelle erwarten 2,8 bis 3,1 Tore – Über 2,5 Tore (Quote 1,54 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 60 Prozent. Arbroath hatte in 6 Heimspielen in Folge mindestens 3 Tore, Inverness in 8 von 10 Auswärtsspielen; die Modelle erwarten 2,7 bis 2,8 Tore und geben Über 1,5 Tore 74 bis 76 Prozent – Über 1,5 Tore (Quote 1,22 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 75 Prozent. Ehrlich: Die Kombi-Chance liegt nur bei etwa 45 Prozent.",
+      "beine": [
+        {
+          "spiel": "Persib Bandung – Bhayangkara FC",
+          "sportart": "Fußball",
+          "liga": "Liga 1 (Indonesien)",
+          "anstoss": "2026-12-23T13:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.54,
+          "wahrscheinlichkeit": 60,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.54
+            }
+          ],
+          "form": "Persib: zu Hause 8 Siege, 2 Unentschieden in 10 Spielen · Über 2,5 Tore in 60 Prozent der Heim- und 70 Prozent der Bhayangkara-Auswärtsspiele"
+        },
+        {
+          "spiel": "FC Arbroath – Inverness CT",
+          "sportart": "Fußball",
+          "liga": "Championship (Schottland)",
+          "anstoss": "2026-12-23T20:30:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.22,
+          "wahrscheinlichkeit": 75,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.22
+            }
+          ],
+          "form": "Arbroath: 6 Heimspiele in Folge mit mindestens 3 Toren · Inverness: 8 von 10 Auswärtsspielen mit mindestens 3 Toren · Über 1,5 Tore bei 74–76 Prozent"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "datum": "2026-12-23",
+      "name": "Kombi 5",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Al Masry gegen El Gouna: In 85 Prozent der Al-Masry-Spiele und 77 Prozent der El-Gouna-Spiele fielen über 1,5 Tore, die Modelle erwarten 2,3 Tore und geben Über 1,5 Tore 66 bis 67 Prozent – Über 1,5 Tore (Quote 1,36 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 67 Prozent. Zamalek gegen Talaea El Gaish: Die Modelle erwarten nur 2,1 Tore und geben Über 1,5 Tore 63 Prozent – Über 1,5 Tore (Quote 1,43 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 63 Prozent; ehrlich: Das ist das schwächste Spiel des Tages, weil beide Teams torarm spielen. Die Kombi-Chance liegt nur bei etwa 42 Prozent.",
+      "beine": [
+        {
+          "spiel": "Al Masry – El Gouna FC",
+          "sportart": "Fußball",
+          "liga": "Premier League (Ägypten)",
+          "anstoss": "2026-12-23T16:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.36,
+          "wahrscheinlichkeit": 67,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.36
+            }
+          ],
+          "form": "Über 1,5 Tore in 85 Prozent der Al-Masry- und 77 Prozent der El-Gouna-Spiele · Modelle erwarten 2,3 Tore"
+        },
+        {
+          "spiel": "Zamalek SC – Talaea El Gaish",
+          "sportart": "Fußball",
+          "liga": "Premier League (Ägypten)",
+          "anstoss": "2026-12-23T19:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.43,
+          "wahrscheinlichkeit": 63,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-23T09:00:50+01:00",
+              "quote": 1.43
+            }
+          ],
+          "form": "Modelle erwarten 2,1 Tore, Über 1,5 Tore bei 63 Prozent · schwächstes Tor-Signal des Tages"
         }
       ]
     }
