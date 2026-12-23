@@ -1273,8 +1273,8 @@
       "datum": "2026-12-23",
       "name": "Kombi 3",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Al-Ahli – Al-Nassr 1:3, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Aris Thessaloniki wird mit 2,67 erwarteten Toren gegen Niki Volou gerechnet, Über 1,5 Tore liegt in den Modellen bei 82 Prozent und auch die Statistik-Seite sieht mindestens 2 Tore – Über 1,5 Tore (Quote 1,18, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 80 Prozent; ehrlich: Eine Quelle sieht ein Unentschieden fast gleichauf mit einem Aris-Sieg, deshalb hier nur die Tor-Linie. Al-Ahli gegen Al-Nassr: Die direkten Duelle haben 3,5 Tore im Schnitt, 60 Prozent gingen über 2,5 Tore, das Endspiel im Vorjahr endete 2:2, und die Modelle erwarten 3,0 bis 3,2 Tore – Über 2,5 Tore (Quote 1,53 aus dem Quotenvergleich mit Bet365 bei 1,57, Markt-Schätzung), ehrliche Chance etwa 62 Prozent. Ehrlich: Es ist ein Endspiel und kann vorsichtig beginnen; die Kombi-Chance liegt nur bei etwa 50 Prozent.",
       "beine": [
         {
@@ -1308,15 +1308,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.53,
           "wahrscheinlichkeit": 62,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:3",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.53
+            },
+            {
+              "zeit": "2026-12-23T18:58:36+01:00",
+              "quote": 1.57
             }
           ],
-          "form": "Direkte Duelle: 3,5 Tore im Schnitt, 60 Prozent über 2,5 Tore · Modelle erwarten 3,0–3,2 Tore · Vorjahres-Endspiel 2:2"
+          "form": "Direkte Duelle: 3,5 Tore im Schnitt, 60 Prozent über 2,5 Tore · Modelle erwarten 3,0–3,2 Tore · Vorjahres-Endspiel 2:2",
+          "quoteSchluss": 1.57
         }
       ]
     },
@@ -1389,15 +1394,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.36,
           "wahrscheinlichkeit": 67,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "5:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-23T09:00:50+01:00",
               "quote": 1.36
+            },
+            {
+              "zeit": "2026-12-23T18:58:36+01:00",
+              "quote": 1.4
             }
           ],
-          "form": "Über 1,5 Tore in 85 Prozent der Al-Masry- und 77 Prozent der El-Gouna-Spiele · Modelle erwarten 2,3 Tore"
+          "form": "Über 1,5 Tore in 85 Prozent der Al-Masry- und 77 Prozent der El-Gouna-Spiele · Modelle erwarten 2,3 Tore",
+          "quoteSchluss": 1.4
         },
         {
           "spiel": "Zamalek SC – Talaea El Gaish",
