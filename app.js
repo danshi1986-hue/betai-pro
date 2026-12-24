@@ -2147,8 +2147,8 @@ const FALLBACK = {
       "datum": "2026-12-24",
       "name": "Kombi 1",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Beşiktaş Istanbul – Eskişehirspor 5:0, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Beşiktaş schießt in den letzten 10 Spielen 2,6 Tore pro Spiel (26 Tore), 8 dieser 10 Spiele gingen über 2,5 Tore, und die Modelle erwarten 3,6 bis 4,8 Tore gesamt – Über 2,5 Tore (Quote 1,16 aus dem Quotenvergleich mit mehreren Anbietern, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 80 Prozent. Kocaelispor schießt 2,0 Tore pro Spiel und ist in 6 direkten Duellen gegen Keçiörengücü ungeschlagen (5 Siege, 1 Unentschieden), Keçiörengücü schießt 1,7 pro Spiel, die Modelle erwarten 2,9 Tore und geben Über 1,5 Tore 79 bis 86 Prozent – Über 1,5 Tore (Quote 1,15, Markt-Schätzung), ehrliche Chance etwa 80 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf nur etwa 64 Prozent.",
       "beine": [
         {
@@ -2159,16 +2159,21 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.16,
           "wahrscheinlichkeit": 80,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "5:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-24T09:01:40+01:00",
               "quote": 1.16
+            },
+            {
+              "zeit": "2026-12-24T20:30:06+01:00",
+              "quote": 1.11
             }
           ],
           "form": "Beşiktaş: 26 Tore in den letzten 10 Spielen (2,6/Spiel), 8 von 10 über 2,5 Tore · Modelle erwarten 3,6–4,8 Tore",
-          "warnung": "Wechsel in der Startelf im Pokal möglich"
+          "warnung": "Wechsel in der Startelf im Pokal möglich",
+          "quoteSchluss": 1.11
         },
         {
           "spiel": "Keçiörengücü – Kocaelispor",
@@ -2259,8 +2264,8 @@ const FALLBACK = {
       "datum": "2026-12-24",
       "name": "Kombi 3",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Al Kuwait SC – Al Fahaheel 2:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Al Kuwait schießt 2,4 Tore pro Spiel, Al Fahaheel kassiert 2,1 bis 2,8 pro Spiel; die letzten 5 bis 6 direkten Duelle hatten 4,2 bis 4,3 Tore im Schnitt (zuletzt 4:1 für Al Kuwait am 14. Dezember), die Modelle erwarten 4,0 bis 4,1 Tore und geben Über 2,5 Tore 70 bis 78 Prozent – Über 2,5 Tore (Quote 1,44 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 72 Prozent. Khorfakkan kassiert 2,4 Tore pro Spiel (auswärts 2,5), Al Nasr schießt zu Hause 1,7 pro Spiel, die Modelle erwarten 3,2 bis 3,4 Tore und geben Über 1,5 Tore 83 bis 85 Prozent – Über 1,5 Tore (Quote 1,14, Markt-Schätzung), ehrliche Chance etwa 83 Prozent. Ehrlich: Die Kombi-Chance liegt nur bei etwa 60 Prozent.",
       "beine": [
         {
@@ -2271,15 +2276,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.44,
           "wahrscheinlichkeit": 72,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "2:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-24T09:01:40+01:00",
               "quote": 1.44
+            },
+            {
+              "zeit": "2026-12-24T20:30:06+01:00",
+              "quote": 1.5
             }
           ],
-          "form": "Al Kuwait: 2,4 Tore/Spiel · Al Fahaheel: 2,1–2,8 Gegentore/Spiel · letzte Duelle 4,2–4,3 Tore im Schnitt, zuletzt 4:1 · Modelle erwarten 4,0–4,1 Tore"
+          "form": "Al Kuwait: 2,4 Tore/Spiel · Al Fahaheel: 2,1–2,8 Gegentore/Spiel · letzte Duelle 4,2–4,3 Tore im Schnitt, zuletzt 4:1 · Modelle erwarten 4,0–4,1 Tore",
+          "quoteSchluss": 1.5
         },
         {
           "spiel": "Al Nasr Dubai – Khorfakkan",
@@ -2376,9 +2386,9 @@ const FALLBACK = {
       "tipp": "Über 2,5 Tore",
       "quote": 1.44,
       "einsatzSchatten": 1.0,
-      "status": "offen",
-      "ergebnis": null,
-      "bilanzSchatten": null
+      "status": "verloren",
+      "ergebnis": "2:0",
+      "bilanzSchatten": -1.0
     }
   ]
 };
