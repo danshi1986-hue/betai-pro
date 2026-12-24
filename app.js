@@ -2303,16 +2303,21 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.22,
           "wahrscheinlichkeit": 68,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "5:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-24T09:01:40+01:00",
               "quote": 1.22
+            },
+            {
+              "zeit": "2026-12-24T12:57:21+01:00",
+              "quote": 1.28
             }
           ],
           "form": "Gaziantep: 1,5 Tore/Spiel geschossen und kassiert · Balıkesirspor: 2,2 Tore/Spiel auswärts · Modelle erwarten 3,5–3,6 Tore",
-          "warnung": "Wechsel in der Startelf im Pokal möglich"
+          "warnung": "Wechsel in der Startelf im Pokal möglich",
+          "quoteSchluss": 1.28
         },
         {
           "spiel": "Göztepe Izmir – Çorum FK",
