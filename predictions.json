@@ -3,10 +3,10 @@
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-23",
+    "stand": "2026-12-24",
     "startguthaben": 50,
     "startDatum": "2026-12-19",
-    "tag": 5
+    "tag": 6
   },
   "tipps": [],
   "kombis": [
@@ -1453,8 +1453,214 @@
           "quoteSchluss": 1.44
         }
       ]
+    },
+    {
+      "id": 26,
+      "datum": "2026-12-24",
+      "name": "Kombi 1",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Beşiktaş schießt in den letzten 10 Spielen 2,6 Tore pro Spiel (26 Tore), 8 dieser 10 Spiele gingen über 2,5 Tore, und die Modelle erwarten 3,6 bis 4,8 Tore gesamt – Über 2,5 Tore (Quote 1,16 aus dem Quotenvergleich mit mehreren Anbietern, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 80 Prozent. Kocaelispor schießt 2,0 Tore pro Spiel und ist in 6 direkten Duellen gegen Keçiörengücü ungeschlagen (5 Siege, 1 Unentschieden), Keçiörengücü schießt 1,7 pro Spiel, die Modelle erwarten 2,9 Tore und geben Über 1,5 Tore 79 bis 86 Prozent – Über 1,5 Tore (Quote 1,15, Markt-Schätzung), ehrliche Chance etwa 80 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf nur etwa 64 Prozent.",
+      "beine": [
+        {
+          "spiel": "Beşiktaş Istanbul – Eskişehirspor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-24T18:30:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.16,
+          "wahrscheinlichkeit": 80,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-24T09:01:40+01:00",
+              "quote": 1.16
+            }
+          ],
+          "form": "Beşiktaş: 26 Tore in den letzten 10 Spielen (2,6/Spiel), 8 von 10 über 2,5 Tore · Modelle erwarten 3,6–4,8 Tore",
+          "warnung": "Wechsel in der Startelf im Pokal möglich"
+        },
+        {
+          "spiel": "Keçiörengücü – Kocaelispor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-24T13:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.15,
+          "wahrscheinlichkeit": 80,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-24T09:01:40+01:00",
+              "quote": 1.15
+            }
+          ],
+          "form": "Kocaelispor: 2,0 Tore/Spiel, in 6 Duellen ungeschlagen (5 Siege) · Keçiörengücü: 1,7 Tore/Spiel · Modelle erwarten 2,9 Tore",
+          "warnung": "Wechsel in der Startelf im Pokal möglich"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "datum": "2026-12-24",
+      "name": "Kombi 2",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Trabzonspor gewann 7 der letzten 8 Heimspiele (19:1 Tore), Sebat kassierte 7 Tore in den letzten 2 Spielen und Sebats Ligaspiele haben 4,12 Tore im Schnitt; die Modelle erwarten 3,3 bis 3,9 Tore und geben Über 2,5 Tore 73 bis 82 Prozent – Über 2,5 Tore (Quote 1,14 aus dem Quotenvergleich, Bet365 bei 1,14, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 76 Prozent. Lamphun kassiert 2,8 Tore pro Spiel, Ratchaburi schießt 1,5 pro Spiel, die Modelle erwarten 3,2 Tore und geben Über 1,5 Tore 80 bis 84 Prozent – Über 1,5 Tore (Quote 1,20, Markt-Schätzung), ehrliche Chance etwa 81 Prozent. Ehrlich: Die Kombi-Chance liegt trotz der hohen Einzel-Chancen nur bei etwa 62 Prozent.",
+      "beine": [
+        {
+          "spiel": "Trabzonspor – Sebat Gençlikspor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-24T17:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.14,
+          "wahrscheinlichkeit": 76,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-24T09:01:40+01:00",
+              "quote": 1.14
+            }
+          ],
+          "form": "Trabzonspor: 7 der letzten 8 Heimspiele gewonnen, 19:1 Tore · Sebat: 4,12 Tore je Ligaspiel, 7 Gegentore in 2 Spielen · Modelle erwarten 3,3–3,9 Tore",
+          "warnung": "Wechsel in der Startelf im Pokal möglich"
+        },
+        {
+          "spiel": "Lamphun Warrior – Ratchaburi FC",
+          "sportart": "Fußball",
+          "liga": "Thai League 1",
+          "anstoss": "2026-12-24T13:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.2,
+          "wahrscheinlichkeit": 81,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-24T09:01:40+01:00",
+              "quote": 1.2
+            }
+          ],
+          "form": "Lamphun: 2,8 Gegentore/Spiel · Ratchaburi: 1,5 Tore/Spiel · Modelle erwarten 3,2 Tore, Über 1,5 Tore bei 80–84 Prozent"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "datum": "2026-12-24",
+      "name": "Kombi 3",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Al Kuwait schießt 2,4 Tore pro Spiel, Al Fahaheel kassiert 2,1 bis 2,8 pro Spiel; die letzten 5 bis 6 direkten Duelle hatten 4,2 bis 4,3 Tore im Schnitt (zuletzt 4:1 für Al Kuwait am 14. Dezember), die Modelle erwarten 4,0 bis 4,1 Tore und geben Über 2,5 Tore 70 bis 78 Prozent – Über 2,5 Tore (Quote 1,44 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 72 Prozent. Khorfakkan kassiert 2,4 Tore pro Spiel (auswärts 2,5), Al Nasr schießt zu Hause 1,7 pro Spiel, die Modelle erwarten 3,2 bis 3,4 Tore und geben Über 1,5 Tore 83 bis 85 Prozent – Über 1,5 Tore (Quote 1,14, Markt-Schätzung), ehrliche Chance etwa 83 Prozent. Ehrlich: Die Kombi-Chance liegt nur bei etwa 60 Prozent.",
+      "beine": [
+        {
+          "spiel": "Al Kuwait SC – Al Fahaheel",
+          "sportart": "Fußball",
+          "liga": "Emir Cup (Kuwait)",
+          "anstoss": "2026-12-24T17:45:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.44,
+          "wahrscheinlichkeit": 72,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-24T09:01:40+01:00",
+              "quote": 1.44
+            }
+          ],
+          "form": "Al Kuwait: 2,4 Tore/Spiel · Al Fahaheel: 2,1–2,8 Gegentore/Spiel · letzte Duelle 4,2–4,3 Tore im Schnitt, zuletzt 4:1 · Modelle erwarten 4,0–4,1 Tore"
+        },
+        {
+          "spiel": "Al Nasr Dubai – Khorfakkan",
+          "sportart": "Fußball",
+          "liga": "Pro League (Vereinigte Arabische Emirate)",
+          "anstoss": "2026-12-24T13:50:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.14,
+          "wahrscheinlichkeit": 83,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-24T09:01:40+01:00",
+              "quote": 1.14
+            }
+          ],
+          "form": "Khorfakkan: 2,4 Gegentore/Spiel, auswärts 2,5 · Al Nasr: 1,7 Tore/Spiel zu Hause · Modelle erwarten 3,2–3,4 Tore, Über 1,5 Tore bei 83–85 Prozent"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "datum": "2026-12-24",
+      "name": "Kombi 4",
+      "einsatz": 0.5,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Gaziantep schießt 1,5 Tore pro Spiel und kassiert 1,5, Balıkesirspor schießt auswärts 2,2 pro Spiel und ging in 8 der letzten 10 Auswärtsspiele mit Toren an beiden Enden vom Platz; die Modelle erwarten 3,5 bis 3,6 Tore und geben Über 2,5 Tore 62 bis 83 Prozent – Über 2,5 Tore (Quote 1,22 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 68 Prozent. Çorum kassiert 2,1 bis 2,3 Tore pro Spiel und ging in 80 bis 90 Prozent seiner Spiele über 2,5 Tore, Göztepe schießt 1,5 bis 1,75 pro Spiel und gewann das letzte Duell am 25. Oktober 2:0; die Modelle erwarten 3,4 Tore – Über 2,5 Tore (Quote 1,52, Markt-Schätzung), ehrliche Chance etwa 64 Prozent. Ehrlich: Das ist der schwächste Schein des Tages, die Kombi-Chance liegt nur bei etwa 44 Prozent.",
+      "beine": [
+        {
+          "spiel": "Gaziantep FK – Balıkesirspor",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-24T11:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.22,
+          "wahrscheinlichkeit": 68,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-24T09:01:40+01:00",
+              "quote": 1.22
+            }
+          ],
+          "form": "Gaziantep: 1,5 Tore/Spiel geschossen und kassiert · Balıkesirspor: 2,2 Tore/Spiel auswärts · Modelle erwarten 3,5–3,6 Tore",
+          "warnung": "Wechsel in der Startelf im Pokal möglich"
+        },
+        {
+          "spiel": "Göztepe Izmir – Çorum FK",
+          "sportart": "Fußball",
+          "liga": "Türkischer Pokal",
+          "anstoss": "2026-12-24T15:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.52,
+          "wahrscheinlichkeit": 64,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-24T09:01:40+01:00",
+              "quote": 1.52
+            }
+          ],
+          "form": "Çorum: 2,1–2,3 Gegentore/Spiel, 80–90 Prozent der Spiele über 2,5 Tore · Göztepe: 1,5–1,75 Tore/Spiel, letztes Duell 2:0 gewonnen · Modelle erwarten 3,4 Tore",
+          "warnung": "Wechsel in der Startelf im Pokal möglich"
+        }
+      ]
     }
   ],
   "systemSchatten": [],
-  "einzelSchatten": []
+  "einzelSchatten": [
+    {
+      "datum": "2026-12-24",
+      "spiel": "Al Kuwait SC – Al Fahaheel",
+      "liga": "Emir Cup (Kuwait)",
+      "sportart": "Fußball",
+      "tipp": "Über 2,5 Tore",
+      "quote": 1.44,
+      "einsatzSchatten": 1.0,
+      "status": "offen",
+      "ergebnis": null,
+      "bilanzSchatten": null
+    }
+  ]
 }
