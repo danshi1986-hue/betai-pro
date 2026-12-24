@@ -1513,8 +1513,8 @@
       "datum": "2026-12-24",
       "name": "Kombi 2",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Trabzonspor – Sebat Gençlikspor 4:1, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Trabzonspor gewann 7 der letzten 8 Heimspiele (19:1 Tore), Sebat kassierte 7 Tore in den letzten 2 Spielen und Sebats Ligaspiele haben 4,12 Tore im Schnitt; die Modelle erwarten 3,3 bis 3,9 Tore und geben Über 2,5 Tore 73 bis 82 Prozent – Über 2,5 Tore (Quote 1,14 aus dem Quotenvergleich, Bet365 bei 1,14, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 76 Prozent. Lamphun kassiert 2,8 Tore pro Spiel, Ratchaburi schießt 1,5 pro Spiel, die Modelle erwarten 3,2 Tore und geben Über 1,5 Tore 80 bis 84 Prozent – Über 1,5 Tore (Quote 1,20, Markt-Schätzung), ehrliche Chance etwa 81 Prozent. Ehrlich: Die Kombi-Chance liegt trotz der hohen Einzel-Chancen nur bei etwa 62 Prozent.",
       "beine": [
         {
@@ -1525,16 +1525,21 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.14,
           "wahrscheinlichkeit": 76,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "4:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-24T09:01:40+01:00",
               "quote": 1.14
+            },
+            {
+              "zeit": "2026-12-24T19:45:16+01:00",
+              "quote": 1.1
             }
           ],
           "form": "Trabzonspor: 7 der letzten 8 Heimspiele gewonnen, 19:1 Tore · Sebat: 4,12 Tore je Ligaspiel, 7 Gegentore in 2 Spielen · Modelle erwarten 3,3–3,9 Tore",
-          "warnung": "Wechsel in der Startelf im Pokal möglich"
+          "warnung": "Wechsel in der Startelf im Pokal möglich",
+          "quoteSchluss": 1.1
         },
         {
           "spiel": "Lamphun Warrior – Ratchaburi FC",
