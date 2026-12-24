@@ -1596,15 +1596,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.14,
           "wahrscheinlichkeit": 83,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "3:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-24T09:01:40+01:00",
               "quote": 1.14
+            },
+            {
+              "zeit": "2026-12-24T15:51:19+01:00",
+              "quote": 1.14
             }
           ],
-          "form": "Khorfakkan: 2,4 Gegentore/Spiel, auswärts 2,5 · Al Nasr: 1,7 Tore/Spiel zu Hause · Modelle erwarten 3,2–3,4 Tore, Über 1,5 Tore bei 83–85 Prozent"
+          "form": "Khorfakkan: 2,4 Gegentore/Spiel, auswärts 2,5 · Al Nasr: 1,7 Tore/Spiel zu Hause · Modelle erwarten 3,2–3,4 Tore, Über 1,5 Tore bei 83–85 Prozent",
+          "quoteSchluss": 1.14
         }
       ]
     },
