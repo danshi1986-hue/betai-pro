@@ -1618,8 +1618,8 @@
       "datum": "2026-12-24",
       "name": "Kombi 4",
       "einsatz": 0.5,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Göztepe Izmir – Çorum FK 0:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Gaziantep schießt 1,5 Tore pro Spiel und kassiert 1,5, Balıkesirspor schießt auswärts 2,2 pro Spiel und ging in 8 der letzten 10 Auswärtsspiele mit Toren an beiden Enden vom Platz; die Modelle erwarten 3,5 bis 3,6 Tore und geben Über 2,5 Tore 62 bis 83 Prozent – Über 2,5 Tore (Quote 1,22 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 68 Prozent. Çorum kassiert 2,1 bis 2,3 Tore pro Spiel und ging in 80 bis 90 Prozent seiner Spiele über 2,5 Tore, Göztepe schießt 1,5 bis 1,75 pro Spiel und gewann das letzte Duell am 25. Oktober 2:0; die Modelle erwarten 3,4 Tore – Über 2,5 Tore (Quote 1,52, Markt-Schätzung), ehrliche Chance etwa 64 Prozent. Ehrlich: Das ist der schwächste Schein des Tages, die Kombi-Chance liegt nur bei etwa 44 Prozent.",
       "beine": [
         {
@@ -1654,16 +1654,21 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.52,
           "wahrscheinlichkeit": 64,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "0:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-24T09:01:40+01:00",
               "quote": 1.52
+            },
+            {
+              "zeit": "2026-12-24T17:00:00+01:00",
+              "quote": 1.52
             }
           ],
           "form": "Çorum: 2,1–2,3 Gegentore/Spiel, 80–90 Prozent der Spiele über 2,5 Tore · Göztepe: 1,5–1,75 Tore/Spiel, letztes Duell 2:0 gewonnen · Modelle erwarten 3,4 Tore",
-          "warnung": "Wechsel in der Startelf im Pokal möglich"
+          "warnung": "Wechsel in der Startelf im Pokal möglich",
+          "quoteSchluss": 1.52
         }
       ]
     }
