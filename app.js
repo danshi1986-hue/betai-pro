@@ -2380,8 +2380,8 @@ const FALLBACK = {
       "datum": "2026-12-25",
       "name": "Kombi 1",
       "einsatz": 0.48,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Al-Jazira Abu Dhabi – Al-Dhafra FC 2:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Maccabi Netanya schießt in den letzten 5 Spielen 2,2 bis 2,5 Tore pro Spiel (11 Tore in 5 Spielen), die Modelle erwarten 3,3 bis 3,7 Tore gesamt und geben Über 2,5 Tore 66 bis 70 Prozent – Über 2,5 Tore (Quote 1,38 aus dem Quotenvergleich mit mehreren Anbietern, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 68 Prozent. Al-Jazira ist Tabellenführer (19:7 Tore in 10 Spielen, 1,90 Tore pro Spiel), Al-Dhafra kassiert 1,82 Tore pro Spiel (13:20 in 11 Spielen); die letzten 5 direkten Duelle hatten im Schnitt 4,4 Tore, die Modelle erwarten 3,0 bis 3,6 Tore – Über 2,5 Tore (Quote 1,44, Bet365-Quote aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 65 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf nur etwa 44 Prozent. Feiertags-Spieltag mit dünnem Programm – deshalb heute nur 2 statt 5 Scheine.",
       "beine": [
         {
@@ -2415,15 +2415,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.44,
           "wahrscheinlichkeit": 65,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "2:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-25T09:01:15+01:00",
               "quote": 1.44
+            },
+            {
+              "zeit": "2026-12-25T15:53:00+01:00",
+              "quote": 1.44
             }
           ],
-          "form": "Al-Jazira: 19:7 Tore in 10 Spielen, Platz 1 · Al-Dhafra: 13:20 in 11 Spielen · letzte 5 Duelle im Schnitt 4,4 Tore"
+          "form": "Al-Jazira: 19:7 Tore in 10 Spielen, Platz 1 · Al-Dhafra: 13:20 in 11 Spielen · letzte 5 Duelle im Schnitt 4,4 Tore",
+          "quoteSchluss": 1.44
         }
       ]
     },
@@ -2444,15 +2449,20 @@ const FALLBACK = {
           "tipp": "Sieg Persepolis FC",
           "quote": 1.23,
           "wahrscheinlichkeit": 73,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-25T09:01:15+01:00",
               "quote": 1.23
+            },
+            {
+              "zeit": "2026-12-25T15:53:00+01:00",
+              "quote": 1.23
             }
           ],
-          "form": "Persepolis: Platz 2, 28:9 Tore in 16 Spielen · Chadormalu: 17:24 Tore · 3 Persepolis-Siege in 5 Duellen, keine Niederlage"
+          "form": "Persepolis: Platz 2, 28:9 Tore in 16 Spielen · Chadormalu: 17:24 Tore · 3 Persepolis-Siege in 5 Duellen, keine Niederlage",
+          "quoteSchluss": 1.23
         },
         {
           "spiel": "Cong An Ha Noi – Bac Ninh FC",
