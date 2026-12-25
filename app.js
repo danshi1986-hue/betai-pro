@@ -2392,15 +2392,20 @@ const FALLBACK = {
           "tipp": "Über 2,5 Tore",
           "quote": 1.38,
           "wahrscheinlichkeit": 68,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "3:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-25T09:01:15+01:00",
               "quote": 1.38
+            },
+            {
+              "zeit": "2026-12-25T15:15:11+01:00",
+              "quote": 1.44
             }
           ],
-          "form": "Netanya: 11 Tore in den letzten 5 Spielen (2,2/Spiel) · Modelle erwarten 3,3–3,7 Tore gesamt"
+          "form": "Netanya: 11 Tore in den letzten 5 Spielen (2,2/Spiel) · Modelle erwarten 3,3–3,7 Tore gesamt",
+          "quoteSchluss": 1.44
         },
         {
           "spiel": "Al-Jazira Abu Dhabi – Al-Dhafra FC",
@@ -2457,15 +2462,20 @@ const FALLBACK = {
           "tipp": "Über 1,5 Tore",
           "quote": 1.14,
           "wahrscheinlichkeit": 76,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "5:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-25T09:01:15+01:00",
               "quote": 1.14
+            },
+            {
+              "zeit": "2026-12-25T15:15:11+01:00",
+              "quote": 1.14
             }
           ],
-          "form": "Cong An: Platz 2, 21:9 Tore in 12 Spielen, letzte 5 Spiele 1,8 geschossen und 1,7 kassiert pro Spiel · Bac Ninh: Platz 11, 9:12 Tore"
+          "form": "Cong An: Platz 2, 21:9 Tore in 12 Spielen, letzte 5 Spiele 1,8 geschossen und 1,7 kassiert pro Spiel · Bac Ninh: Platz 11, 9:12 Tore",
+          "quoteSchluss": 1.14
         },
         {
           "spiel": "Shabab Al-Ahli Dubai – Al-Wahda FC",
