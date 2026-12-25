@@ -2437,8 +2437,8 @@ const FALLBACK = {
       "datum": "2026-12-25",
       "name": "Kombi 2",
       "einsatz": 0.48,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Shabab Al-Ahli Dubai – Al-Wahda FC 1:2, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Persepolis ist Zweiter (28:9 Tore in 16 Spielen, 1,75 Tore pro Spiel), Chadormalu kassiert 1,50 Tore pro Spiel (17:24); in 5 direkten Duellen gewann Persepolis 3-mal und verlor nie – Sieg Persepolis FC (Betano-Quote 1,23 aus dem Quotenvergleich), ehrliche Chance etwa 73 Prozent; ehrlich dazu: Die direkten Duelle waren torarm (im Schnitt nur 1,0 Tore), deshalb hier kein Tor-Markt. Cong An Ha Noi ist Zweiter (21:9 Tore in 12 Spielen) und schießt in den letzten 5 Spielen 1,8 Tore pro Spiel bei 1,7 kassierten; Bac Ninh schießt nur 0,8 pro Spiel – Über 1,5 Tore (Quote 1,14 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 76 Prozent. Shabab Al-Ahli gegen Al-Wahda: Die direkten Duelle haben im Schnitt 3,07 Tore, 79 Prozent gingen über 1,5 Tore, und in den letzten Spielen beider Teams gingen 90 Prozent über 1,5 Tore – Über 1,5 Tore (Quote 1,19 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 77 Prozent. Ehrlich: Mit 3 Spielen liegt die Kombi-Chance nur bei etwa 43 Prozent, und die vervielfachte Marge ist nicht geschlagen.",
       "beine": [
         {
@@ -2495,15 +2495,20 @@ const FALLBACK = {
           "tipp": "Über 1,5 Tore",
           "quote": 1.19,
           "wahrscheinlichkeit": 77,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-25T09:01:15+01:00",
               "quote": 1.19
+            },
+            {
+              "zeit": "2026-12-25T18:36:01+01:00",
+              "quote": 1.2
             }
           ],
-          "form": "Direkte Duelle: 3,07 Tore im Schnitt, 79 Prozent über 1,5 Tore · letzte Spiele beider Teams zu 90 Prozent über 1,5 Tore"
+          "form": "Direkte Duelle: 3,07 Tore im Schnitt, 79 Prozent über 1,5 Tore · letzte Spiele beider Teams zu 90 Prozent über 1,5 Tore",
+          "quoteSchluss": 1.2
         }
       ]
     }
