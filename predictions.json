@@ -3,10 +3,10 @@
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-24",
+    "stand": "2026-12-25",
     "startguthaben": 50,
     "startDatum": "2026-12-19",
-    "tag": 6
+    "tag": 7
   },
   "tipps": [],
   "kombis": [
@@ -1684,6 +1684,118 @@
           "form": "Çorum: 2,1–2,3 Gegentore/Spiel, 80–90 Prozent der Spiele über 2,5 Tore · Göztepe: 1,5–1,75 Tore/Spiel, letztes Duell 2:0 gewonnen · Modelle erwarten 3,4 Tore",
           "warnung": "Wechsel in der Startelf im Pokal möglich",
           "quoteSchluss": 1.52
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "datum": "2026-12-25",
+      "name": "Kombi 1",
+      "einsatz": 0.48,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Maccabi Netanya schießt in den letzten 5 Spielen 2,2 bis 2,5 Tore pro Spiel (11 Tore in 5 Spielen), die Modelle erwarten 3,3 bis 3,7 Tore gesamt und geben Über 2,5 Tore 66 bis 70 Prozent – Über 2,5 Tore (Quote 1,38 aus dem Quotenvergleich mit mehreren Anbietern, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 68 Prozent. Al-Jazira ist Tabellenführer (19:7 Tore in 10 Spielen, 1,90 Tore pro Spiel), Al-Dhafra kassiert 1,82 Tore pro Spiel (13:20 in 11 Spielen); die letzten 5 direkten Duelle hatten im Schnitt 4,4 Tore, die Modelle erwarten 3,0 bis 3,6 Tore – Über 2,5 Tore (Quote 1,44, Bet365-Quote aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 65 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf nur etwa 44 Prozent. Feiertags-Spieltag mit dünnem Programm – deshalb heute nur 2 statt 5 Scheine.",
+      "beine": [
+        {
+          "spiel": "Maccabi Netanya – Hapoel Kfar Saba",
+          "sportart": "Fußball",
+          "liga": "Israelischer Pokal",
+          "anstoss": "2026-12-25T13:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.38,
+          "wahrscheinlichkeit": 68,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-25T09:01:15+01:00",
+              "quote": 1.38
+            }
+          ],
+          "form": "Netanya: 11 Tore in den letzten 5 Spielen (2,2/Spiel) · Modelle erwarten 3,3–3,7 Tore gesamt"
+        },
+        {
+          "spiel": "Al-Jazira Abu Dhabi – Al-Dhafra FC",
+          "sportart": "Fußball",
+          "liga": "Pro League (Vereinigte Arabische Emirate)",
+          "anstoss": "2026-12-25T13:50:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.44,
+          "wahrscheinlichkeit": 65,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-25T09:01:15+01:00",
+              "quote": 1.44
+            }
+          ],
+          "form": "Al-Jazira: 19:7 Tore in 10 Spielen, Platz 1 · Al-Dhafra: 13:20 in 11 Spielen · letzte 5 Duelle im Schnitt 4,4 Tore"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "datum": "2026-12-25",
+      "name": "Kombi 2",
+      "einsatz": 0.48,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Persepolis ist Zweiter (28:9 Tore in 16 Spielen, 1,75 Tore pro Spiel), Chadormalu kassiert 1,50 Tore pro Spiel (17:24); in 5 direkten Duellen gewann Persepolis 3-mal und verlor nie – Sieg Persepolis FC (Betano-Quote 1,23 aus dem Quotenvergleich), ehrliche Chance etwa 73 Prozent; ehrlich dazu: Die direkten Duelle waren torarm (im Schnitt nur 1,0 Tore), deshalb hier kein Tor-Markt. Cong An Ha Noi ist Zweiter (21:9 Tore in 12 Spielen) und schießt in den letzten 5 Spielen 1,8 Tore pro Spiel bei 1,7 kassierten; Bac Ninh schießt nur 0,8 pro Spiel – Über 1,5 Tore (Quote 1,14 aus dem Quotenvergleich, keine Betano-Quote auffindbar, Markt-Schätzung), ehrliche Chance etwa 76 Prozent. Shabab Al-Ahli gegen Al-Wahda: Die direkten Duelle haben im Schnitt 3,07 Tore, 79 Prozent gingen über 1,5 Tore, und in den letzten Spielen beider Teams gingen 90 Prozent über 1,5 Tore – Über 1,5 Tore (Quote 1,19 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 77 Prozent. Ehrlich: Mit 3 Spielen liegt die Kombi-Chance nur bei etwa 43 Prozent, und die vervielfachte Marge ist nicht geschlagen.",
+      "beine": [
+        {
+          "spiel": "Persepolis FC – Chadormalu SC",
+          "sportart": "Fußball",
+          "liga": "Persian Gulf Pro League (Iran)",
+          "anstoss": "2026-12-25T13:45:00",
+          "tipp": "Sieg Persepolis FC",
+          "quote": 1.23,
+          "wahrscheinlichkeit": 73,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-25T09:01:15+01:00",
+              "quote": 1.23
+            }
+          ],
+          "form": "Persepolis: Platz 2, 28:9 Tore in 16 Spielen · Chadormalu: 17:24 Tore · 3 Persepolis-Siege in 5 Duellen, keine Niederlage"
+        },
+        {
+          "spiel": "Cong An Ha Noi – Bac Ninh FC",
+          "sportart": "Fußball",
+          "liga": "V.League 1 (Vietnam)",
+          "anstoss": "2026-12-25T13:15:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.14,
+          "wahrscheinlichkeit": 76,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-25T09:01:15+01:00",
+              "quote": 1.14
+            }
+          ],
+          "form": "Cong An: Platz 2, 21:9 Tore in 12 Spielen, letzte 5 Spiele 1,8 geschossen und 1,7 kassiert pro Spiel · Bac Ninh: Platz 11, 9:12 Tore"
+        },
+        {
+          "spiel": "Shabab Al-Ahli Dubai – Al-Wahda FC",
+          "sportart": "Fußball",
+          "liga": "Pro League (Vereinigte Arabische Emirate)",
+          "anstoss": "2026-12-25T16:35:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.19,
+          "wahrscheinlichkeit": 77,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-25T09:01:15+01:00",
+              "quote": 1.19
+            }
+          ],
+          "form": "Direkte Duelle: 3,07 Tore im Schnitt, 79 Prozent über 1,5 Tore · letzte Spiele beider Teams zu 90 Prozent über 1,5 Tore"
         }
       ]
     }
