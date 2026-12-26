@@ -1886,8 +1886,8 @@
       "datum": "2026-12-26",
       "name": "Kombi 2",
       "einsatz": 0.48,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Ipswich Town – FC Brentford 0:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Ipswich kassiert 2,19 Tore pro Spiel, Brentford schießt 1,81; Ipswich-Spiele haben 3,31 Tore im Schnitt – Über 1,5 Tore (Quote 1,20, beste Marktquote, Markt-Schätzung), ehrliche Chance etwa 80 Prozent. Newcastle-Spiele haben 2,88 Tore im Schnitt, Manchester-City-Spiele 3,31; 4 der letzten 5 direkten Liga-Duelle gingen über 2,5 Tore, zwei Modelle geben Über 2,5 Tore 61 bis 63 Prozent – Über 2,5 Tore (Quote 1,53 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 62 Prozent. Ehrlich: Kombi-Chance nur etwa 50 Prozent, die Marge vervielfacht sich.",
       "beine": [
         {
@@ -1921,15 +1921,20 @@
           "tipp": "Über 2,5 Tore",
           "quote": 1.53,
           "wahrscheinlichkeit": 62,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-26T09:02:55+01:00",
               "quote": 1.53
+            },
+            {
+              "zeit": "2026-12-26T23:00:50+01:00",
+              "quote": 1.55
             }
           ],
-          "form": "Newcastle: Spiele 2,88 Tore im Schnitt · Man City: 2,00 Tore/Spiel, Spiele 3,31 im Schnitt · 4 der letzten 5 Liga-Duelle über 2,5 Tore"
+          "form": "Newcastle: Spiele 2,88 Tore im Schnitt · Man City: 2,00 Tore/Spiel, Spiele 3,31 im Schnitt · 4 der letzten 5 Liga-Duelle über 2,5 Tore",
+          "quoteSchluss": 1.55
         }
       ]
     },
@@ -1938,8 +1943,8 @@
       "datum": "2026-12-26",
       "name": "Kombi 3",
       "einsatz": 0.48,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "gewonnen",
+      "ergebnis": "Standard Lüttich – Union Saint-Gilloise 0:3, Spiel gewonnen",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Kilmarnock ist Letzter und kassiert 2,00 Tore pro Spiel, die Rangers sind Tabellenführer mit 2,06 Toren pro Spiel und 5 Siegen in Folge – Sieg Glasgow Rangers (Betano-Quote 1,32), ehrliche Chance etwa 74 Prozent. Union Saint-Gilloise ist ungeschlagen Tabellenführer (40:10 Tore, 2,67 pro Spiel) und gewann 7 der 11 direkten Duelle gegen Standard Lüttich, die letzten beiden Auswärtsduelle dort 3:0 – Sieg Union Saint-Gilloise (Quote 1,53, beste Marktquote, Markt-Schätzung), ehrliche Chance etwa 63 Prozent. Ehrlich: Kombi-Chance nur etwa 47 Prozent.",
       "beine": [
         {
@@ -1950,15 +1955,20 @@
           "tipp": "Sieg Glasgow Rangers",
           "quote": 1.32,
           "wahrscheinlichkeit": 74,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:4",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-26T09:02:55+01:00",
               "quote": 1.32
+            },
+            {
+              "zeit": "2026-12-26T23:00:50+01:00",
+              "quote": 1.3
             }
           ],
-          "form": "Kilmarnock: Platz 12, 24:38 Tore, 2,00 kassiert/Spiel · Rangers: Platz 1, 37:15, 5 Siege in Folge"
+          "form": "Kilmarnock: Platz 12, 24:38 Tore, 2,00 kassiert/Spiel · Rangers: Platz 1, 37:15, 5 Siege in Folge",
+          "quoteSchluss": 1.3
         },
         {
           "spiel": "Standard Lüttich – Union Saint-Gilloise",
@@ -1968,15 +1978,20 @@
           "tipp": "Sieg Union Saint-Gilloise",
           "quote": 1.53,
           "wahrscheinlichkeit": 63,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "0:3",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-26T09:02:55+01:00",
               "quote": 1.53
+            },
+            {
+              "zeit": "2026-12-26T23:00:50+01:00",
+              "quote": 1.48
             }
           ],
-          "form": "Union: Platz 1, ungeschlagen, 40:10 Tore (2,67/Spiel) · Standard: 25:24 · 7 Union-Siege in 11 Duellen"
+          "form": "Union: Platz 1, ungeschlagen, 40:10 Tore (2,67/Spiel) · Standard: 25:24 · 7 Union-Siege in 11 Duellen",
+          "quoteSchluss": 1.48
         }
       ]
     },
