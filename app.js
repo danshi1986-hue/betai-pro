@@ -2673,8 +2673,8 @@ const FALLBACK = {
       "datum": "2026-12-26",
       "name": "Kombi 4",
       "einsatz": 0.48,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Hull City – FC Liverpool 1:1, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Hull City steht auf Platz 9, Liverpool auf Platz 4 und ist in der direkten Duell-Bilanz klar vorn; Modelle geben Liverpool-oder-Unentschieden 84 Prozent – Sieg FC Liverpool (Quote 1,48 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 65 Prozent. Brighton ist Dritter mit 2,00 Toren pro Spiel und der besten Abwehr (0,69 kassiert pro Spiel), Fulham ist Siebzehnter mit nur 0,94 Toren pro Spiel – Sieg oder Unentschieden Brighton (Quote 1,26, Markt-Schätzung), ehrliche Chance etwa 78 Prozent. Ehrlich: Kombi-Chance nur etwa 51 Prozent.",
       "beine": [
         {
@@ -2685,15 +2685,20 @@ const FALLBACK = {
           "tipp": "Sieg FC Liverpool",
           "quote": 1.48,
           "wahrscheinlichkeit": 65,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "1:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-26T09:02:55+01:00",
               "quote": 1.48
+            },
+            {
+              "zeit": "2026-12-26T20:27:30+01:00",
+              "quote": 1.56
             }
           ],
-          "form": "Hull: Platz 9, 1,38 Tore/Spiel · Liverpool: Platz 4, 1,44 Tore/Spiel · Modelle: Liverpool oder Remis 84 %"
+          "form": "Hull: Platz 9, 1,38 Tore/Spiel · Liverpool: Platz 4, 1,44 Tore/Spiel · Modelle: Liverpool oder Remis 84 %",
+          "quoteSchluss": 1.56
         },
         {
           "spiel": "FC Fulham – Brighton & Hove Albion",
