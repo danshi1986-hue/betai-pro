@@ -2735,15 +2735,20 @@ const FALLBACK = {
           "tipp": "Sieg Western Sydney Wanderers",
           "quote": 1.72,
           "wahrscheinlichkeit": 58,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "4:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-26T09:02:55+01:00",
               "quote": 1.72
+            },
+            {
+              "zeit": "2026-12-26T11:40:50+01:00",
+              "quote": 1.75
             }
           ],
-          "form": "Western Sydney: Platz 3, 15:12 Tore, heim 11 Tore in 4 Spielen · Newcastle: Platz 11, 3 Punkte, 1,83 kassiert/Spiel"
+          "form": "Western Sydney: Platz 3, 15:12 Tore, heim 11 Tore in 4 Spielen · Newcastle: Platz 11, 3 Punkte, 1,83 kassiert/Spiel",
+          "quoteSchluss": 1.75
         }
       ]
     }
