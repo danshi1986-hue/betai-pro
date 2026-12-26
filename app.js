@@ -691,10 +691,10 @@ const FALLBACK = {
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-25",
+    "stand": "2026-12-26",
     "startguthaben": 50,
     "startDatum": "2026-12-19",
-    "tag": 7
+    "tag": 8
   },
   "tipps": [],
   "kombis": [
@@ -2509,6 +2509,241 @@ const FALLBACK = {
           ],
           "form": "Direkte Duelle: 3,07 Tore im Schnitt, 79 Prozent über 1,5 Tore · letzte Spiele beider Teams zu 90 Prozent über 1,5 Tore",
           "quoteSchluss": 1.2
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "datum": "2026-12-26",
+      "name": "Kombi 1",
+      "einsatz": 0.48,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Club Brügge schießt 2,47 Tore pro Spiel und kassiert 1,07, Charleroi schießt 2,00 und kassiert 1,40; Brügge gewann 23 der 37 direkten Duelle, letztes Duell 1:2 für Brügge – Sieg Club Brügge (Quote 1,34, Marktdurchschnitt aus dem Quotenvergleich, Markt-Schätzung, keine Betano-Quote auffindbar), ehrliche Chance etwa 70 Prozent. Celtic schießt 2,44 Tore pro Spiel, Motherwell nur 1,16 und kassiert 1,47; Über 2,5 Tore in 67 Prozent der Celtic-Spiele – Sieg Celtic Glasgow (Betano-Quote 1,23), ehrliche Chance etwa 80 Prozent. Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf etwa 56 Prozent.",
+      "beine": [
+        {
+          "spiel": "Club Brügge – SC Charleroi",
+          "sportart": "Fußball",
+          "liga": "Jupiler Pro League (Belgien)",
+          "anstoss": "2026-12-26T13:30:00",
+          "tipp": "Sieg Club Brügge",
+          "quote": 1.34,
+          "wahrscheinlichkeit": 70,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.34
+            }
+          ],
+          "form": "Brügge: 37:16 Tore in 15 Spielen (2,47/Spiel), Platz 2 · Charleroi: 30:21, Platz 5 · 23 Brügge-Siege in 37 Duellen"
+        },
+        {
+          "spiel": "Celtic Glasgow – FC Motherwell",
+          "sportart": "Fußball",
+          "liga": "Premiership (Schottland)",
+          "anstoss": "2026-12-26T16:00:00",
+          "tipp": "Sieg Celtic Glasgow",
+          "quote": 1.23,
+          "wahrscheinlichkeit": 80,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.23
+            }
+          ],
+          "form": "Celtic: 44:16 Tore in 18 Spielen (2,44/Spiel), Platz 2 · Motherwell: 22:28, Platz 8 · Über 2,5 in 67 % der Celtic-Spiele"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "datum": "2026-12-26",
+      "name": "Kombi 2",
+      "einsatz": 0.48,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Ipswich kassiert 2,19 Tore pro Spiel, Brentford schießt 1,81; Ipswich-Spiele haben 3,31 Tore im Schnitt – Über 1,5 Tore (Quote 1,20, beste Marktquote, Markt-Schätzung), ehrliche Chance etwa 80 Prozent. Newcastle-Spiele haben 2,88 Tore im Schnitt, Manchester-City-Spiele 3,31; 4 der letzten 5 direkten Liga-Duelle gingen über 2,5 Tore, zwei Modelle geben Über 2,5 Tore 61 bis 63 Prozent – Über 2,5 Tore (Quote 1,53 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 62 Prozent. Ehrlich: Kombi-Chance nur etwa 50 Prozent, die Marge vervielfacht sich.",
+      "beine": [
+        {
+          "spiel": "Ipswich Town – FC Brentford",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-26T16:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.2,
+          "wahrscheinlichkeit": 80,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.2
+            }
+          ],
+          "form": "Ipswich: 1,13 geschossen, 2,19 kassiert pro Spiel · Brentford: 1,81 geschossen · Ipswich-Spiele 3,31 Tore im Schnitt"
+        },
+        {
+          "spiel": "Newcastle United – Manchester City",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-26T21:00:00",
+          "tipp": "Über 2,5 Tore",
+          "quote": 1.53,
+          "wahrscheinlichkeit": 62,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.53
+            }
+          ],
+          "form": "Newcastle: Spiele 2,88 Tore im Schnitt · Man City: 2,00 Tore/Spiel, Spiele 3,31 im Schnitt · 4 der letzten 5 Liga-Duelle über 2,5 Tore"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "datum": "2026-12-26",
+      "name": "Kombi 3",
+      "einsatz": 0.48,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Kilmarnock ist Letzter und kassiert 2,00 Tore pro Spiel, die Rangers sind Tabellenführer mit 2,06 Toren pro Spiel und 5 Siegen in Folge – Sieg Glasgow Rangers (Betano-Quote 1,32), ehrliche Chance etwa 74 Prozent. Union Saint-Gilloise ist ungeschlagen Tabellenführer (40:10 Tore, 2,67 pro Spiel) und gewann 7 der 11 direkten Duelle gegen Standard Lüttich, die letzten beiden Auswärtsduelle dort 3:0 – Sieg Union Saint-Gilloise (Quote 1,53, beste Marktquote, Markt-Schätzung), ehrliche Chance etwa 63 Prozent. Ehrlich: Kombi-Chance nur etwa 47 Prozent.",
+      "beine": [
+        {
+          "spiel": "FC Kilmarnock – Glasgow Rangers",
+          "sportart": "Fußball",
+          "liga": "Premiership (Schottland)",
+          "anstoss": "2026-12-26T18:45:00",
+          "tipp": "Sieg Glasgow Rangers",
+          "quote": 1.32,
+          "wahrscheinlichkeit": 74,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.32
+            }
+          ],
+          "form": "Kilmarnock: Platz 12, 24:38 Tore, 2,00 kassiert/Spiel · Rangers: Platz 1, 37:15, 5 Siege in Folge"
+        },
+        {
+          "spiel": "Standard Lüttich – Union Saint-Gilloise",
+          "sportart": "Fußball",
+          "liga": "Jupiler Pro League (Belgien)",
+          "anstoss": "2026-12-26T20:45:00",
+          "tipp": "Sieg Union Saint-Gilloise",
+          "quote": 1.53,
+          "wahrscheinlichkeit": 63,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.53
+            }
+          ],
+          "form": "Union: Platz 1, ungeschlagen, 40:10 Tore (2,67/Spiel) · Standard: 25:24 · 7 Union-Siege in 11 Duellen"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "datum": "2026-12-26",
+      "name": "Kombi 4",
+      "einsatz": 0.48,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Hull City steht auf Platz 9, Liverpool auf Platz 4 und ist in der direkten Duell-Bilanz klar vorn; Modelle geben Liverpool-oder-Unentschieden 84 Prozent – Sieg FC Liverpool (Quote 1,48 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 65 Prozent. Brighton ist Dritter mit 2,00 Toren pro Spiel und der besten Abwehr (0,69 kassiert pro Spiel), Fulham ist Siebzehnter mit nur 0,94 Toren pro Spiel – Sieg oder Unentschieden Brighton (Quote 1,26, Markt-Schätzung), ehrliche Chance etwa 78 Prozent. Ehrlich: Kombi-Chance nur etwa 51 Prozent.",
+      "beine": [
+        {
+          "spiel": "Hull City – FC Liverpool",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-26T18:30:00",
+          "tipp": "Sieg FC Liverpool",
+          "quote": 1.48,
+          "wahrscheinlichkeit": 65,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.48
+            }
+          ],
+          "form": "Hull: Platz 9, 1,38 Tore/Spiel · Liverpool: Platz 4, 1,44 Tore/Spiel · Modelle: Liverpool oder Remis 84 %"
+        },
+        {
+          "spiel": "FC Fulham – Brighton & Hove Albion",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-26T16:00:00",
+          "tipp": "Sieg oder Unentschieden Brighton & Hove Albion",
+          "quote": 1.26,
+          "wahrscheinlichkeit": 78,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.26
+            }
+          ],
+          "form": "Brighton: Platz 3, 2,00 Tore/Spiel, nur 0,69 kassiert/Spiel · Fulham: Platz 17, 0,94 Tore/Spiel"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "datum": "2026-12-26",
+      "name": "Kombi 5",
+      "einsatz": 0.48,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Bristol City kassiert 1,86 Tore pro Spiel und hat 5 Spiele in Folge verloren, die Queens Park Rangers schießen 1,41 Tore pro Spiel – Sieg Queens Park Rangers (Quote 1,67 aus dem Quotenvergleich, Markt-Schätzung), ehrliche Chance etwa 58 Prozent. Western Sydney ist Dritter (15:12 Tore, zu Hause 11 Tore in 4 Spielen), Newcastle Jets sind Elfter mit nur 3 Punkten und 1,83 kassierten Toren pro Spiel – Sieg Western Sydney Wanderers (Quote 1,72, Markt-Schätzung), ehrliche Chance etwa 58 Prozent. Ehrlich: Das ist der schwächste Schein des Tages, Kombi-Chance nur etwa 34 Prozent.",
+      "beine": [
+        {
+          "spiel": "Queens Park Rangers – Bristol City",
+          "sportart": "Fußball",
+          "liga": "Championship",
+          "anstoss": "2026-12-26T16:00:00",
+          "tipp": "Sieg Queens Park Rangers",
+          "quote": 1.67,
+          "wahrscheinlichkeit": 58,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.67
+            }
+          ],
+          "form": "QPR: 1,41 Tore/Spiel · Bristol: 1,86 kassiert/Spiel, 5 Niederlagen in Folge"
+        },
+        {
+          "spiel": "Western Sydney Wanderers – Newcastle Jets",
+          "sportart": "Fußball",
+          "liga": "A-League (Australien)",
+          "anstoss": "2026-12-26T09:40:00",
+          "tipp": "Sieg Western Sydney Wanderers",
+          "quote": 1.72,
+          "wahrscheinlichkeit": 58,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-26T09:02:55+01:00",
+              "quote": 1.72
+            }
+          ],
+          "form": "Western Sydney: Platz 3, 15:12 Tore, heim 11 Tore in 4 Spielen · Newcastle: Platz 11, 3 Punkte, 1,83 kassiert/Spiel"
         }
       ]
     }
