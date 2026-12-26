@@ -1841,15 +1841,20 @@
           "tipp": "Sieg Club Brügge",
           "quote": 1.34,
           "wahrscheinlichkeit": 70,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "2:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-26T09:02:55+01:00",
               "quote": 1.34
+            },
+            {
+              "zeit": "2026-12-26T15:28:49+01:00",
+              "quote": 1.33
             }
           ],
-          "form": "Brügge: 37:16 Tore in 15 Spielen (2,47/Spiel), Platz 2 · Charleroi: 30:21, Platz 5 · 23 Brügge-Siege in 37 Duellen"
+          "form": "Brügge: 37:16 Tore in 15 Spielen (2,47/Spiel), Platz 2 · Charleroi: 30:21, Platz 5 · 23 Brügge-Siege in 37 Duellen",
+          "quoteSchluss": 1.33
         },
         {
           "spiel": "Celtic Glasgow – FC Motherwell",
