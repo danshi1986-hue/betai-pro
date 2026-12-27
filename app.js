@@ -24,7 +24,7 @@ const FALLBACK = {
   "heute": {
     "datum": "2026-12-27",
     "testtag": 1,
-    "hinweis": "Teststart am Abend: Heute standen nur noch 3 Spiele aus (Premier League, Belgien, Serie B) – deshalb nur 6 Scheine, und nicht jede Variante konnte heute bespielt werden. Ab morgen läuft der volle Tagesbetrieb.",
+    "hinweis": "Testtag 1 komplett neu gebaut nach Fakten-Auswahl (xG, Verletzungen, Form – wie in den Begründungen je Schein belegt). Heute Abend stehen nur 3 Spiele an (Premier League, Jupiler Pro League, Serie B). Die Varianten Halbzeit, Sieg+Tore, Remis-Schutz und Doppelte Chance waren heute nicht sinnvoll bespielbar (Halbzeit-/Kombi-Märkte nicht verfügbar, Doppelte-Chance- und Remis-Schutz-Quoten bei nur 3 Spielen zu niedrig für die Ziel-Quote) – ab morgen volles Programm.",
     "scheine": [
       {
         "id": 1,
@@ -33,7 +33,7 @@ const FALLBACK = {
         "variante": "tor",
         "varianteName": "Tor-Variante",
         "einsatz": 10,
-        "gesamtquote": 4.74,
+        "gesamtquote": 4.88,
         "status": "offen",
         "spiele": [
           {
@@ -42,8 +42,8 @@ const FALLBACK = {
             "anstoss": "2026-12-27T20:00:00+01:00",
             "markt": "Über Tore",
             "tipp": "Über 3,5 Tore",
-            "quote": 2.48,
-            "quoteQuelle": "Markt-Quote (Unibet)",
+            "quote": 2.49,
+            "quoteQuelle": "Markt-Quote (Marathon Bet)",
             "status": "offen",
             "ergebnis": null
           },
@@ -53,13 +53,13 @@ const FALLBACK = {
             "anstoss": "2026-12-27T19:15:00+01:00",
             "markt": "Über Tore",
             "tipp": "Über 2,5 Tore",
-            "quote": 1.91,
+            "quote": 1.96,
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Nur Tor-Märkte: Palace–Arsenal ist das torreichste Abendspiel (Markt erwartet über 3 Tore), dazu Mechelen–Zulte mit Über-2,5-Linie bei 1,91.",
+        "begruendung": "Fakten: Crystal Palace stellt die schwächste Abwehr der Liga (xGA 2,06 pro Spiel, 38 Gegentore, 13 davon nach der 75. Minute), der direkte Vergleich mit Arsenal bringt im Schnitt 3,5 Tore. Mechelen kassierte in den letzten 5 Ligaspielen 15 Gegentore, Zulte traf in 6 Spielen in Folge – Modell-xG dort 1,57 zu 1,52 (rund 3,1 Tore erwartet). Quellen: Understat/xG-Statistiken, CalcioIQ.",
         "auszahlung": null,
         "gewinn": null
       },
@@ -70,7 +70,7 @@ const FALLBACK = {
         "variante": "favoriten",
         "varianteName": "Favoriten-Mix",
         "einsatz": 10,
-        "gesamtquote": 3.27,
+        "gesamtquote": 3.4,
         "status": "offen",
         "spiele": [
           {
@@ -79,8 +79,8 @@ const FALLBACK = {
             "anstoss": "2026-12-27T20:00:00+01:00",
             "markt": "Sieg",
             "tipp": "Sieg FC Arsenal",
-            "quote": 1.41,
-            "quoteQuelle": "Markt-Quote (1xBet)",
+            "quote": 1.44,
+            "quoteQuelle": "Markt-Quote (Betfair)",
             "status": "offen",
             "ergebnis": null
           },
@@ -90,13 +90,13 @@ const FALLBACK = {
             "anstoss": "2026-12-27T19:15:00+01:00",
             "markt": "Sieg",
             "tipp": "Sieg SV Zulte-Waregem",
-            "quote": 2.32,
-            "quoteQuelle": "Markt-Quote (1xBet)",
+            "quote": 2.36,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Die beiden klarsten Favoriten des Abends. Ehrlich: Das kleine Abendangebot gibt nicht mehr her – die Ziel-Quote von 5,00 ist mit reinen Sieg-Quoten heute nicht erreichbar, deshalb bleibt der Schein bei 3,27.",
+        "begruendung": "Fakten: Arsenal ist Tabellenführer (37 Punkte, seit 11 Ligaspielen ungeschlagen, xG 1,77 zu 1,32) und Palace steckt in einer Verletzungsmisere – Topscorer Mateta, Sarr, Chilwell, Riad, Ahanor, Doucouré und Q. Timber fallen aus, nur Saka fehlt bei Arsenal. Zulte ist seit 4 Ligaspielen ungeschlagen (zuletzt 4:2 und 3:3, Topscorer Hedl mit 8 Toren), Mechelen seit 5 Ligaspielen sieglos (3:15 Tore). Quellen: ESPN/Arsenal.com (Team-News), CalcioIQ/TurfBuzz (Form).",
         "auszahlung": null,
         "gewinn": null
       },
@@ -107,7 +107,7 @@ const FALLBACK = {
         "variante": "btts",
         "varianteName": "Beide-treffen-Variante",
         "einsatz": 10,
-        "gesamtquote": 6.08,
+        "gesamtquote": 6.12,
         "status": "offen",
         "spiele": [
           {
@@ -116,7 +116,7 @@ const FALLBACK = {
             "anstoss": "2026-12-27T20:00:00+01:00",
             "markt": "Beide Teams treffen",
             "tipp": "Beide Teams treffen: Ja",
-            "quote": 1.91,
+            "quote": 1.89,
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
@@ -127,7 +127,7 @@ const FALLBACK = {
             "anstoss": "2026-12-27T19:15:00+01:00",
             "markt": "Beide Teams treffen",
             "tipp": "Beide Teams treffen: Ja",
-            "quote": 1.74,
+            "quote": 1.77,
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
@@ -144,7 +144,7 @@ const FALLBACK = {
             "ergebnis": null
           }
         ],
-        "begruendung": "Beide Teams treffen in allen drei Abendspielen – alle drei Partien sind offene Duelle ohne klaren Favoriten bzw. mit torreichen Erwartungen.",
+        "begruendung": "Fakten: Bei Palace trafen in 78 % der Saisonspiele beide Teams, Arsenal ist seit 8 Pflichtspielen ohne weiße Weste. Mechelen kassierte zu Hause 20 Gegentore in 7 Spielen, Zulte auswärts 15 in 8 – beide treffen aber regelmäßig (Zulte 6-mal in Folge). Sampdoria–Verona: In 5 der letzten 6 direkten Duelle trafen beide Teams, Verona traf in 5 seiner letzten 6 Spiele. Quellen: DeepPreviews, PreviaXI, Sportmetrics.",
         "auszahlung": null,
         "gewinn": null
       },
@@ -181,7 +181,7 @@ const FALLBACK = {
             "ergebnis": null
           }
         ],
-        "begruendung": "Gegenstück zur Tor-Variante: Sampdoria–Verona ist ein enges Serie-B-Duell (Unter 2,5 bei 1,81), dazu Unter 2,5 im London-Derby als bewusster Gegenpol zum Tor-Schein.",
+        "begruendung": "Fakten: Arsenal ist auswärts deutlich torärmer als zu Hause (nur 9 Tore in 8 Auswärtsspielen), das xG-Modell erwartet 0,93 zu 1,96 Tore. Sampdoria spielt zu Hause eng (zuletzt 1:0 und 2:1, nur 4 eigene Tore in den letzten 5 Ligaspielen) – Mittelfeld-Duell in der Serie B (23 zu 22 Punkte), Verona auswärts schwach (1 Sieg in 8 Spielen). Quellen: xG-Modelle (SportEdge), CalcioIQ.",
         "auszahlung": null,
         "gewinn": null
       },
@@ -192,7 +192,7 @@ const FALLBACK = {
         "variante": "risiko",
         "varianteName": "Risiko-Variante",
         "einsatz": 10,
-        "gesamtquote": 5.4,
+        "gesamtquote": 5.2,
         "status": "offen",
         "spiele": [
           {
@@ -201,13 +201,13 @@ const FALLBACK = {
             "anstoss": "2026-12-27T20:00:00+01:00",
             "markt": "Unentschieden",
             "tipp": "Unentschieden",
-            "quote": 5.4,
-            "quoteQuelle": "Markt-Quote (Betfair)",
+            "quote": 5.2,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Ein einziges mutiges Spiel statt vieler kleiner: Unentschieden im London-Derby zur Quote 5,40 – trifft fast exakt die Ziel-Quote von 5,00.",
+        "begruendung": "Fakten: Das 1:1 ist im xG-Modell das wahrscheinlichste Einzelergebnis dieses Spiels (rund 11 %). Palace kämpft zu Hause gegen den Abstieg und hat zuletzt bei Sunderland einen 2-Tore-Vorsprung noch verspielt; Arsenal ist auswärts deutlich weniger treffsicher als daheim (9 Tore in 8 Auswärtsspielen). Bewusst mutiger Einzeltipp der Risiko-Variante. Quellen: SportEdge-Modell, ESPN.",
         "auszahlung": null,
         "gewinn": null
       },
@@ -218,7 +218,7 @@ const FALLBACK = {
         "variante": "mix",
         "varianteName": "Bunter Mix",
         "einsatz": 10,
-        "gesamtquote": 4.93,
+        "gesamtquote": 3.62,
         "status": "offen",
         "spiele": [
           {
@@ -227,8 +227,8 @@ const FALLBACK = {
             "anstoss": "2026-12-27T20:00:00+01:00",
             "markt": "Sieg",
             "tipp": "Sieg FC Arsenal",
-            "quote": 1.41,
-            "quoteQuelle": "Markt-Quote (1xBet)",
+            "quote": 1.44,
+            "quoteQuelle": "Markt-Quote (Betfair)",
             "status": "offen",
             "ergebnis": null
           },
@@ -236,9 +236,9 @@ const FALLBACK = {
             "spiel": "KV Mechelen – SV Zulte-Waregem",
             "liga": "Jupiler Pro League",
             "anstoss": "2026-12-27T19:15:00+01:00",
-            "markt": "Über Tore",
-            "tipp": "Über 2,5 Tore",
-            "quote": 1.91,
+            "markt": "Beide Teams treffen",
+            "tipp": "Beide Teams treffen: Ja",
+            "quote": 1.77,
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
@@ -247,15 +247,15 @@ const FALLBACK = {
             "spiel": "Sampdoria Genua – Hellas Verona",
             "liga": "Serie B",
             "anstoss": "2026-12-27T19:30:00+01:00",
-            "markt": "Beide Teams treffen",
-            "tipp": "Beide Teams treffen: Ja",
-            "quote": 1.83,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "markt": "Doppelte Chance",
+            "tipp": "Doppelte Chance 1X (Sampdoria oder Unentschieden)",
+            "quote": 1.42,
+            "quoteQuelle": "Markt-Quote (1xBet)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Beste Signale des Abends gemischt: Arsenal-Sieg, Tore in Belgien, beide treffen in Italien – Gesamtquote 4,93, fast an der Ziel-Quote.",
+        "begruendung": "Fakten-Mix der stärksten Signale des Abends: Arsenal-Sieg (klare xG-Differenz plus Palace-Verletzungsmisere mit 7 Ausfällen), beide Teams treffen in Mechelen (beide Abwehrreihen löchrig, Zulte in Torlaune) und Sampdoria verliert nicht (zu Hause 5 Siege, 0 Remis, 3 Niederlagen; direkte Duelle klar pro Sampdoria: 4 Siege aus den letzten 6). Quellen: Understat/xG, Team-News ESPN, Sportmetrics.",
         "auszahlung": null,
         "gewinn": null
       }
