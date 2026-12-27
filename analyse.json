@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "app": "Chanti's Wettlounge",
+    "system": "Analyse-Wetten",
+    "version": "1.0",
+    "stand": "2026-12-27",
+    "testStart": "2026-12-27",
+    "testEnde": "2027-01-26",
+    "testTage": 31,
+    "endauswertungAm": "2027-01-27",
+    "einsatz": 10,
+    "gebuehrProzent": 5.3,
+    "zielQuote": 5,
+    "zielGewinnProTagProzent": 50,
+    "status": "laeuft",
+    "hinweis": "Ein Monat Test: Jeden Tag Testscheine aus allen Wett-Arten, Einsatz immer 10 € (virtuelles Testgeld), Ziel-Gesamtquote etwa 5,00. Was Scheine oft zerstört, wird montags aussortiert. Keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie."
+  },
+  "heute": {
+    "datum": "2026-12-27",
+    "testtag": 1,
+    "hinweis": "Teststart am Abend: Heute standen nur noch 3 Spiele aus (Premier League, Belgien, Serie B) – deshalb nur 6 Scheine, und nicht jede Variante konnte heute bespielt werden. Ab morgen läuft der volle Tagesbetrieb.",
+    "scheine": [
+      {
+        "id": 1,
+        "datum": "2026-12-27",
+        "testtag": 1,
+        "variante": "tor",
+        "varianteName": "Tor-Variante",
+        "einsatz": 10,
+        "gesamtquote": 4.74,
+        "status": "offen",
+        "spiele": [
+          {
+            "spiel": "Crystal Palace – FC Arsenal",
+            "liga": "Premier League",
+            "anstoss": "2026-12-27T20:00:00+01:00",
+            "markt": "Über Tore",
+            "tipp": "Über 3,5 Tore",
+            "quote": 2.48,
+            "quoteQuelle": "Markt-Quote (Unibet)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "KV Mechelen – SV Zulte-Waregem",
+            "liga": "Jupiler Pro League",
+            "anstoss": "2026-12-27T19:15:00+01:00",
+            "markt": "Über Tore",
+            "tipp": "Über 2,5 Tore",
+            "quote": 1.91,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "status": "offen",
+            "ergebnis": null
+          }
+        ],
+        "begruendung": "Nur Tor-Märkte: Palace–Arsenal ist das torreichste Abendspiel (Markt erwartet über 3 Tore), dazu Mechelen–Zulte mit Über-2,5-Linie bei 1,91.",
+        "auszahlung": null,
+        "gewinn": null
+      },
+      {
+        "id": 2,
+        "datum": "2026-12-27",
+        "testtag": 1,
+        "variante": "favoriten",
+        "varianteName": "Favoriten-Mix",
+        "einsatz": 10,
+        "gesamtquote": 3.27,
+        "status": "offen",
+        "spiele": [
+          {
+            "spiel": "Crystal Palace – FC Arsenal",
+            "liga": "Premier League",
+            "anstoss": "2026-12-27T20:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg FC Arsenal",
+            "quote": 1.41,
+            "quoteQuelle": "Markt-Quote (1xBet)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "KV Mechelen – SV Zulte-Waregem",
+            "liga": "Jupiler Pro League",
+            "anstoss": "2026-12-27T19:15:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg SV Zulte-Waregem",
+            "quote": 2.32,
+            "quoteQuelle": "Markt-Quote (1xBet)",
+            "status": "offen",
+            "ergebnis": null
+          }
+        ],
+        "begruendung": "Die beiden klarsten Favoriten des Abends. Ehrlich: Das kleine Abendangebot gibt nicht mehr her – die Ziel-Quote von 5,00 ist mit reinen Sieg-Quoten heute nicht erreichbar, deshalb bleibt der Schein bei 3,27.",
+        "auszahlung": null,
+        "gewinn": null
+      },
+      {
+        "id": 3,
+        "datum": "2026-12-27",
+        "testtag": 1,
+        "variante": "btts",
+        "varianteName": "Beide-treffen-Variante",
+        "einsatz": 10,
+        "gesamtquote": 6.08,
+        "status": "offen",
+        "spiele": [
+          {
+            "spiel": "Crystal Palace – FC Arsenal",
+            "liga": "Premier League",
+            "anstoss": "2026-12-27T20:00:00+01:00",
+            "markt": "Beide Teams treffen",
+            "tipp": "Beide Teams treffen: Ja",
+            "quote": 1.91,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "KV Mechelen – SV Zulte-Waregem",
+            "liga": "Jupiler Pro League",
+            "anstoss": "2026-12-27T19:15:00+01:00",
+            "markt": "Beide Teams treffen",
+            "tipp": "Beide Teams treffen: Ja",
+            "quote": 1.74,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Sampdoria Genua – Hellas Verona",
+            "liga": "Serie B",
+            "anstoss": "2026-12-27T19:30:00+01:00",
+            "markt": "Beide Teams treffen",
+            "tipp": "Beide Teams treffen: Ja",
+            "quote": 1.83,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "status": "offen",
+            "ergebnis": null
+          }
+        ],
+        "begruendung": "Beide Teams treffen in allen drei Abendspielen – alle drei Partien sind offene Duelle ohne klaren Favoriten bzw. mit torreichen Erwartungen.",
+        "auszahlung": null,
+        "gewinn": null
+      },
+      {
+        "id": 4,
+        "datum": "2026-12-27",
+        "testtag": 1,
+        "variante": "unter",
+        "varianteName": "Unter-Variante",
+        "einsatz": 10,
+        "gesamtquote": 4.51,
+        "status": "offen",
+        "spiele": [
+          {
+            "spiel": "Crystal Palace – FC Arsenal",
+            "liga": "Premier League",
+            "anstoss": "2026-12-27T20:00:00+01:00",
+            "markt": "Unter Tore",
+            "tipp": "Unter 2,5 Tore",
+            "quote": 2.49,
+            "quoteQuelle": "Markt-Quote (1xBet)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Sampdoria Genua – Hellas Verona",
+            "liga": "Serie B",
+            "anstoss": "2026-12-27T19:30:00+01:00",
+            "markt": "Unter Tore",
+            "tipp": "Unter 2,5 Tore",
+            "quote": 1.81,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "status": "offen",
+            "ergebnis": null
+          }
+        ],
+        "begruendung": "Gegenstück zur Tor-Variante: Sampdoria–Verona ist ein enges Serie-B-Duell (Unter 2,5 bei 1,81), dazu Unter 2,5 im London-Derby als bewusster Gegenpol zum Tor-Schein.",
+        "auszahlung": null,
+        "gewinn": null
+      },
+      {
+        "id": 5,
+        "datum": "2026-12-27",
+        "testtag": 1,
+        "variante": "risiko",
+        "varianteName": "Risiko-Variante",
+        "einsatz": 10,
+        "gesamtquote": 5.4,
+        "status": "offen",
+        "spiele": [
+          {
+            "spiel": "Crystal Palace – FC Arsenal",
+            "liga": "Premier League",
+            "anstoss": "2026-12-27T20:00:00+01:00",
+            "markt": "Unentschieden",
+            "tipp": "Unentschieden",
+            "quote": 5.4,
+            "quoteQuelle": "Markt-Quote (Betfair)",
+            "status": "offen",
+            "ergebnis": null
+          }
+        ],
+        "begruendung": "Ein einziges mutiges Spiel statt vieler kleiner: Unentschieden im London-Derby zur Quote 5,40 – trifft fast exakt die Ziel-Quote von 5,00.",
+        "auszahlung": null,
+        "gewinn": null
+      },
+      {
+        "id": 6,
+        "datum": "2026-12-27",
+        "testtag": 1,
+        "variante": "mix",
+        "varianteName": "Bunter Mix",
+        "einsatz": 10,
+        "gesamtquote": 4.93,
+        "status": "offen",
+        "spiele": [
+          {
+            "spiel": "Crystal Palace – FC Arsenal",
+            "liga": "Premier League",
+            "anstoss": "2026-12-27T20:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg FC Arsenal",
+            "quote": 1.41,
+            "quoteQuelle": "Markt-Quote (1xBet)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "KV Mechelen – SV Zulte-Waregem",
+            "liga": "Jupiler Pro League",
+            "anstoss": "2026-12-27T19:15:00+01:00",
+            "markt": "Über Tore",
+            "tipp": "Über 2,5 Tore",
+            "quote": 1.91,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Sampdoria Genua – Hellas Verona",
+            "liga": "Serie B",
+            "anstoss": "2026-12-27T19:30:00+01:00",
+            "markt": "Beide Teams treffen",
+            "tipp": "Beide Teams treffen: Ja",
+            "quote": 1.83,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "status": "offen",
+            "ergebnis": null
+          }
+        ],
+        "begruendung": "Beste Signale des Abends gemischt: Arsenal-Sieg, Tore in Belgien, beide treffen in Italien – Gesamtquote 4,93, fast an der Ziel-Quote.",
+        "auszahlung": null,
+        "gewinn": null
+      }
+    ]
+  },
+  "scheine": [],
+  "varianten": [
+    {
+      "id": "tor",
+      "name": "Tor-Variante",
+      "beschreibung": "Nur Über-Tore-Linien (1,5 / 2,5 / 3,5) kombiniert.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "favoriten",
+      "name": "Favoriten-Mix",
+      "beschreibung": "Klare Sieg-Favoriten (1X2) kombiniert.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "btts",
+      "name": "Beide-treffen-Variante",
+      "beschreibung": "Beide Teams treffen (Ja/Nein) kombiniert.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "halbzeit",
+      "name": "Halbzeit-Variante",
+      "beschreibung": "Halbzeit-Märkte: Tore in der 1. Halbzeit, Halbzeit-Ergebnis.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "doppelte-chance",
+      "name": "Doppelte-Chance-Variante",
+      "beschreibung": "Doppelte Chance (1X / 12 / X2) kombiniert – kleine Quoten, viele Spiele nötig.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "sieg-tore",
+      "name": "Sieg-und-Tore-Variante",
+      "beschreibung": "Kombi-Märkte im selben Spiel: Sieg + Über Tore.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "unter",
+      "name": "Unter-Variante",
+      "beschreibung": "Nur Unter-Tore-Linien kombiniert.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "remis-schutz",
+      "name": "Remis-Schutz-Variante",
+      "beschreibung": "Sieg bei Remis Geld zurück (Draw No Bet) kombiniert.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "risiko",
+      "name": "Risiko-Variante",
+      "beschreibung": "Wenige, mutige Spiele mit hoher Quote (z. B. Unentschieden, Außenseiter).",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    },
+    {
+      "id": "mix",
+      "name": "Bunter Mix",
+      "beschreibung": "Beste Signale des Tages aus allen Wett-Arten gemischt.",
+      "aktiv": true,
+      "ausgesortiertAm": null,
+      "begruendung": null
+    }
+  ],
+  "aussortierungen": [],
+  "endauswertung": null
+}

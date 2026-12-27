@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Chanti's Wettlounge</title>
+<title>Chanti's Wettlounge – Analyse-Wetten</title>
 <meta name="theme-color" content="#0d1117">
-<meta name="description" content="Chanti's Wettlounge – persönliche KI-Wett-Tipps als PWA. Virtuelles Guthaben, keine echten Wetten.">
+<meta name="description" content="Chanti's Wettlounge – Analyse-Wetten: ein Monat Test aller Wett-Arten mit virtuellem Testgeld. Keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v3.png">
 <link rel="apple-touch-icon" href="icons/icon-192-v3.png">
@@ -14,213 +14,56 @@
 <body>
 <header class="kopf">
   <div class="logo">⚽ <span>Chanti's <em>Wettlounge</em></span></div>
-  <div class="guthaben-chip">💶 <span id="chip-guthaben">–</span></div>
+  <div class="guthaben-chip">🔬 <span>Analyse-Wetten</span></div>
 </header>
 
 <main>
-  <!-- Anmeldung erforderlich: Ohne Login ist die App gesperrt -->
-  <section id="login-schirm" class="konto-box">
-    <h3>🔐 Anmeldung erforderlich</h3>
-    <p class="zaehler">Die Wettlounge funktioniert nur mit Anmeldung. Melde dich an oder registriere dich – deine gesetzten Scheine und Einsätze werden in deinem Konto gespeichert und sind auf allen deinen Geräten gleich.</p>
-    <input id="login-email" type="text" placeholder="Nutzername oder E-Mail" autocomplete="username">
-    <input id="login-nutzername" type="text" placeholder="Nutzername (nur bei Registrierung)" autocomplete="off" hidden>
-    <input id="login-passwort" type="password" placeholder="Passwort (mind. 6 Zeichen)" autocomplete="current-password">
-    <div class="konto-buttons">
-      <button type="button" id="btn-login2" class="konto-btn">Anmelden</button>
-      <button type="button" id="btn-register2" class="konto-btn sekundaer">Registrieren</button>
-    </div>
-    <button type="button" id="btn-passwort-vergessen" class="link-knopf">Passwort vergessen? Per E-Mail zurücksetzen</button>
-    <div id="neues-passwort-box" hidden>
-      <input id="neues-passwort" type="password" placeholder="Neues Passwort (mind. 6 Zeichen)" autocomplete="new-password">
-      <div class="konto-buttons">
-        <button type="button" id="btn-passwort-speichern" class="konto-btn">Neues Passwort speichern</button>
-      </div>
-    </div>
-    <p id="login-meldung" class="konto-meldung"></p>
-  </section>
-
   <!-- Tab: Heute -->
   <section id="tab-heute" class="tab aktiv">
-    <h2>Heutige Kombi-Wetten <span id="heute-datum" class="zaehler"></span></h2>
-    <p class="budget-zeile" id="budget-zeile"></p>
-    <p class="zaehler">Nur Kombischeine · Ziel: 5 Scheine pro Tag – Auswahl nach Tor-Statistik</p>
-    <div id="kombi-karten" class="karten"></div>
-    <p id="kombi-leer" class="leer" hidden>Für heute ist keine Kombi eingetragen.</p>
-  </section>
-
-  <!-- Tab: Meine Scheine -->
-  <section id="tab-scheine" class="tab" hidden>
-    <div id="konto-box" class="konto-box">
-      <div id="konto-aktiv">
-        <p>✅ Angemeldet als <strong id="konto-email-anzeige"></strong></p>
-        <p class="zaehler" id="konto-sync">Synchronisierung aktiv – deine Scheine werden in deinem Konto gespeichert.</p>
-        <button type="button" id="btn-logout" class="zurueck-btn">Abmelden</button>
-        <div class="pw-aendern">
-          <input id="eigenes-passwort-neu" type="password" placeholder="Neues Passwort (mind. 6 Zeichen)" autocomplete="new-password">
-          <button type="button" id="btn-passwort-aendern" class="konto-btn sekundaer">Passwort ändern</button>
-        </div>
-        <p id="pw-meldung" class="konto-meldung"></p>
-        <div class="pw-aendern">
-          <input id="nutzername-neu" type="text" placeholder="Nutzername festlegen oder ändern" autocomplete="off">
-          <button type="button" id="btn-nutzername" class="konto-btn sekundaer">Nutzername speichern</button>
-        </div>
-        <p id="nutzername-anzeige" class="zaehler"></p>
-        <label class="inkognito-zeile">
-          <input type="checkbox" id="chk-inkognito">
-          In der Bestenliste inkognito anzeigen (statt meines Nutzernamens)
-        </label>
-      </div>
+    <h2>Heutige Testscheine <span id="heute-datum" class="zaehler"></span></h2>
+    <div id="test-info" class="karten"></div>
+    <p id="heute-hinweis" class="hinweis-box" hidden></p>
+    <div id="heute-scheine" class="karten"></div>
+    <p id="heute-leer" class="leer" hidden>Für heute sind noch keine Testscheine eingetragen.</p>
+    <div id="endauswertung-box" class="karte" hidden>
+      <h3>🏁 Monats-Endauswertung</h3>
+      <p id="endauswertung-text" class="begruendung"></p>
     </div>
-    <h2>Meine Scheine</h2>
-    <p class="zaehler">Hier landen deine gesetzten Kombis. Der Einsatz ist virtuell vom Guthaben abgezogen.</p>
-    <div class="konto-box">
-      <h3>➕ Eigenen Schein eintragen</h3>
-      <p class="zaehler">Du hast bei Betano selbst einen Schein gespielt? Trag ihn hier mit deiner echten Gesamtquote und deinem Einsatz ein – er zählt dann in deiner Statistik, im Verlauf und bei den Auszahlungen mit. Gewinne werden wie bei Betano mit 5,3 % Gebühr auf die Auszahlung gerechnet. Nach dem Spiel einfach auf „Gewonnen“ oder „Verloren“ stellen.</p>
-      <input id="eig-name" type="text" placeholder="Name / Spiele, z. B. Bayern Sieg + Inter Sieg">
-      <div class="pw-aendern">
-        <input id="eig-quote" type="number" step="0.01" min="1.01" inputmode="decimal" placeholder="Gesamtquote, z. B. 2,85">
-        <input id="eig-einsatz" type="number" step="1" min="1" inputmode="numeric" placeholder="Einsatz in €">
-      </div>
-      <div class="pw-aendern">
-        <label class="eig-datum-label" for="eig-datum">Datum des Scheins (Standard: heute – früher geht, Zukunft nicht)</label>
-        <input id="eig-datum" type="date">
-      </div>
-      <button type="button" id="btn-eigener" class="konto-btn">Eintragen</button>
-      <p id="eig-meldung" class="konto-meldung"></p>
-    </div>
-    <div id="eigene-liste" class="karten"></div>
-    <div id="scheine-karten" class="karten"></div>
-    <p id="scheine-leer" class="leer" hidden>Noch keine Scheine gesetzt. Tippe bei einer Kombi im Heute-Tab auf „Setzen“.</p>
   </section>
 
   <!-- Tab: Statistik -->
   <section id="tab-statistik" class="tab" hidden>
     <h2>Statistik</h2>
-    <div id="auszahlung-banner" class="auszahlung-banner" hidden>
-      💸 <strong>Auszahlung!</strong> <span id="auszahlung-text"></span><br>
-      <em>„Wir wollen gewinnen und nicht riskieren.“</em>
-    </div>
-    <div id="auffuell-banner" class="auffuell-banner" hidden>
-      🎯 <strong>Auffüll-Ziel: zurück auf 50,00 €.</strong> <span id="auffuell-text"></span>
-    </div>
-    <div class="kennzahlen">
-      <div class="kennzahl gross"><span class="wert" id="st-guthaben">–</span><span class="name">Virtuelles Guthaben (Start: 50 €)</span></div>
-      <div class="kennzahl"><span class="wert" id="st-gewinn">–</span><span class="name">Reingewinn (gesamt)</span><span class="k-detail" id="st-gewinn-detail"></span></div>
-      <div class="kennzahl"><span class="wert" id="st-ausgezahlt">–</span><span class="name">Bereits ausgezahlt (virtuell)</span></div>
-      <div class="kennzahl"><span class="wert" id="st-gebunden">–</span><span class="name">In offenen Wetten gebunden</span></div>
-      <div class="kennzahl"><span class="wert" id="st-frei">–</span><span class="name">Frei verfügbar</span></div>
-      <div class="kennzahl"><span class="wert" id="st-treffer">–</span><span class="name">Trefferquote</span></div>
-      <div class="kennzahl"><span class="wert" id="st-roi">–</span><span class="name">ROI</span></div>
-      <div class="kennzahl"><span class="wert" id="st-tipps">–</span><span class="name">Tipps entschieden / gesamt</span></div>
-    </div>
-    <h3 class="kurven-titel">Meine gesetzten Scheine – mögliche Gewinne</h3>
-    <p class="fussnote">Alle Gewinne netto: Auszahlung nach Abzug der 5,3 % Gebühr, Gewinn nach Gebühr und Einsatz.</p>
-    <div id="st-scheine" class="szenarien"></div>
-    <h3 class="kurven-titel">Szenarien: Was passiert, wenn …</h3>
-    <div id="st-szenarien" class="szenarien"></div>
-    <p id="st-szenarien-leer" class="leer" hidden>Noch keine Scheine gesetzt. Setze eine Kombi im Heute-Tab, dann erscheinen hier deine möglichen Gewinne und Szenarien.</p>
-    <h3 class="bereich-titel">🏆 Bestenliste – Auszahlungen</h3>
-    <p class="zaehler">Wer sich über 70 € spielt, zahlt den Überschuss aus (Konto startet wieder bei 50 €). Hier zählt die Summe der Auszahlungen – angezeigt wird nur der Nutzername, auf Wunsch inkognito.</p>
-    <div class="besten-filter">
-      <button type="button" data-besten="woche">Woche</button>
-      <button type="button" data-besten="monat">Monat</button>
-      <button type="button" data-besten="gesamt" class="aktiv">Gesamt</button>
-    </div>
-    <div id="besten-liste" class="szenarien"></div>
-
-    <h3 class="bereich-titel">📊 Transparenz – Bilanz nach Zeitraum</h3>
-    <p class="zaehler">Deine abgerechneten Scheine – gesetzte System-Scheine plus deine eigenen eingetragenen Scheine – für diese Woche (ab Montag), diesen Monat und gesamt. Alle Gewinne netto nach 5,3 % Gebühr.</p>
-    <div id="st-transparenz"></div>
-
-    <h3 class="bereich-titel">📈 Preisqualität (Schlussquoten-Vergleich)</h3>
-    <p class="zaehler">CLV zeigt, ob deine Quote besser war als der Marktpreis kurz vor Anpfiff (die Schlussquote). In jeder Spiel-Zeile eines abgerechneten Scheins stehen Schlussquote und CLV direkt dabei.</p>
-    <div id="st-preisqualitaet"></div>
-
-    <h3 class="bereich-titel">🔍 Auswertung nach Sportart, Liga und Markt</h3>
-    <p class="zaehler">Welche Bereiche bringen Geld, welche kosten Geld? Inklusive Zähler, wie viele Scheine an genau einem einzigen Spiel gescheitert sind.</p>
-    <div id="st-auswertung"></div>
-
-    <h3 class="bereich-titel">🎯 Wahrscheinlichkeits-Check (Kalibrierung)</h3>
-    <p class="zaehler">Wenn die App 70 % sagt – kommen dann auch ungefähr 70 % durch? Dieser Check entlarvt geschönte Prozentzahlen.</p>
-    <div id="st-kalibrierung"></div>
-
-    <h3 class="bereich-titel">📉 Verlustphasen</h3>
-    <p class="zaehler">Wie schlimm war es bisher im schlechtesten Fall? Längste Verlustserie und größter Rückgang des Guthabens auf einen Blick.</p>
-    <div id="st-verlustphasen"></div>
-
-    <h3 class="bereich-titel">🧮 So entstehen die Einsatz-Empfehlungen</h3>
-    <p class="zaehler">Kein Geheimrezept, sondern eine offene Formel: Jeder empfohlene Einsatz liegt bei 1–2 % des aktuellen Guthabens (bei 50 € also 0,50–1,00 €). Innerhalb dieser Spanne wird nach der geschätzten Trefferchance des Scheins gewichtet – je höher die Chance, desto näher an 2 %, je riskanter der Schein, desto näher an 1 %. Alle empfohlenen Einsätze eines Tages zusammen bleiben unter einem Tagesdeckel von 10 % des Guthabens. Und die letzten 10 € des Guthabens werden nie als Einsatz empfohlen – sie bleiben immer als Sicherheit liegen. Dazu kommen Stopp-Regeln: Fällt das Guthaben auf 40 € oder weniger (20 % unter dem Start), halbieren sich die empfohlenen Einsätze auf 0,5–1 % pro Schein mit einem Tagesdeckel von 5 %. Fällt es auf 30 € oder weniger (40 % Verlust), legt die Wettlounge einen Pausentag ein – keine neuen Scheine, sondern erst eine ehrliche Analyse, was verloren ging und warum.</p>
-    <div id="st-einsatz-vergleich"></div>
-
-    <h3 class="bereich-titel">⬇️ Export</h3>
-    <p class="zaehler">Lade alle deine Scheine – gesetzte Kombis und eigene Scheine – als CSV-Datei herunter, zum Beispiel für Excel. Der Verlauf in der App bleibt dabei unverändert.</p>
-    <button type="button" id="btn-csv" class="konto-btn">Alle meine Scheine als CSV herunterladen</button>
-
-    <h3 class="kurven-titel">Guthaben-Verlauf</h3>
-    <div id="kurve" class="kurve-box"></div>
-    <p class="fussnote">Auszahl-Regel: Steigt das Guthaben nach einer Abrechnung über 70 €, wird der Überschuss über 50 € als Auszahlung verbucht und das Konto startet wieder bei 50 €.</p>
-    <p class="fussnote">Alle Werte werden aus der <code>predictions.json</code> berechnet: Gewinn pro gewonnenem Tipp = Einsatz × Quote − Einsatz, verlorene Tipps zählen mit vollem Einsatz als Verlust. Virtuelles Guthaben – keine echten Wetten.</p>
+    <div id="st-summen" class="kennzahlen"></div>
+    <p id="ziel-anzeige" class="hinweis-box"></p>
+    <h3 class="bereich-titel">Alle abgerechneten Scheine</h3>
+    <p class="zaehler">Nur ✅ gewonnen oder ❌ verloren – antippen zeigt alle Spiele, Wetten und den Gewinn oder Verlust.</p>
+    <div id="statistik-liste" class="karten"></div>
+    <p id="statistik-leer" class="leer" hidden>Noch keine abgerechneten Scheine. Die erste Abrechnung kommt morgen früh um 09:00 Uhr.</p>
   </section>
 
-  <!-- Tab: Verlauf -->
-  <section id="tab-admin" class="tab" hidden>
-    <h2>👑 Admin-Bereich</h2>
-    <p class="zaehler">Alle registrierten Nutzer, ihre gesetzten Scheine und Kontostände. Nur für dein Admin-Konto sichtbar.</p>
-    <button type="button" id="admin-aktualisieren" class="konto-btn">🔄 Aktualisieren</button>
-    <p id="admin-meldung" class="konto-meldung"></p>
-    <div id="admin-inhalt" class="karten"></div>
-    <h3 class="bereich-titel">📊 Statistik: Ersatz gegen Offiziell</h3>
-    <p class="zaehler">Alle veröffentlichten Scheine und Spiele der Wettlounge im Vergleich – reguläre (offizielle) Scheine gegen Ersatz-Scheine. So siehst du den Trend und kannst beurteilen, ob die Strategie umgestellt werden muss. Gerechnet wird mit den empfohlenen Einsätzen, alle Beträge netto nach 5,3 % Gebühr.</p>
-    <div id="admin-trend"></div>
-  </section>
-  <section id="tab-verlauf" class="tab" hidden>
-    <h2>Verlauf</h2>
-    <div id="verlauf-liste" class="karten"></div>
-    <p id="verlauf-leer" class="leer" hidden>Noch keine vergangenen Tipps vorhanden.</p>
+  <!-- Tab: Varianten -->
+  <section id="tab-varianten" class="tab" hidden>
+    <h2>Varianten im Test</h2>
+    <p class="zaehler">Jede Variante ist eine eigene Art, Scheine zu bauen. Montags wird ausgewertet: Was Scheine oft zerstört, fliegt mit Begründung raus.</p>
+    <div id="varianten-aktiv" class="karten"></div>
+    <h3 class="bereich-titel" id="varianten-raus-titel" hidden>Ausgesortiert</h3>
+    <div id="varianten-raus" class="karten" hidden></div>
+    <h3 class="bereich-titel">Schein-Zerstörer je Wett-Art</h3>
+    <p class="zaehler">„Alleiniger Schein-Zerstörer“ heißt: Dieses eine Spiel war das einzige verlorene auf einem verlorenen Schein – es hat den Schein allein gekippt.</p>
+    <div id="markt-tabelle"></div>
   </section>
 </main>
 
 <nav class="unten-nav" aria-label="Hauptnavigation">
   <button type="button" data-tab="heute" class="aktiv"><span class="nav-icon">⚽</span>Heute</button>
-  <button type="button" data-tab="scheine"><span class="nav-icon">🧾</span>Meine Scheine</button>
   <button type="button" data-tab="statistik"><span class="nav-icon">📊</span>Statistik</button>
-  <button type="button" data-tab="verlauf"><span class="nav-icon">🕘</span>Verlauf</button>
-  <button type="button" data-tab="admin" id="nav-admin" hidden><span class="nav-icon">👑</span>Admin</button>
+  <button type="button" data-tab="varianten"><span class="nav-icon">🧪</span>Varianten</button>
 </nav>
 
 <footer class="fuss">
-  <p>♡ 🤖 KI Analysedaten<br>♡ 💶 Virtuelles Guthaben<br>♡ 🚫 Selbst verantwortlich für echte Wetten.<br>♡ ⛔️ Keine Wettberatung, keine Gewinn-Garantie.<br>♡ 🎰 Glücksspiel kann süchtig machen.<br>♡ ☎️ Hilfe unter 0800 137 27 00.<br>♡ ⌨️ Ersteller David T.<br>♡ 🔰 Leader Phönix<br><span id="app-version">Version 72</span></p>
+  <p>♡ 🤖 KI Analysedaten<br>♡ 💶 Virtuelles Guthaben<br>♡ 🚫 Selbst verantwortlich für echte Wetten.<br>♡ ⛔️ Keine Wettberatung, keine Gewinn-Garantie.<br>♡ 🎰 Glücksspiel kann süchtig machen.<br>♡ ☎️ Hilfe unter 0800 137 27 00.<br>♡ ⌨️ Ersteller David T.<br>♡ 🔰 Leader Phönix<br><span id="app-version">Version 1.0</span></p>
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div id="sperr-overlay" class="anim-overlay" hidden>
-  <div class="anim-box ev-box">
-    <h3 class="ev-titel">🚫 Konto gesperrt</h3>
-    <p>Dein Konto wurde vom Admin gesperrt. Du kannst die Wettlounge mit diesem Konto nicht mehr nutzen.</p>
-    <button id="sperr-abmelden" class="setzen-knopf" type="button">Abmelden</button>
-  </div>
-</div>
-<div id="ev-overlay" class="anim-overlay" hidden>
-  <div class="anim-box ev-box">
-    <h3 class="ev-titel">Was bedeutet das Abzeichen?</h3>
-    <div id="ev-inhalt" class="ev-inhalt"></div>
-    <button id="ev-schliessen" class="setzen-knopf" type="button">Verstanden</button>
-  </div>
-</div>
-<div id="willkommen-overlay" class="anim-overlay" hidden>
-  <div class="anim-box">
-    <video id="willkommen-video" playsinline preload="none" src="media/phoenix-willkommen.mp4"></video>
-    <p class="anim-text">Herzlich willkommen in der Wettlounge! 🎉</p>
-    <button id="willkommen-weiter" class="setzen-knopf" type="button">Los geht’s</button>
-  </div>
-</div>
-<div id="anim-overlay" class="anim-overlay" hidden>
-  <div class="anim-box">
-    <video id="anim-video" playsinline muted loop preload="none"></video>
-    <p id="anim-text" class="anim-text"></p>
-    <button id="anim-weiter" class="setzen-knopf" type="button">Weiter</button>
-  </div>
-</div>
 
 <script src="app.js"></script>
 </body>

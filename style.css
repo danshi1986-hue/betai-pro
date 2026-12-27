@@ -49,9 +49,21 @@ body {
 
 main { max-width: 640px; margin: 0 auto; padding: 16px 14px 8px; }
 h2 { margin: 6px 0 14px; font-size: 1.15rem; }
+h3 { margin: 4px 0 8px; font-size: 1rem; }
 .zaehler { color: var(--gedaempft); font-weight: normal; font-size: 0.9rem; }
 .leer { color: var(--gedaempft); }
-code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
+.bereich-titel { margin-top: 26px; }
+.plus { color: var(--akzent); }
+.minus { color: var(--rot); }
+
+.hinweis-box {
+  background: var(--flaeche-2);
+  border: 1px solid var(--rand);
+  border-left: 4px solid var(--gelb);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+}
 
 /* Karten */
 .karten { display: flex; flex-direction: column; gap: 12px; }
@@ -61,68 +73,75 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
   border-radius: var(--radius);
   padding: 14px;
 }
-.karte-kopf { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-.liga { color: var(--gedaempft); font-size: 0.84rem; }
-.teams { font-size: 1.05rem; font-weight: 700; }
-.anstoss { color: var(--gedaempft); font-size: 0.88rem; margin-bottom: 10px; }
-.tipp-box { background: var(--flaeche-2); border-radius: 12px; padding: 10px 12px; }
-.tipp-box .tipp { font-weight: 700; display: block; margin-bottom: 8px; }
-.kennzahlen-zeile { display: flex; gap: 16px; flex-wrap: wrap; }
-.kz .wert { font-weight: 750; font-size: 1.05rem; display: block; }
-.kz .name { color: var(--gedaempft); font-size: 0.76rem; }
 
-.balken { height: 7px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 10px; }
-.balken > div { height: 100%; background: linear-gradient(90deg, var(--blau), var(--akzent)); }
-
-.begruendung-toggle {
-  margin-top: 10px;
-  background: none;
-  border: none;
-  color: var(--blau);
-  font-size: 0.92rem;
-  padding: 4px 0;
-  cursor: pointer;
-}
-.begruendung { color: var(--gedaempft); font-size: 0.92rem; margin: 6px 0 0; }
-
-.abzeichen { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-.abzeichen-knopf { border: 1px solid currentColor; cursor: pointer; font-family: inherit; }
-.ev-box { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 16px; padding: 18px; text-align: left; }
-.ev-titel { margin: 0 0 10px; font-size: 1.05rem; }
-.ev-inhalt p { margin: 0 0 10px; line-height: 1.45; font-size: 0.95rem; }
-.ev-zeile { background: var(--flaeche-2); border: 1px solid var(--rand); border-radius: 10px; padding: 8px 10px; }
-.ev-klein { color: var(--gedaempft); font-size: 0.85rem !important; }
-.status-gewonnen { background: rgba(34, 197, 94, 0.18); color: var(--akzent); }
-.status-verloren { background: rgba(229, 83, 75, 0.16); color: var(--rot); }
-.status-offen { background: rgba(77, 163, 255, 0.15); color: var(--blau); }
-
-/* Statistik */
-.kennzahlen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* Kennzahlen */
+.kennzahlen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 .kennzahl {
   background: var(--flaeche);
   border: 1px solid var(--rand);
   border-radius: var(--radius);
-  padding: 16px;
-  text-align: center;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 .kennzahl.gross { grid-column: 1 / -1; }
-.kennzahl .wert { font-size: 1.5rem; font-weight: 800; display: block; }
-.kennzahl.gross .wert { font-size: 2rem; }
-.kennzahl .name { color: var(--gedaempft); font-size: 0.84rem; }
-.kennzahl .k-detail { display: block; color: var(--gedaempft); font-size: 0.76rem; margin-top: 2px; }
-.positiv { color: var(--akzent); }
-.negativ { color: var(--rot); }
-.fussnote { color: var(--gedaempft); font-size: 0.87rem; margin-top: 14px; }
+.kennzahl .wert { font-size: 1.2rem; font-weight: 800; }
+.kennzahl .name { color: var(--gedaempft); font-size: 0.82rem; }
 
-/* Untere Navigation */
+/* Scheine */
+.schein { padding: 0; overflow: hidden; }
+.schein-kopf {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.schein-titel { font-weight: 800; font-size: 1rem; }
+.schein-meta { color: var(--gedaempft); font-size: 0.88rem; margin-left: auto; }
+.schein-details { border-top: 1px solid var(--rand); padding: 12px 14px 14px; }
+.schein-gewinn { font-weight: 800; margin-top: 10px; }
+.schein-offen-hinweis { color: var(--gelb); font-weight: 700; margin-top: 10px; }
+.begruendung { color: var(--gedaempft); font-size: 0.92rem; }
+
+.badge { border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; }
+.badge.gut { background: rgba(34, 197, 94, 0.15); color: var(--akzent); }
+.badge.schlecht { background: rgba(229, 83, 75, 0.15); color: var(--rot); }
+.badge.offen { background: rgba(227, 179, 65, 0.15); color: var(--gelb); }
+
+.spiel-zeile { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--rand); }
+.spiel-zeile:last-of-type { border-bottom: none; }
+.spiel-icon { font-size: 1rem; }
+.spiel-name { font-weight: 700; }
+.spiel-meta { color: var(--gedaempft); font-size: 0.86rem; }
+.spiel-meta.quelle { font-size: 0.78rem; }
+.ergebnis { color: var(--text); font-weight: 700; }
+
+/* Varianten */
+.variante-zahlen { font-size: 0.92rem; margin: 6px 0 0; }
+
+/* Tabelle */
+.tabelle { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.tabelle th, .tabelle td { border: 1px solid var(--rand); padding: 7px 8px; text-align: left; }
+.tabelle th { background: var(--flaeche-2); }
+.tabelle td:not(:first-child), .tabelle th:not(:first-child) { text-align: center; }
+
+/* Navigation unten */
 .unten-nav {
   position: fixed;
   left: 0; right: 0; bottom: 0;
   height: var(--nav-hoehe);
-  padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(22, 27, 34, 0.97);
-  border-top: 1px solid var(--rand);
   display: flex;
+  background: rgba(13, 17, 23, 0.97);
+  border-top: 1px solid var(--rand);
   z-index: 20;
 }
 .unten-nav button {
@@ -130,6 +149,7 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
   background: none;
   border: none;
   color: var(--gedaempft);
+  font: inherit;
   font-size: 0.82rem;
   display: flex;
   flex-direction: column;
@@ -138,323 +158,15 @@ code { background: var(--flaeche-2); padding: 1px 6px; border-radius: 6px; }
   gap: 2px;
   cursor: pointer;
 }
-.unten-nav button .nav-icon { font-size: 1.25rem; }
-.unten-nav button.aktiv { color: var(--akzent); font-weight: 700; }
+.unten-nav button.aktiv { color: var(--akzent); }
+.nav-icon { font-size: 1.2rem; }
 
-.fuss { max-width: 640px; margin: 0 auto; padding: 10px 16px 0; color: var(--gedaempft); font-size: 0.82rem; }
-
-.einsatz-zeile {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin-top: 10px;
-}
-.einsatz-zeile .einsatz-feld { flex: 1; margin-top: 0; }
-/* Login-Sperre: Ohne Anmeldung sind Tabs und Navigation versteckt */
-body:not(.eingeloggt) .tab,
-body:not(.eingeloggt) .unten-nav { display: none !important; }
-body.eingeloggt #login-schirm { display: none; }
-body.passwort-modus #login-schirm { display: block; }
-#login-schirm { max-width: 640px; margin: 18px auto; }
-
-.szenarien { display: grid; gap: 8px; margin-bottom: 8px; }
-.szenario-zeile {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  background: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 0.95rem;
-}
-.szenario-zeile .sz-name { color: var(--text); }
-.szenario-zeile .sz-wert { font-weight: 800; white-space: nowrap; }
-.szenario-zeile .sz-detail { display: block; color: var(--gedaempft); font-size: 0.82rem; font-weight: 400; }
-.szenario-zeile.rahmen-gruen { border: 2px solid var(--akzent); }
-.szenario-zeile.sz-minus { border: 2px solid var(--rot); }
-.szenario-zeile.sz-plus { border: 2px solid var(--akzent); }
-.szenario-zeile.sz-mix { border: 2px solid var(--gelb); }
-
-.anim-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(4, 12, 7, 0.92);
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-.anim-overlay[hidden] { display: none; }
-.anim-box { width: 100%; max-width: 560px; text-align: center; }
-.anim-box video {
-  width: 100%;
-  border-radius: 14px;
-  border: 1px solid var(--rand);
-  background: #000;
-}
-.anim-text { font-size: 1.15rem; font-weight: 700; margin: 14px 0; }
-.anim-box .setzen-knopf { width: 100%; padding: 13px; font-size: 1.05rem; }
-#willkommen-overlay .anim-box { max-width: 420px; }
-#willkommen-video { max-height: 68vh; object-fit: contain; }
-
-.konto-box {
-  background: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: 14px;
-  padding: 14px;
-  margin-bottom: 16px;
-}
-.konto-box h3 { margin: 0 0 6px; }
-.konto-box input {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 8px 0;
-  padding: 11px;
-  border-radius: 9px;
-  border: 1px solid var(--rand);
-  background: var(--flaeche-2);
-  color: var(--text);
-  font-size: 1rem;
-}
-.konto-buttons { display: flex; gap: 10px; margin-top: 10px; }
-.konto-btn {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  background: #15803d;
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-.konto-btn.sekundaer { background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand); }
-.konto-meldung { min-height: 1.2em; font-size: 0.9rem; color: var(--gelb); }
-.pw-aendern { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.pw-aendern input { flex: 1 1 180px; }
-.link-knopf {
-  background: none;
-  border: none;
-  color: var(--blau);
-  font-size: 0.92rem;
-  text-decoration: underline;
-  cursor: pointer;
-  padding: 6px 0;
-  display: block;
-  margin: 4px auto 0;
-}
-#neues-passwort-box { margin-top: 10px; }
-
-.setzen-btn {
-  flex-shrink: 0;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 10px;
-  background: #15803d;
-  color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.setzen-btn:active { transform: scale(0.98); }
-.zurueck-btn {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid var(--rand);
-  background: transparent;
+/* Fuß */
+.fuss {
+  max-width: 640px;
+  margin: 24px auto 0;
+  padding: 0 14px;
   color: var(--gedaempft);
-  font-size: 0.92rem;
-  cursor: pointer;
-}
-.schein-status { margin-top: 12px; font-weight: 700; }
-.schein-status.gewonnen { color: var(--akzent); }
-.schein-status.verloren { color: var(--rot); }
-
-.einsatz-feld {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  font-size: 0.92rem;
-  color: var(--gedaempft);
-}
-.einsatz-input {
-  width: 76px;
-  padding: 7px 8px;
-  border-radius: 8px;
-  border: 1px solid var(--rand);
-  background: var(--flaeche-2);
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 700;
-  text-align: center;
-}
-.einsatz-hinweis { flex-basis: 100%; font-size: 0.8rem; }
-
-.budget-zeile {
-  color: var(--gedaempft);
-  font-size: 0.92rem;
-  margin: -6px 0 12px;
-}
-.budget-zeile strong { color: var(--text); }
-.budget-zeile .warnung { color: var(--rot); font-weight: 700; }
-
-/* Sport-Filter */
-.filterleiste { display: flex; gap: 8px; margin-bottom: 12px; }
-.filterleiste button {
-  background: var(--flaeche);
-  color: var(--text);
-  border: 1px solid var(--rand);
-  border-radius: 999px;
-  padding: 7px 14px;
   font-size: 0.9rem;
-  cursor: pointer;
+  line-height: 1.7;
 }
-.filterleiste button.aktiv {
-  background: var(--akzent);
-  border-color: var(--akzent);
-  color: #06130a;
-  font-weight: 700;
-}
-
-/* Value-Abzeichen */
-.value-ja { background: rgba(34, 197, 94, 0.18); color: var(--akzent); }
-.value-knapp { background: rgba(227, 179, 65, 0.16); color: var(--gelb); }
-.value-nein { background: rgba(229, 83, 75, 0.16); color: var(--rot); }
-
-/* Auszahl-Banner */
-.auszahlung-banner {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.08));
-  border: 1px solid var(--akzent);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 14px;
-  font-size: 0.97rem;
-}
-.auffuell-banner {
-  background: linear-gradient(135deg, rgba(227, 179, 65, 0.20), rgba(227, 179, 65, 0.06));
-  border: 1px solid var(--gelb);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 14px;
-  font-size: 0.97rem;
-}
-.auszahlung-banner em { color: var(--akzent); }
-
-/* Kombi-Wetten */
-.kombi-titel { margin-top: 26px; }
-.beine { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.beine li {
-  background: var(--flaeche-2);
-  border-radius: 10px;
-  padding: 9px 11px;
-  font-size: 0.9rem;
-}
-.beine .bein-spiel { font-weight: 650; display: block; }
-.beine .bein-meta { color: var(--gedaempft); font-size: 0.82rem; }
-.bein-status { float: right; font-size: 0.78rem; font-weight: 700; }
-.bein-status.gewonnen { color: var(--akzent); }
-.bein-status.verloren { color: var(--rot); }
-.bein-status.offen { color: var(--blau); }
-
-/* Guthaben-Kurve */
-.kurven-titel { margin: 20px 0 8px; font-size: 1rem; }
-.kurve-box {
-  background: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: var(--radius);
-  padding: 12px;
-}
-.kurve-svg { width: 100%; height: 140px; display: block; }
-.kurve-legende {
-  display: flex;
-  justify-content: space-between;
-  color: var(--gedaempft);
-  font-size: 0.85rem;
-  margin-top: 6px;
-}
-
-/* Buchmacher-Fehler: extra hervorgehoben */
-.fehler-abzeichen {
-  background: #7c2d12;
-  color: #fbbf24;
-  border: 1px solid #f59e0b;
-  font-weight: 800;
-  letter-spacing: .02em;
-}
-.fehler-hinweis { color: #fbbf24; font-weight: 700; }
-
-/* Ersatz-Scheine: sichtbar gekennzeichnet */
-.ersatz-abzeichen {
-  background: var(--blau);
-  color: var(--bg);
-  border: 1px solid var(--blau);
-  font-weight: 800;
-  letter-spacing: .02em;
-}
-.ersatz-hinweis { color: var(--blau); font-weight: 700; margin: 4px 0 8px; }
-
-/* Admin-Statistik: Ersatz gegen Offiziell */
-.offiziell-abzeichen { background: var(--flaeche-2); color: var(--gedaempft); border: 1px solid var(--rand); font-weight: 800; }
-#admin-trend .trend-kz { margin-top: 10px; }
-.stichproben-hinweis { color: var(--gelb); font-size: 0.88rem; margin: 8px 0 0; }
-
-/* Betano-Button (Meine Scheine) */
-.betano-zeile { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
-.betano-btn {
-  background: #f97316; color: #fff; font-weight: 700; text-decoration: none;
-  padding: .55rem .9rem; border-radius: .6rem; font-size: .95rem;
-}
-
-/* Bestenliste */
-.bereich-titel { margin: 1.2rem 0 .3rem; font-size: 1.05rem; }
-.besten-filter { display: flex; gap: .5rem; margin: .5rem 0; }
-.besten-filter button {
-  background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand);
-  padding: .4rem .8rem; border-radius: 2rem; cursor: pointer; font-size: .9rem;
-}
-.besten-filter button.aktiv { background: var(--akzent); color: #06280f; font-weight: 700; border-color: var(--akzent); }
-.inkognito-zeile { display: flex; gap: .5rem; align-items: flex-start; margin-top: .6rem; font-size: .92rem; }
-
-/* Eigene Scheine: Status-Knöpfe */
-.eig-btn {
-  background: var(--flaeche-2); color: var(--text); border: 1px solid var(--rand);
-  padding: .5rem .8rem; border-radius: .6rem; font-size: .9rem; cursor: pointer;
-}
-.eig-btn.gut { background: #16a34a; color: #fff; border: none; font-weight: 700; }
-#eig-name { width: 100%; box-sizing: border-box; margin-bottom: .5rem; }
-.eig-datum-label { display: block; font-size: .85rem; color: var(--gedaempft); margin-bottom: .3rem; }
-
-/* Auswertung (Punkt 2): Gruppen-Überschriften */
-.auswertung-titel { margin: 14px 0 6px; font-size: 0.95rem; }
-
-/* Transparenz-Tabelle (Punkt 4): Bilanz nach Zeitraum */
-.transparenz-wrap { overflow-x: auto; }
-.transparenz-tabelle {
-  width: 100%; border-collapse: collapse; font-size: 0.9rem;
-  background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px;
-}
-.transparenz-tabelle th, .transparenz-tabelle td {
-  padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--rand);
-  white-space: nowrap;
-}
-.transparenz-tabelle thead th { color: var(--gedaempft); font-weight: 600; font-size: 0.82rem; }
-.transparenz-tabelle tbody tr:last-child td { border-bottom: none; }
-.transparenz-tabelle .zahl { text-align: right; }
-
-/* Kombi-Warnung (Punkt 7): Füll-Spiel / Korrelation */
-.kombi-warnung { color: var(--gelb); font-size: 0.88rem; margin: 6px 0 0; }
-
-/* Spiel-Warnung (Punkt 11): Verletzung / Aufstellung */
-.spiel-warnung { color: var(--gelb); font-weight: 700; }
-.warn-abzeichen { background: var(--gelb); color: var(--bg); }

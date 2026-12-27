@@ -1,56 +1,64 @@
-# Chanti's Wettlounge (PWA)
+# Chanti's Wettlounge – Analyse-Wetten (PWA)
 
-Mobilfreundliche Progressive Web App im Dark Mode mit unterer Navigation
-(Heute · Meine Scheine · Statistik · Verlauf, plus Admin-Tab nur für den
-Admin). Alle Daten kommen aus der `predictions.json`.
-Virtuelles Guthaben (Start: 50 €, Auszahl-Grenze: 70 €) – keine echten Wetten.
+Kompletter Neubau vom 27.12.2026. Das alte Kombi-System (Tage 1–9) wurde auf
+Chanties ausdrückliche Anweisung gelöscht und wird nicht übernommen.
 
-## Auf dem Smartphone installieren
+## Was die App macht
 
-Eine PWA braucht eine Auslieferung über http(s) oder localhost. Wege:
+Ein Monat Test aller Wett-Arten („Analyse-Wetten“):
 
-1. **Gleiches WLAN (Entwickler-Weg):** Auf einem PC im selben Netzwerk im
-   Projektordner `python3 -m http.server 8000` starten, dann auf dem Handy
-   `http://<IP-des-PCs>:8000` öffnen. Hinweis: Für die volle
-   Installation („Zum Startbildschirm hinzufügen“ inkl. Service Worker)
-   verlangt Android Chrome eine sichere Verbindung (https oder localhost);
-   über eine reine http-IP-Adresse läuft die App im Browser, lässt sich aber
-   ggf. nur als Verknüpfung ablegen.
-2. **Hosting:** Den Ordner `betai-app` auf einen beliebigen
-   https-Webspace legen (z. B. Netlify Drop, GitHub Pages, eigener Server)
-   und die Adresse auf dem Handy öffnen → Menü → „App installieren“ /
-   „Zum Startbildschirm hinzufügen“.
-3. **Nur Dateien ansehen:** Die ZIP-Datei `betai-app.zip` enthält das
-   komplette Projekt.
+- **Testzeitraum:** 27.12.2026 (Testtag 1) bis 26.01.2027 (Testtag 31),
+  Endauswertung am 27.01.2027.
+- **Jeden Tag** erzeugt der 09:00-Uhr-Lauf neue Testscheine aus den Spielen
+  des Tages – je eine Variante pro Schein-Typ (Tor-Variante, Favoriten-Mix,
+  Beide-treffen, Halbzeit, Doppelte Chance, Sieg + Tore, Unter, Remis-Schutz,
+  Risiko, Bunter Mix).
+- **Ziel-Gesamtquote je Schein: etwa 5,00.** Einsatz immer **10,00 €**
+  (virtuelles Testgeld). Auszahlung netto nach **5,3 % Gebühr**
+  (Auszahlung = Einsatz × Quote × 0,947).
+- **Statistik:** einfache Liste – nur ✅ gewonnen / ❌ verloren; Antippen
+  zeigt Spiele, Wetten, Quoten, Einzelergebnisse und Gewinn/Verlust.
+- **Aussortieren:** Montags (ab 04.01.2027) wertet der Lauf die
+  Schein-Zerstörer-Zähler aus und nimmt die schlechtesten Varianten/Märkte
+  mit ehrlicher Begründung aus dem aktiven Pool (in der App sichtbar).
+- **Ziel-Anzeige:** Chanties Ziel „+50 % Gewinn pro Tag“ wird als IST gegen
+  ZIEL gezeigt – als Ziel, nicht als Versprechen.
+
+Reine Anzeige-App: keine Anmeldung, keine eigenen Scheine, kein Setzen.
 
 ## Dateien
 
-- `index.html` – App-Gerüst mit den Tabs
-- `style.css` – Dark-Mode, Mobile-First, untere Navigationsleiste
-- `app.js` – Tabs, Karten, Statistik-Berechnung, Service-Worker-Registrierung
-- `sw.js` – Service Worker: App-Shell offline, `predictions.json` network-first
-- `manifest.json` – PWA-Manifest inkl. Icons (`icons/icon-192-v3.png`, `icons/icon-512-v3.png`)
-- `predictions.json` – Datenquelle (Tipps + Startguthaben in `meta`)
+- `index.html` – App-Gerüst mit den Tabs Heute · Statistik · Varianten
+- `style.css` – Dark Mode, Mobile-First, untere Navigationsleiste
+- `app.js` – Anzeige + reine Logik-Funktionen (Abrechnung, Statistik,
+  Zähler, Aussortier-Regel). Enthält den FALLBACK-Block = exakte Kopie der
+  `analyse.json` (wird bei jedem Lauf synchronisiert).
+- `sw.js` – Service Worker: App-Shell offline, `analyse.json` network-first
+- `manifest.json` – PWA-Manifest inkl. Icons
+- `analyse.json` – einzige Datenquelle des neuen Systems
 
-## Datenformat
+## Datenformat `analyse.json`
 
-`predictions.json` enthält `meta` (startguthaben 50, auszahlGrenze 70,
-stand) und `kombis` (Einzel-Tipps gibt es nicht mehr, `tipps` bleibt leer).
-Jede Kombi: `id, datum, name, einsatz, begruendung, status, ergebnis,
-beine[]` mit je `sportart, liga, spiel, anstoss, tipp, wahrscheinlichkeit,
-quote, status, ergebnis` und optional `quoteSchluss, quoteVerlauf, form,
-warnung, fehler`.
+- `meta`: System, Version, Testzeitraum, Einsatz 10, Gebühr 5,3 %,
+  Ziel-Quote 5,0, Ziel +50 %/Tag, Status (`laeuft`/`beendet`)
+- `heute`: `{ datum, testtag, hinweis, scheine[] }` – alle Scheine des Tages.
+  Schein: `id, datum, testtag, variante, varianteName, einsatz,
+  gesamtquote, status (offen/gewonnen/verloren), spiele[], begruendung,
+  auszahlung, gewinn`. Spiel: `spiel, liga, anstoss, markt, tipp, quote,
+  quoteQuelle, status, ergebnis`.
+- `scheine[]`: abgerechnete Scheine vergangener Tage (gleiche Struktur).
+- `varianten[]`: `{ id, name, beschreibung, aktiv, ausgesortiertAm,
+  begruendung }`
+- `aussortierungen[]`, `endauswertung` (null bis 27.01.2027)
 
-Statistik: Das Konto wird chronologisch simuliert, Kombi-Gewinne netto
-nach 5,3 % Gebühr (Auszahlung = Einsatz × Gesamtquote × 0,947). Steigt
-das Guthaben über 70 €, wird der Überschuss über 50 € als Auszahlung
-verbucht und das Konto startet wieder bei 50 €.
+Abrechnung: Ein Schein ist gewonnen, wenn alle Spiele gewonnen sind.
+„Alleiniger Schein-Zerstörer“ (je Wett-Art gezählt): verlorene Scheine, bei
+denen genau ein Spiel das einzige verlorene war.
 
-## Tägliche Aktualisierung
+## Täglicher Lauf (09:00 Uhr, Europe/Berlin)
 
-Eine Hintergrundaufgabe rechnet jeden Morgen um 09:00 Uhr (Europe/Berlin)
-die Kombis von gestern mit exakten Ergebnissen ab und trägt genau 5 neue
-Kombis für den heutigen Tag ein (alle Sportarten weltweit, Betano als
-Referenz). Ergebnis-Updates laufen zusätzlich je Spieltag gruppiert zu
-Anstoß + 120 Minuten. Danach einfach die App neu öffnen – sie lädt die
-`predictions.json` immer frisch.
+Cron-Job `wettlounge-analyse-taeglich-9-uhr`: rechnet die Scheine von
+gestern mit echten Ergebnissen (mind. 2 Quellen) ab, sortiert montags aus,
+baut die neuen Scheine für heute, synchronisiert den FALLBACK, pusht und
+schickt Chanti eine kurze Tagesmeldung. Nach dem 26.01.2027 keine neuen
+Scheine mehr; am 27.01.2027 Endauswertung, danach deaktiviert sich der Job.
