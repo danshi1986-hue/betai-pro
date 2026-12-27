@@ -3,10 +3,10 @@
     "app": "Chanti's Wettlounge",
     "auszahlGrenze": 70,
     "hinweis": "Aktuelle Daten der Wettlounge, täglich um 09:00 Uhr erneuert. Virtuelles Guthaben, keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie.",
-    "stand": "2026-12-26",
+    "stand": "2026-12-27",
     "startguthaben": 50,
     "startDatum": "2026-12-19",
-    "tag": 8
+    "tag": 9
   },
   "tipps": [],
   "kombis": [
@@ -2108,6 +2108,241 @@
           "quoteSchluss": 1.75
         }
       ]
+    },
+    {
+      "id": 37,
+      "datum": "2026-12-27",
+      "name": "Kombi 1",
+      "einsatz": 0.47,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. KRC Genk gegen Lommel SK: Das Modell von BankoZeka gibt Über 1,5 Tore 89 Prozent (Quote 1,13, Markt-Schätzung, keine Betano-Quote auffindbar) und Genk 71 Prozent Siegchance – klarer Tabellen- und Stärkeunterschied als zweites Signal. Heart of Midlothian gegen Hibernian Edinburgh (Edinburgh-Derby): Über 1,5 Tore bei 82 Prozent im selben Modell (Quote 1,20, Markt-Schätzung), dazu ist Hearts bei FDVS der stärkste Tipp des Tages (Sieg-Quote 1,55) und der Markt gibt Hearts 59,6 Prozent Siegchance (Sportspred). Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf etwa 73 Prozent; beide Quoten sind Markt-Schätzungen.",
+      "beine": [
+        {
+          "spiel": "KRC Genk – Lommel SK",
+          "sportart": "Fußball",
+          "liga": "Jupiler Pro League",
+          "anstoss": "2026-12-27T16:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.13,
+          "wahrscheinlichkeit": 89,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.13
+            }
+          ],
+          "form": "Genk: 71 % Siegchance im Modell · Über 1,5 Tore bei 89 % (BankoZeka)"
+        },
+        {
+          "spiel": "Heart of Midlothian – Hibernian Edinburgh",
+          "sportart": "Fußball",
+          "liga": "Scottish Premiership",
+          "anstoss": "2026-12-27T13:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.2,
+          "wahrscheinlichkeit": 82,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.2
+            }
+          ],
+          "form": "Hearts: 59,6 % Siegchance im Markt-Modell · Über 1,5 Tore bei 82 % · FDVS-Tipp des Tages"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "datum": "2026-12-27",
+      "name": "Kombi 2",
+      "einsatz": 0.47,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. RSC Anderlecht gegen Sint-Truiden: Über 1,5 Tore bei 84 Prozent im Modell von BankoZeka (Quote 1,19, Markt-Schätzung, keine Betano-Quote auffindbar). Manchester United gegen Nottingham Forest: Über 1,5 Tore bei 84 Prozent im selben Modell (Quote 1,21, Markt-Schätzung); Uniteds Spiele hatten im Schlusskurs-Archiv der Vorsaison 3,13 Tore im Schnitt (1,82 geschossen, 1,32 kassiert je Spiel) als zweite Quelle. Ehrlich: FDVS stuft United gegen Forest als uneinheitlich ein (Heim-, Auswärts- und Marktmeinung widersprechen sich) – deshalb nur der Tor-Markt, kein Sieg-Tipp. Kombi-Chance etwa 71 Prozent, Marge vervielfacht sich.",
+      "beine": [
+        {
+          "spiel": "RSC Anderlecht – K. Sint-Truidense VV",
+          "sportart": "Fußball",
+          "liga": "Jupiler Pro League",
+          "anstoss": "2026-12-27T13:30:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.19,
+          "wahrscheinlichkeit": 84,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.19
+            }
+          ],
+          "form": "Anderlecht: Über 1,5 Tore bei 84 % (BankoZeka) · 50,8 % Siegchance im Markt-Modell"
+        },
+        {
+          "spiel": "Manchester United – Nottingham Forest",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-27T17:30:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.21,
+          "wahrscheinlichkeit": 84,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.21
+            }
+          ],
+          "form": "Man United: 3,13 Tore je Spiel im Archiv (Vorsaison) · Über 1,5 Tore bei 84 % (BankoZeka)"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "datum": "2026-12-27",
+      "name": "Kombi 3",
+      "einsatz": 0.47,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Coventry City gegen FC Chelsea: Über 1,5 Tore bei 79 Prozent im Modell von BankoZeka (Quote 1,19, Markt-Schätzung, keine Betano-Quote auffindbar); Chelseas Spiele hatten im Archiv 2,89 Tore im Schnitt. Crystal Palace gegen FC Arsenal: Arsenal ist Tabellenführer (37 Punkte, 28:14 Tore in 16 Spielen, also 1,75 geschossene Tore je Spiel), das Modell gibt Arsenal 72 Prozent Siegchance – Sieg FC Arsenal (Quote 1,40, Markt-Schätzung). Ehrlich: Palace ist heimstark, die Kombi-Chance liegt nur bei etwa 57 Prozent, und die Marge vervielfacht sich.",
+      "beine": [
+        {
+          "spiel": "Coventry City – FC Chelsea",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-27T15:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.19,
+          "wahrscheinlichkeit": 79,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.19
+            }
+          ],
+          "form": "Chelsea: 2,89 Tore je Spiel im Archiv (Vorsaison) · Über 1,5 Tore bei 79 % (BankoZeka)"
+        },
+        {
+          "spiel": "Crystal Palace – FC Arsenal",
+          "sportart": "Fußball",
+          "liga": "Premier League",
+          "anstoss": "2026-12-27T20:00:00",
+          "tipp": "Sieg FC Arsenal",
+          "quote": 1.4,
+          "wahrscheinlichkeit": 72,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.4
+            }
+          ],
+          "form": "Arsenal: Platz 1, 37 Punkte, 28:14 Tore in 16 Spielen · 72 % Siegchance im Modell"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "datum": "2026-12-27",
+      "name": "Kombi 4",
+      "einsatz": 0.47,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Mantova gegen Padova: Über 1,5 Tore bei 81 Prozent im Modell von BankoZeka, dazu gibt das Modell Mantova 63 Prozent Siegchance (Quote 1,23, Markt-Schätzung, keine Betano-Quote auffindbar). US Catanzaro gegen Empoli: Über 1,5 Tore bei 80 Prozent im selben Modell und 52 Prozent Siegchance für Catanzaro (Quote 1,26, Markt-Schätzung). Ehrlich: Für die Serie B liegen keine belastbaren eigenen Tor-Schnittwerte aus zwei Archiven vor – die Auswahl stützt sich auf zwei unabhängige Prognose-Modelle (BankoZeka und Sportspred-Marktwerte); Kombi-Chance etwa 65 Prozent, Marge vervielfacht sich.",
+      "beine": [
+        {
+          "spiel": "Mantova 1911 – Calcio Padova",
+          "sportart": "Fußball",
+          "liga": "Serie B",
+          "anstoss": "2026-12-27T15:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.23,
+          "wahrscheinlichkeit": 81,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.23
+            }
+          ],
+          "form": "Mantova: 63 % Siegchance im Modell · Über 1,5 Tore bei 81 % (BankoZeka)"
+        },
+        {
+          "spiel": "US Catanzaro 1929 – FC Empoli",
+          "sportart": "Fußball",
+          "liga": "Serie B",
+          "anstoss": "2026-12-27T15:00:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.26,
+          "wahrscheinlichkeit": 80,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.26
+            }
+          ],
+          "form": "Catanzaro: 52 % Siegchance im Modell · Über 1,5 Tore bei 80 % (BankoZeka)"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "datum": "2026-12-27",
+      "name": "Kombi 5",
+      "einsatz": 0.47,
+      "status": "offen",
+      "ergebnis": null,
+      "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. KAA Gent gegen Royal Antwerpen: Über 1,5 Tore bei 81 Prozent im Modell von BankoZeka und 57 Prozent Siegchance für Gent (Quote 1,29, Markt-Schätzung, keine Betano-Quote auffindbar). Modena gegen Palermo: Über 1,5 Tore bei 75 Prozent im selben Modell (Quote 1,30, Markt-Schätzung) – das schwächste Tor-Signal des Tages, deshalb als fünfter Schein ehrlich gekennzeichnet. Ehrlich: Kombi-Chance nur etwa 61 Prozent, die Buchmacher-Marge vervielfacht sich, keine Garantie.",
+      "beine": [
+        {
+          "spiel": "KAA Gent – Royal Antwerp FC",
+          "sportart": "Fußball",
+          "liga": "Jupiler Pro League",
+          "anstoss": "2026-12-27T18:30:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.29,
+          "wahrscheinlichkeit": 81,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.29
+            }
+          ],
+          "form": "Gent: 57 % Siegchance im Modell · Über 1,5 Tore bei 81 % (BankoZeka)"
+        },
+        {
+          "spiel": "Modena FC 2018 – Palermo FC",
+          "sportart": "Fußball",
+          "liga": "Serie B",
+          "anstoss": "2026-12-27T12:30:00",
+          "tipp": "Über 1,5 Tore",
+          "quote": 1.3,
+          "wahrscheinlichkeit": 75,
+          "status": "offen",
+          "ergebnis": null,
+          "quoteVerlauf": [
+            {
+              "zeit": "2026-12-27T09:02:47+01:00",
+              "quote": 1.3
+            }
+          ],
+          "form": "Modena: Über 1,5 Tore bei 75 % (BankoZeka) · enges Spiel im Modell (38/33/29)"
+        }
+      ]
     }
   ],
   "systemSchatten": [],
@@ -2123,6 +2358,18 @@
       "status": "verloren",
       "ergebnis": "2:0",
       "bilanzSchatten": -1.0
+    },
+    {
+      "datum": "2026-12-27",
+      "spiel": "KAA Gent – Royal Antwerp FC",
+      "liga": "Jupiler Pro League",
+      "sportart": "Fußball",
+      "tipp": "Über 1,5 Tore",
+      "quote": 1.29,
+      "einsatzSchatten": 1.0,
+      "status": "offen",
+      "ergebnis": null,
+      "bilanzSchatten": null
     }
   ]
 }
