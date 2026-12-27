@@ -2230,15 +2230,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.19,
           "wahrscheinlichkeit": 79,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:3",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-27T09:02:47+01:00",
               "quote": 1.19
+            },
+            {
+              "zeit": "2026-12-27T16:57:12+01:00",
+              "quote": 1.23
             }
           ],
-          "form": "Chelsea: 2,89 Tore je Spiel im Archiv (Vorsaison) · Über 1,5 Tore bei 79 % (BankoZeka)"
+          "form": "Chelsea: 2,89 Tore je Spiel im Archiv (Vorsaison) · Über 1,5 Tore bei 79 % (BankoZeka)",
+          "quoteSchluss": 1.23
         },
         {
           "spiel": "Crystal Palace – FC Arsenal",
@@ -2265,8 +2270,8 @@
       "datum": "2026-12-27",
       "name": "Kombi 4",
       "einsatz": 0.47,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "US Catanzaro 1929 – FC Empoli 0:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. Mantova gegen Padova: Über 1,5 Tore bei 81 Prozent im Modell von BankoZeka, dazu gibt das Modell Mantova 63 Prozent Siegchance (Quote 1,23, Markt-Schätzung, keine Betano-Quote auffindbar). US Catanzaro gegen Empoli: Über 1,5 Tore bei 80 Prozent im selben Modell und 52 Prozent Siegchance für Catanzaro (Quote 1,26, Markt-Schätzung). Ehrlich: Für die Serie B liegen keine belastbaren eigenen Tor-Schnittwerte aus zwei Archiven vor – die Auswahl stützt sich auf zwei unabhängige Prognose-Modelle (BankoZeka und Sportspred-Marktwerte); Kombi-Chance etwa 65 Prozent, Marge vervielfacht sich.",
       "beine": [
         {
@@ -2277,15 +2282,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.23,
           "wahrscheinlichkeit": 81,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "1:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-27T09:02:47+01:00",
               "quote": 1.23
+            },
+            {
+              "zeit": "2026-12-27T16:57:12+01:00",
+              "quote": 1.21
             }
           ],
-          "form": "Mantova: 63 % Siegchance im Modell · Über 1,5 Tore bei 81 % (BankoZeka)"
+          "form": "Mantova: 63 % Siegchance im Modell · Über 1,5 Tore bei 81 % (BankoZeka)",
+          "quoteSchluss": 1.21
         },
         {
           "spiel": "US Catanzaro 1929 – FC Empoli",
@@ -2295,15 +2305,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.26,
           "wahrscheinlichkeit": 80,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "0:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-27T09:02:47+01:00",
               "quote": 1.26
+            },
+            {
+              "zeit": "2026-12-27T16:57:12+01:00",
+              "quote": 1.22
             }
           ],
-          "form": "Catanzaro: 52 % Siegchance im Modell · Über 1,5 Tore bei 80 % (BankoZeka)"
+          "form": "Catanzaro: 52 % Siegchance im Modell · Über 1,5 Tore bei 80 % (BankoZeka)",
+          "quoteSchluss": 1.22
         }
       ]
     },
