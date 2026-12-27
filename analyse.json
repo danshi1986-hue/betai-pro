@@ -12,8 +12,10 @@
     "gebuehrProzent": 5.3,
     "zielQuote": 5,
     "zielGewinnProTagProzent": 50,
+    "zielGewonnenProTag": 3,
+    "zielScheineProTag": 10,
     "status": "laeuft",
-    "hinweis": "Ein Monat Test: Jeden Tag Testscheine aus allen Wett-Arten, Einsatz immer 10 € (virtuelles Testgeld), Ziel-Gesamtquote etwa 5,00. Was Scheine oft zerstört, wird montags aussortiert. Keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie."
+    "hinweis": "Ein Monat Test (27.12.2026–26.01.2027): Jeden Tag Testscheine in 10 Varianten aus allen Wett-Arten, Ziel-Gesamtquote etwa 5,00. Einsatz: 10,00 € am 27.12.2026, ab 28.12.2026 immer 5,00 € je Schein (virtuelles Testgeld). Tagesziel: Mindestens 3 von 10 Scheinen gewinnen (magische 30 %). Oberstes Gesetz: Gewinn erzielen ist das oberste Gesetz. Was Scheine oft zerstört, wird montags aussortiert. Keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie."
   },
   "heute": {
     "datum": "2026-12-27",

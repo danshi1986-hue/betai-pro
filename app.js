@@ -18,8 +18,10 @@ const FALLBACK = {
     "gebuehrProzent": 5.3,
     "zielQuote": 5,
     "zielGewinnProTagProzent": 50,
+    "zielGewonnenProTag": 3,
+    "zielScheineProTag": 10,
     "status": "laeuft",
-    "hinweis": "Ein Monat Test: Jeden Tag Testscheine aus allen Wett-Arten, Einsatz immer 10 € (virtuelles Testgeld), Ziel-Gesamtquote etwa 5,00. Was Scheine oft zerstört, wird montags aussortiert. Keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie."
+    "hinweis": "Ein Monat Test (27.12.2026–26.01.2027): Jeden Tag Testscheine in 10 Varianten aus allen Wett-Arten, Ziel-Gesamtquote etwa 5,00. Einsatz: 10,00 € am 27.12.2026, ab 28.12.2026 immer 5,00 € je Schein (virtuelles Testgeld). Tagesziel: Mindestens 3 von 10 Scheinen gewinnen (magische 30 %). Oberstes Gesetz: Gewinn erzielen ist das oberste Gesetz. Was Scheine oft zerstört, wird montags aussortiert. Keine echten Wetten, keine Wettberatung, keine Gewinn-Garantie."
   },
   "heute": {
     "datum": "2026-12-27",
@@ -351,7 +353,7 @@ const FALLBACK = {
         "variante": "risiko",
         "varianteName": "Risiko-Variante",
         "einsatz": 10,
-        "gesamtquote": 5.0,
+        "gesamtquote": 5,
         "status": "offen",
         "spiele": [
           {
@@ -360,7 +362,7 @@ const FALLBACK = {
             "anstoss": "2026-12-27T20:00:00+01:00",
             "markt": "Unentschieden",
             "tipp": "Unentschieden",
-            "quote": 5.0,
+            "quote": 5,
             "quoteQuelle": "Markt-Quote (Unibet)",
             "status": "offen",
             "ergebnis": null
@@ -553,6 +555,16 @@ function statistik(daten) {
   const schnittTag = tage > 0 ? runde2(gewinnGesamt / tage) : 0;
   const einsatzTag = tage > 0 ? einsaetze / tage : 0;
   const istProzent = einsatzTag > 0 ? runde2((schnittTag / einsatzTag) * 100) : 0;
+  // Tagesziel „magische 30 %“: mindestens X von Y Scheinen pro Tag gewinnen.
+  const zielGewonnen = daten.meta.zielGewonnenProTag || 3;
+  const zielScheine = daten.meta.zielScheineProTag || 10;
+  const proTag = {};
+  for (const s of abgerechnet) {
+    const t = (proTag[s.datum] = proTag[s.datum] || { gewonnen: 0 });
+    if (s.status === "gewonnen") t.gewonnen++;
+  }
+  const tageZielErreicht = Object.values(proTag).filter((t) => t.gewonnen >= zielGewonnen).length;
+  const gewonnenSchnitt = tage > 0 ? runde2(gewonnen.length / tage) : 0;
   return {
     scheineGesamt: alle.length,
     offen: alle.length - abgerechnet.length,
@@ -565,7 +577,11 @@ function statistik(daten) {
     tageMitAbrechnung: tage,
     schnittProTag: schnittTag,
     istProzentProTag: istProzent,
-    zielProzentProTag: daten.meta.zielGewinnProTagProzent
+    zielProzentProTag: daten.meta.zielGewinnProTagProzent,
+    zielGewonnenProTag: zielGewonnen,
+    zielScheineProTag: zielScheine,
+    gewonnenProTag: gewonnenSchnitt,
+    tageZielErreicht
   };
 }
 
@@ -708,8 +724,11 @@ if (typeof document !== "undefined") {
       '<div class="kennzahl"><span class="wert ' + (st.gewinnGesamt >= 0 ? "plus" : "minus") + '">' + eur(st.gewinnGesamt) + '</span><span class="name">Gewinn / Verlust gesamt (netto)</span></div>' +
       '<div class="kennzahl"><span class="wert ' + (st.schnittProTag >= 0 ? "plus" : "minus") + '">' + eur(st.schnittProTag) + '</span><span class="name">Durchschnitt pro Tag (' + st.tageMitAbrechnung + ' Tage mit Abrechnung)</span></div>';
     $("ziel-anzeige").innerHTML =
-      "<strong>Ziel von Chanti:</strong> +" + st.zielProzentProTag + " % Gewinn pro Tag (bezogen auf die Einsätze des Tages) – <strong>aktuell: " +
-      (st.istProzentProTag > 0 ? "+" : "") + st.istProzentProTag.toFixed(2).replace(".", ",") + " %</strong>. " +
+      "<strong>Ziel von Chanti:</strong> Mindestens " + st.zielGewonnenProTag + " von " + st.zielScheineProTag + " Scheinen gewinnen (magische 30 %) – <strong>aktuell: " +
+      (st.tageMitAbrechnung > 0
+        ? "im Schnitt " + String(st.gewonnenProTag).replace(".", ",") + " gewonnene Scheine pro Tag · Ziel an " + st.tageZielErreicht + " von " + st.tageMitAbrechnung + " Tagen erreicht"
+        : "noch keine Abrechnung – die erste kommt morgen früh um 09:00 Uhr") +
+      "</strong>. Oberstes Gesetz: Gewinn erzielen ist das oberste Gesetz. " +
       "Das ist ein Ziel, kein Versprechen: Der Test zeigt ehrlich, was am Ende herauskommt.";
     const abgerechnet = alleScheine(DATEN)
       .filter((s) => s.status === "gewonnen" || s.status === "verloren")
