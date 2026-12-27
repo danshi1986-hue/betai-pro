@@ -2114,8 +2114,8 @@
       "datum": "2026-12-27",
       "name": "Kombi 1",
       "einsatz": 0.47,
-      "status": "offen",
-      "ergebnis": null,
+      "status": "verloren",
+      "ergebnis": "Heart of Midlothian – Hibernian Edinburgh 1:0, Spiel verloren",
       "begruendung": "Hauptmodus Tor-Statistik: nach Tor- und Duell-Daten ausgewählt – ohne Mehrwert-Nachweis. KRC Genk gegen Lommel SK: Das Modell von BankoZeka gibt Über 1,5 Tore 89 Prozent (Quote 1,13, Markt-Schätzung, keine Betano-Quote auffindbar) und Genk 71 Prozent Siegchance – klarer Tabellen- und Stärkeunterschied als zweites Signal. Heart of Midlothian gegen Hibernian Edinburgh (Edinburgh-Derby): Über 1,5 Tore bei 82 Prozent im selben Modell (Quote 1,20, Markt-Schätzung), dazu ist Hearts bei FDVS der stärkste Tipp des Tages (Sieg-Quote 1,55) und der Markt gibt Hearts 59,6 Prozent Siegchance (Sportspred). Ehrlich: Die vervielfachte Buchmacher-Marge drückt die Kombi-Chance auf etwa 73 Prozent; beide Quoten sind Markt-Schätzungen.",
       "beine": [
         {
@@ -2144,15 +2144,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.2,
           "wahrscheinlichkeit": 82,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "verloren",
+          "ergebnis": "1:0",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-27T09:02:47+01:00",
               "quote": 1.2
+            },
+            {
+              "zeit": "2026-12-27T15:25:44+01:00",
+              "quote": 1.16
             }
           ],
-          "form": "Hearts: 59,6 % Siegchance im Markt-Modell · Über 1,5 Tore bei 82 % · FDVS-Tipp des Tages"
+          "form": "Hearts: 59,6 % Siegchance im Markt-Modell · Über 1,5 Tore bei 82 % · FDVS-Tipp des Tages",
+          "quoteSchluss": 1.16
         }
       ]
     },
@@ -2173,15 +2178,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.19,
           "wahrscheinlichkeit": 84,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "2:2",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-27T09:02:47+01:00",
               "quote": 1.19
+            },
+            {
+              "zeit": "2026-12-27T15:25:44+01:00",
+              "quote": 1.17
             }
           ],
-          "form": "Anderlecht: Über 1,5 Tore bei 84 % (BankoZeka) · 50,8 % Siegchance im Markt-Modell"
+          "form": "Anderlecht: Über 1,5 Tore bei 84 % (BankoZeka) · 50,8 % Siegchance im Markt-Modell",
+          "quoteSchluss": 1.17
         },
         {
           "spiel": "Manchester United – Nottingham Forest",
@@ -2332,15 +2342,20 @@
           "tipp": "Über 1,5 Tore",
           "quote": 1.3,
           "wahrscheinlichkeit": 75,
-          "status": "offen",
-          "ergebnis": null,
+          "status": "gewonnen",
+          "ergebnis": "1:1",
           "quoteVerlauf": [
             {
               "zeit": "2026-12-27T09:02:47+01:00",
               "quote": 1.3
+            },
+            {
+              "zeit": "2026-12-27T15:25:44+01:00",
+              "quote": 1.22
             }
           ],
-          "form": "Modena: Über 1,5 Tore bei 75 % (BankoZeka) · enges Spiel im Modell (38/33/29)"
+          "form": "Modena: Über 1,5 Tore bei 75 % (BankoZeka) · enges Spiel im Modell (38/33/29)",
+          "quoteSchluss": 1.22
         }
       ]
     }
