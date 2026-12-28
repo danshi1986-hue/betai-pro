@@ -26,16 +26,16 @@ const FALLBACK = {
   "heute": {
     "datum": "2026-12-28",
     "testtag": 2,
-    "hinweis": "Testtag 2 (Montag): Kompletter weltweiter Scan – 121 Spiele in 33 Wettbewerben (GoalCast-Tagesliste) plus alle 27 aktiven Fußball-Ligen der Odds API geprüft. Ergebnis: Fast alle großen Ligen haben Winterpause (kein Spiel in Premier League, Serie A, Bundesliga, La Liga), und die Odds API führt heute nur 4 Spiele: Sydney FC gegen Macarthur (Anstoß 09:00 Uhr, zum Bauzeitpunkt schon begonnen) und die 3 Abendspiele der Primeira Liga in Portugal (19:00, 19:45, 21:45 Uhr). Für die Scheine blieben also wieder nur 3 Spiele mit geprüften Quoten – deshalb wie gestern viele Märkte je Spiel (neu dabei: alternative Tor-Linien). Einige Varianten bleiben ehrlich unter der Ziel-Quote 5,00, weil die Favoriten-Preise (Porto nur 1,11) nicht mehr hergeben. Einsatz ab heute: 5,00 € je Schein. Keine Aussortierung heute: Die erste Wochen-Auswertung ist erst am Montag, 04.01.2027. Auswahl nach Fakten (Tabelle, Form, xG, direkte Duelle) – steht in der Begründung je Schein.",
+    "hinweis": "Testtag 2 (Montag) – um 15:56 Uhr NEU GEBAUT nach Chanties Quoten-Regel vom 28.12.2026: Alle Quoten noch einmal über alle auffindbaren Quellen geprüft, Spiele ohne Quote werden nicht mehr aussortiert. Spielpool heute (kompletter Scan über Flashscore-Tagesfeed, ESPN, Odds API und football-data.org): 111 Spiele am 28.12. – davon waren um 15:51 Uhr 26 schon beendet oder liefen, 85 standen noch aus, aber 60 davon mit Anstoß um 16:00 Uhr (vor der Veröffentlichung schon angepfiffen, nicht bespielbar). Ab 16:30 Uhr blieben 25 Spiele in 11 Ligen. Ergebnis des Quoten-Checks: Die Odds API führt heute nur die 3 Primeira-Liga-Spiele. Die beiden ägyptischen Abendspiele (Al Ahly – Al Ittihad Alexandria und Olympic El Qanah – Petrojet, je 19:00 Uhr) fehlen dort komplett, haben aber echte Quoten auf Wettvergleichs-Portalen (TipsKick, verdict.football, TipSavanna – Buchmacher-Preise u. a. von Bet365, Pinnacle, Betano, Betfair) und sind jetzt dabei. Für das Freundschaftsspiel Club Tijuana – Puebla FC (22:00 Uhr) führt nachweislich KEIN Buchmacher Quoten (mehrere Portale: „keine Quoten“) – dort gilt die neue Schätz-Regel: Markt-Schätzung (eigene Berechnung) aus den Modell-Wahrscheinlichkeiten mehrerer Prognose-Portale; insgesamt 3 Schätz-Quoten in 3 Scheinen, jeweils gekennzeichnet. Eine weitere Schätzung (Petrojet, Remis-Schutz) wurde aus den echten 1X2-Marktpreisen desselben Spiels abgeleitet. Für die übrigen Kleinstligen (u. a. Israel Liga Alef, Mali, Gambia, Sudan, Katar-Pokal, Elfenbeinküste, englische Amateurligen ab der 6. Liga) waren weder Quoten noch belastbare Fakten (Tabellen/Form) auffindbar – sie bleiben ehrlich außen vor, weil eine Schätzung ohne Faktenbasis erfunden wäre. Genutzt werden 6 Spiele aus 3 Wettbewerben, alle 10 Varianten sind bespielt, kein Schein hat mehr als 3 Spiele. Einsatz ab heute: 5,00 € je Schein. Keine Aussortierung heute: Die erste Wochen-Auswertung ist erst am Montag, 04.01.2027. Auswahl nach Fakten (Tabelle, Form, xG/Modell-xG, direkte Duelle) – steht in der Begründung je Schein.",
     "scheine": [
       {
-        "id": 11,
+        "id": 21,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "tor",
         "varianteName": "Tor-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.35,
+        "gesamtquote": 5.13,
         "status": "offen",
         "spiele": [
           {
@@ -44,46 +44,46 @@ const FALLBACK = {
             "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Über Tore",
             "tipp": "Über 2,5 Tore",
-            "quote": 1.86,
+            "quote": 1.9,
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           },
           {
-            "spiel": "Gil Vicente – FC Arouca",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:45:00+01:00",
+            "spiel": "Al Ahly – Al Ittihad Alexandria",
+            "liga": "Ägypten Premier League",
+            "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Über Tore",
             "tipp": "Über 2,5 Tore",
-            "quote": 2.18,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "quote": 1.9,
+            "quoteQuelle": "Markt-Quote (Bet365, Vergleich OddsSmith)",
             "status": "offen",
             "ergebnis": null
           },
           {
-            "spiel": "FC Porto – CD Nacional",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T21:45:00+01:00",
+            "spiel": "Club Tijuana – Puebla FC",
+            "liga": "Vereins-Freundschaftsspiel",
+            "anstoss": "2026-12-28T22:00:00+01:00",
             "markt": "Über Tore",
             "tipp": "Über 2,5 Tore",
-            "quote": 1.32,
-            "quoteQuelle": "Markt-Quote (Nordic Bet)",
+            "quote": 1.42,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Alle drei Spiele haben Tor-Signale: Fakten: Marítimo ist 17. (9 Punkte aus 14 Spielen, nur 1 Punkt aus den letzten 6 Ligaspielen, 5:15 Tore), Braga 5. (24 Punkte) mit 13 Punkten aus den letzten 6 und 13 erzielten Toren; Modell-xG der letzten 6 Spiele: Braga 1,88, Marítimo 1,36. Quellen: Sportmetrics, Sky Sports, DeepPreviews. Fakten: Gil Vicente ist 6. (24 Punkte, 10 Punkte aus den letzten 6), Arouca 7. (23 Punkte, seit 5 Ligaspielen sieglos, 6 Punkte aus den letzten 6); in den letzten 5 direkten Duellen trafen beide Teams, Modell-xG je 1,36, Beide-Teams-treffen-Modellwert 59 %. Quellen: Sportmetrics, Sportytrader, Smoance. Porto erwartet der Markt mit rund 3,5 Toren (Modell-xG Porto allein 1,97, zuletzt 4:3 bei Famalicão).",
+        "begruendung": "Tor-Signale in allen drei Spielen aus drei Wettbewerben: Braga erzielte 13 Tore in den letzten 6 Spielen gegen Marítimos löchrige Abwehr (15 Gegentore in 6 Spielen, Modell-xG gesamt rund 3,2). Al Ahly kommt mit Modell-xG 1,93 (verdict.football), Al Ittihad traf in der Liga regelmäßig, der Markt sieht Über 2,5 Tore bei 48–58 %. In Tijuana erwarten die Modelle im Schnitt rund 3,2 Tore (Über-2,5-Modellwerte 53–72 %) – diese Quote ist eine Markt-Schätzung (eigene Berechnung), weil kein Buchmacher das Freundschaftsspiel führt. Quellen: Sportmetrics, verdict.football, TipsKick, Modell-Portale.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 12,
+        "id": 22,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "favoriten",
         "varianteName": "Favoriten-Mix",
         "einsatz": 5,
-        "gesamtquote": 4.09,
+        "gesamtquote": 5.22,
         "status": "offen",
         "spiele": [
           {
@@ -92,8 +92,19 @@ const FALLBACK = {
             "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Sieg",
             "tipp": "Sieg SC Braga",
-            "quote": 1.72,
-            "quoteQuelle": "Markt-Quote (GTbets)",
+            "quote": 1.67,
+            "quoteQuelle": "Markt-Quote (Smarkets)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Al Ahly – Al Ittihad Alexandria",
+            "liga": "Ägypten Premier League",
+            "anstoss": "2026-12-28T19:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg Al Ahly",
+            "quote": 1.42,
+            "quoteQuelle": "Markt-Quote (Bet365, Vergleich TipsKick)",
             "status": "offen",
             "ergebnis": null
           },
@@ -103,35 +114,24 @@ const FALLBACK = {
             "anstoss": "2026-12-28T19:45:00+01:00",
             "markt": "Sieg",
             "tipp": "Sieg Gil Vicente",
-            "quote": 2.14,
-            "quoteQuelle": "Markt-Quote (Betfair)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
-            "spiel": "FC Porto – CD Nacional",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T21:45:00+01:00",
-            "markt": "Sieg",
-            "tipp": "Sieg FC Porto",
-            "quote": 1.11,
-            "quoteQuelle": "Markt-Quote (Ladbrokes)",
+            "quote": 2.2,
+            "quoteQuelle": "Markt-Quote (Smarkets)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Die drei Sieg-Favoriten des Abends nach Tabelle und Form. Fakten: Marítimo ist 17. (9 Punkte aus 14 Spielen, nur 1 Punkt aus den letzten 6 Ligaspielen, 5:15 Tore), Braga 5. (24 Punkte) mit 13 Punkten aus den letzten 6 und 13 erzielten Toren; Modell-xG der letzten 6 Spiele: Braga 1,88, Marítimo 1,36. Quellen: Sportmetrics, Sky Sports, DeepPreviews. Fakten: Gil Vicente ist 6. (24 Punkte, 10 Punkte aus den letzten 6), Arouca 7. (23 Punkte, seit 5 Ligaspielen sieglos, 6 Punkte aus den letzten 6); in den letzten 5 direkten Duellen trafen beide Teams, Modell-xG je 1,36, Beide-Teams-treffen-Modellwert 59 %. Quellen: Sportmetrics, Sportytrader, Smoance. Fakten: Porto ist Tabellenführer (43 Punkte aus 15 Spielen, 14 Siege, 1 Unentschieden), zu Hause 7 Siege aus 7 Spielen bei 18:4 Toren, xG 1,97 zu 0,71; Nacional ist 11. (17 Punkte) mit Auswärts-xG von nur 0,73 und verlor 5 der letzten 6 direkten Duelle. Quellen: Sportmetrics, DeepPreviews, WmR. Ehrlich: Weil Porto nur mit 1,11 bezahlt wird, bleibt die Gesamtquote unter der Ziel-Quote von 5,00 – mehr gibt der Tag bei reinen Sieg-Tipps nicht her.",
+        "begruendung": "Die drei klarsten Sieg-Favoriten des Abends nach Tabelle und Form: Braga (5. gegen den 17., 13 Punkte aus den letzten 6 Spielen), Al Ahly (2. mit 27 Punkten, Modell-xG 1,93 zu 0,69, Markt-Wahrscheinlichkeit 66 %) und Gil Vicente (6., Formteam zu Hause gegen das seit 5 Ligaspielen sieglose Arouca). Porto (Sieg-Quote nur 1,12) wurde bewusst weggelassen – der Baustein trägt kaum etwas zur Gesamtquote bei. Quellen: Sportmetrics, DeepPreviews, verdict.football, TipsKick.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 13,
+        "id": 23,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "btts",
         "varianteName": "Beide-treffen-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.65,
+        "gesamtquote": 6.08,
         "status": "offen",
         "spiele": [
           {
@@ -140,19 +140,19 @@ const FALLBACK = {
             "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Beide Teams treffen",
             "tipp": "Beide Teams treffen: Ja",
-            "quote": 1.84,
+            "quote": 1.92,
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           },
           {
-            "spiel": "Gil Vicente – FC Arouca",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:45:00+01:00",
+            "spiel": "Olympic El Qanah – Petrojet",
+            "liga": "Ägypten Premier League",
+            "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Beide Teams treffen",
             "tipp": "Beide Teams treffen: Ja",
             "quote": 1.93,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "quoteQuelle": "Markt-Quote (Gamdom, Vergleich verdict.football)",
             "status": "offen",
             "ergebnis": null
           },
@@ -162,24 +162,24 @@ const FALLBACK = {
             "anstoss": "2026-12-28T21:45:00+01:00",
             "markt": "Beide Teams treffen",
             "tipp": "Beide Teams treffen: Nein",
-            "quote": 1.59,
+            "quote": 1.64,
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Fakten: Marítimo ist 17. (9 Punkte aus 14 Spielen, nur 1 Punkt aus den letzten 6 Ligaspielen, 5:15 Tore), Braga 5. (24 Punkte) mit 13 Punkten aus den letzten 6 und 13 erzielten Toren; Modell-xG der letzten 6 Spiele: Braga 1,88, Marítimo 1,36. Quellen: Sportmetrics, Sky Sports, DeepPreviews. Marítimo traf zuletzt regelmäßig selbst (u. a. 1:1 bei Estrela mit xG 1,80). Fakten: Gil Vicente ist 6. (24 Punkte, 10 Punkte aus den letzten 6), Arouca 7. (23 Punkte, seit 5 Ligaspielen sieglos, 6 Punkte aus den letzten 6); in den letzten 5 direkten Duellen trafen beide Teams, Modell-xG je 1,36, Beide-Teams-treffen-Modellwert 59 %. Quellen: Sportmetrics, Sportytrader, Smoance. Dazu das Gegen-Signal in Porto: Nacional kommt auswärts nur auf xG 0,73 und traf in den letzten 3 Liga-Duellen mit Porto gar nicht – deshalb dort „Nein“. Quellen: DeepPreviews, Sportmetrics.",
+        "begruendung": "Beide Teams treffen in Funchal (Marítimo traf zuletzt regelmäßig selbst, u. a. mit xG 1,80 bei Estrela; Braga kassiert auswärts Tore) und in Ismailia (El Qanah und Petrojet mit schwachen Abwehrreihen, 13 bzw. 23 Gegentore; BTTS-Modellwerte 49–57 %). Dazu das Gegen-Signal in Porto: Nacional kommt auswärts nur auf xG 0,73 und blieb in den letzten 3 direkten Duellen mit Porto ohne Tor – deshalb dort „Nein“. Quellen: Sportmetrics, DeepPreviews, verdict.football.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 14,
+        "id": 24,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "halbzeit",
         "varianteName": "Halbzeit-Variante",
         "einsatz": 5,
-        "gesamtquote": 4.75,
+        "gesamtquote": 5.81,
         "status": "offen",
         "spiele": [
           {
@@ -194,29 +194,40 @@ const FALLBACK = {
             "ergebnis": null
           },
           {
+            "spiel": "FC Porto – CD Nacional",
+            "liga": "Primeira Liga",
+            "anstoss": "2026-12-28T21:45:00+01:00",
+            "markt": "Über Tore 1. Halbzeit",
+            "tipp": "Über 1,5 Tore in der 1. Halbzeit",
+            "quote": 1.85,
+            "quoteQuelle": "Markt-Quote (GTbets)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
             "spiel": "Gil Vicente – FC Arouca",
             "liga": "Primeira Liga",
             "anstoss": "2026-12-28T19:45:00+01:00",
-            "markt": "Halbzeit-Sieg",
-            "tipp": "Unentschieden zur Halbzeit",
-            "quote": 2.15,
-            "quoteQuelle": "Markt-Quote (Coral)",
+            "markt": "Über Tore 1. Halbzeit",
+            "tipp": "Über 0,5 Tore in der 1. Halbzeit",
+            "quote": 1.42,
+            "quoteQuelle": "Markt-Quote (GTbets)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Halbzeit-Märkte aus der Odds API (Einzelspiel-Abruf). Braga ist das klare Formteam gegen Marítimo (siehe Tor-Variante) und soll das auch früh zeigen. Gil Vicente gegen Arouca ist das engste Spiel des Abends (6. gegen 7., Modell 39 % zu 38 %) – ein Remis zur Pause passt zu Aroucas Remis-Serie (3 Unentschieden in den letzten 5). Quellen: Sportmetrics, Smoance, Odds API.",
+        "begruendung": "Halbzeit-Märkte aus der Odds API (Einzelspiel-Abruf, EU-/UK-Buchmacher): Braga soll seine Formstärke (13 Tore in den letzten 6 Spielen) gegen Marítimo auch früh zeigen. Porto startet zu Hause fast immer druckvoll (7 Heimsiege aus 7, 18:4 Tore) – Über 1,5 Tore schon zur Halbzeit wird mit 1,85 bezahlt. Gil Vicente gegen Arouca ist das engste Spiel des Abends, aber torlos zur Pause ist bei der Duell-Historie (beide Teams trafen in den letzten 5 direkten Duellen) nicht der Erwartungswert – Über 0,5 Tore zur Halbzeit als Baustein. Quellen: Odds API (GTbets), Sportmetrics.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 15,
+        "id": 25,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "doppelte-chance",
         "varianteName": "Doppelte-Chance-Variante",
         "einsatz": 5,
-        "gesamtquote": 3.79,
+        "gesamtquote": 5.73,
         "status": "offen",
         "spiele": [
           {
@@ -225,7 +236,7 @@ const FALLBACK = {
             "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Doppelte Chance",
             "tipp": "CS Marítimo oder Unentschieden",
-            "quote": 2.15,
+            "quote": 2.3,
             "quoteQuelle": "Markt-Quote (William Hill)",
             "status": "offen",
             "ergebnis": null
@@ -242,39 +253,50 @@ const FALLBACK = {
             "ergebnis": null
           },
           {
-            "spiel": "FC Porto – CD Nacional",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T21:45:00+01:00",
+            "spiel": "Olympic El Qanah – Petrojet",
+            "liga": "Ägypten Premier League",
+            "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Doppelte Chance",
-            "tipp": "FC Porto oder Unentschieden",
-            "quote": 1.02,
-            "quoteQuelle": "Markt-Quote (William Hill)",
+            "tipp": "Petrojet oder Unentschieden",
+            "quote": 1.44,
+            "quoteQuelle": "Markt-Quote (Bet365, Vergleich TipSavanna)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Bewusst gegen die Favoriten abgesichert: Gil Vicente hat in den letzten 8–10 direkten Duellen kein einziges Mal gegen Arouca gewonnen (3 Arouca-Siege, sonst Remis), und Marítimo zeigte beim 1:1 bei Estrela mit xG 1,80 zu 0,77 seine beste Auswärtsleistung seit Wochen. Porto oder Unentschieden ist der Anker (Porto noch ohne Liga-Niederlage). Ehrlich: Die Gesamtquote bleibt unter der Ziel-Quote. Quellen: Sportmetrics, Scoutpicks, DeepPreviews.",
+        "begruendung": "Bewusst gegen die Favoriten abgesichert: Marítimo zeigte beim 1:1 bei Estrela mit xG 1,80 zu 0,77 seine beste Leistung seit Wochen. Arouca ist Gil Vicentes Angstgegner – kein Gil-Vicente-Sieg in den letzten 10 Liga-Duellen (4 Arouca-Siege, 6 Unentschieden). Und Petrojet-oder-Unentschieden stützen mehrere Modelle mit 62–74 %, obwohl Petrojet Tabellen-18. ist: Gastgeber El Qanah ist selbst seit 5 Spielen sieglos, das Spiel ist laut Markt und Modellen völlig offen (wahrscheinlichstes Ergebnis 1:1). Quellen: Sportmetrics, Scoutpicks, verdict.football, TipSavanna.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 16,
+        "id": 26,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "sieg-tore",
         "varianteName": "Sieg-und-Tore-Variante",
         "einsatz": 5,
-        "gesamtquote": 4.71,
+        "gesamtquote": 5.45,
         "status": "offen",
         "spiele": [
+          {
+            "spiel": "Al Ahly – Al Ittihad Alexandria",
+            "liga": "Ägypten Premier League",
+            "anstoss": "2026-12-28T19:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg Al Ahly",
+            "quote": 1.42,
+            "quoteQuelle": "Markt-Quote (Bet365, Vergleich TipsKick)",
+            "status": "offen",
+            "ergebnis": null
+          },
           {
             "spiel": "FC Porto – CD Nacional",
             "liga": "Primeira Liga",
             "anstoss": "2026-12-28T21:45:00+01:00",
-            "markt": "Sieg",
-            "tipp": "Sieg FC Porto",
-            "quote": 1.11,
-            "quoteQuelle": "Markt-Quote (Ladbrokes)",
+            "markt": "Über Tore",
+            "tipp": "Über 3,5 Tore",
+            "quote": 2.02,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           },
@@ -283,46 +305,46 @@ const FALLBACK = {
             "liga": "Primeira Liga",
             "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Über Tore",
-            "tipp": "Über 3,5 Tore",
-            "quote": 3.1,
-            "quoteQuelle": "Markt-Quote (LiveScore Bet)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
-            "spiel": "Gil Vicente – FC Arouca",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:45:00+01:00",
-            "markt": "Über Tore",
-            "tipp": "Über 1,5 Tore",
-            "quote": 1.37,
-            "quoteQuelle": "Markt-Quote (Pinnacle)",
+            "tipp": "Über 2,5 Tore",
+            "quote": 1.9,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Fakten: Porto ist Tabellenführer (43 Punkte aus 15 Spielen, 14 Siege, 1 Unentschieden), zu Hause 7 Siege aus 7 Spielen bei 18:4 Toren, xG 1,97 zu 0,71; Nacional ist 11. (17 Punkte) mit Auswärts-xG von nur 0,73 und verlor 5 der letzten 6 direkten Duelle. Quellen: Sportmetrics, DeepPreviews, WmR. Dazu Tore in Funchal: Bragas letzte Spiele brachten 3:2, 4:2 und 3:2, Marítimo kassierte 15 Gegentore in 6 Spielen. Gil Vicente gegen Arouca brachte in den letzten Duellen im Schnitt 4,0 Tore. Quellen: Sportmetrics, Sky Sports, WmR.",
+        "begruendung": "Al Ahly als Sieg-Anker (Markt-Wahrscheinlichkeit 66 %, Modell-xG 1,93 zu 0,69 gegen den Liga-Vierten Al Ittihad), dazu Tore in den beiden torreichsten Spielen des Abends: Porto erwartet der Markt mit rund 3,5 Toren (Modell-xG Porto allein 1,97, zuletzt 4:3 bei Famalicão), und in Funchal trifft Bragas Form (13 Tore in 6 Spielen) auf Marítimos Abwehr (15 Gegentore in 6 Spielen). Quellen: Sportmetrics, DeepPreviews, verdict.football.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 17,
+        "id": 27,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "unter",
         "varianteName": "Unter-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.01,
+        "gesamtquote": 5.42,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
+            "spiel": "Olympic El Qanah – Petrojet",
+            "liga": "Ägypten Premier League",
             "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Unter Tore",
-            "tipp": "Unter 3,5 Tore",
-            "quote": 1.4,
-            "quoteQuelle": "Markt-Quote (William Hill)",
+            "tipp": "Unter 2,5 Tore",
+            "quote": 1.62,
+            "quoteQuelle": "Markt-Quote (Bet365, Vergleich TipSavanna)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Al Ahly – Al Ittihad Alexandria",
+            "liga": "Ägypten Premier League",
+            "anstoss": "2026-12-28T19:00:00+01:00",
+            "markt": "Unter Tore",
+            "tipp": "Unter 2,5 Tore",
+            "quote": 1.86,
+            "quoteQuelle": "Markt-Quote (1Win, Vergleich verdict.football)",
             "status": "offen",
             "ergebnis": null
           },
@@ -332,56 +354,45 @@ const FALLBACK = {
             "anstoss": "2026-12-28T19:45:00+01:00",
             "markt": "Unter Tore",
             "tipp": "Unter 2,5 Tore",
-            "quote": 1.77,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
-            "spiel": "FC Porto – CD Nacional",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T21:45:00+01:00",
-            "markt": "Unter Tore",
-            "tipp": "Unter 3,5 Tore",
-            "quote": 2.02,
+            "quote": 1.8,
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Gegen-Signal zu den Tor-Scheinen, ehrlich als solches benannt: Gil Vicente (15:14 Tore) und Arouca (17:13) spielen die torärmsten Spiele der drei Partien, und Portos Heimspiele endeten zuletzt oft kontrolliert (u. a. 2:0 gegen Sporting, 3:2 gegen Estrela) – Unter 3,5 in Porto heißt: höchstens 3 Tore trotz Favoritenrolle. Quellen: Sportmetrics, WmR.",
+        "begruendung": "Die drei torärmsten Profile des Abends: El Qanah–Petrojet ist das klarste Unter-Spiel (Modell-Tore gesamt 2,34, Markt zahlt für Unter 2,5 nur 1,56–1,62, wahrscheinlichstes Ergebnis 1:1, beide Teams sieglos und offensiv schwach). Al Ittihad kommt auswärts nur auf Modell-xG 0,69, und Al Ahly kontrolliert seine Heimspiele (zuletzt 1:0, 2:0, 2:2) – auch ein Wettportal-Tipp des Tages war Unter 2,5 in Kairo. Gil Vicente (15:14 Tore) und Arouca (17:13) spielen die torärmste Partie in Portugal. Quellen: verdict.football, FCwager, Sportmetrics.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 18,
+        "id": 28,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "remis-schutz",
         "varianteName": "Remis-Schutz-Variante",
         "einsatz": 5,
-        "gesamtquote": 3.32,
+        "gesamtquote": 5.59,
         "status": "offen",
         "spiele": [
-          {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:00:00+01:00",
-            "markt": "Sieg (bei Remis Geld zurück)",
-            "tipp": "Sieg SC Braga",
-            "quote": 1.25,
-            "quoteQuelle": "Markt-Quote (Ladbrokes)",
-            "status": "offen",
-            "ergebnis": null
-          },
           {
             "spiel": "Gil Vicente – FC Arouca",
             "liga": "Primeira Liga",
             "anstoss": "2026-12-28T19:45:00+01:00",
             "markt": "Sieg (bei Remis Geld zurück)",
             "tipp": "Sieg FC Arouca",
-            "quote": 2.6,
-            "quoteQuelle": "Markt-Quote (William Hill)",
+            "quote": 2.55,
+            "quoteQuelle": "Markt-Quote (LiveScore Bet)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Olympic El Qanah – Petrojet",
+            "liga": "Ägypten Premier League",
+            "anstoss": "2026-12-28T19:00:00+01:00",
+            "markt": "Sieg (bei Remis Geld zurück)",
+            "tipp": "Sieg Petrojet",
+            "quote": 2.15,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           },
@@ -397,28 +408,28 @@ const FALLBACK = {
             "ergebnis": null
           }
         ],
-        "begruendung": "Alle drei Spiele per „Sieg (bei Remis Geld zurück)“ abgesichert: Bei Unentschieden zählt das Spiel mit Quote 1,00 statt zu verlieren. Braga und Porto sind die Favoriten (siehe Favoriten-Mix), Arouca ist der Schutz-Wert: Gil Vicente hat noch nie in den letzten 10 Liga-Duellen gegen Arouca gewonnen. Ehrlich: Durch die Absicherung bleibt die Gesamtquote deutlich unter der Ziel-Quote. Quellen: Sportmetrics, Scoutpicks, Odds API.",
+        "begruendung": "Alle drei Spiele per „Sieg (bei Remis Geld zurück)“ abgesichert – bei Unentschieden zählt das Spiel mit Quote 1,00 statt zu verlieren: Arouca wegen der direkten Bilanz (Gil Vicente ohne Sieg in 10 Liga-Duellen), Porto als Anker (in der Liga noch ungeschlagen). Für Petrojet führt keiner der geprüften Wettvergleiche einen Draw-No-Bet-Preis – die Quote 2,15 ist eine Markt-Schätzung (eigene Berechnung), abgeleitet aus den echten 1X2-Marktpreisen desselben Spiels (Pinnacle/Betano 2,56/3,05/3,14 ergibt eine faire DNB-Quote von 2,23, abzüglich üblicher Marge). Quellen: Odds API, TipsKick, TipSavanna.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 19,
+        "id": 29,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "risiko",
         "varianteName": "Risiko-Variante",
         "einsatz": 5,
-        "gesamtquote": 4.46,
+        "gesamtquote": 5.04,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "Gil Vicente – FC Arouca",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:45:00+01:00",
-            "markt": "Sieg",
-            "tipp": "Sieg FC Arouca",
-            "quote": 4.02,
-            "quoteQuelle": "Markt-Quote (Pinnacle)",
+            "spiel": "Al Ahly – Al Ittihad Alexandria",
+            "liga": "Ägypten Premier League",
+            "anstoss": "2026-12-28T19:00:00+01:00",
+            "markt": "Unentschieden",
+            "tipp": "Unentschieden",
+            "quote": 4.5,
+            "quoteQuelle": "Markt-Quote (Betfair, Vergleich TipsKick)",
             "status": "offen",
             "ergebnis": null
           },
@@ -428,34 +439,34 @@ const FALLBACK = {
             "anstoss": "2026-12-28T21:45:00+01:00",
             "markt": "Sieg",
             "tipp": "Sieg FC Porto",
-            "quote": 1.11,
-            "quoteQuelle": "Markt-Quote (Ladbrokes)",
+            "quote": 1.12,
+            "quoteQuelle": "Markt-Quote (Coral)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Bewusst mutig: Arouca ist seit 5 Ligaspielen sieglos, hat aber die direkte Bilanz klar auf seiner Seite – Gil Vicente gewann keines der letzten 10 Liga-Duelle (4 Arouca-Siege, 6 Unentschieden), das letzte Duell endete 1:3 in Barcelos. Porto-Sieg als Anker dazu. Quellen: Scoutpicks, Sportmetrics.",
+        "begruendung": "Bewusst mutig: Al Ittihad ist als 4. der ägyptischen Liga kein Kanonenfutter, Al Ahly spielte in 12 Ligaspielen dreimal Unentschieden (zuletzt 2:2 gegen Ceramica Cleopatra am 24.12.) und hat nur eines seiner letzten Heimspiele mit mehr als einem Tor Vorsprung gewonnen – der Markt zahlt für das Remis bis 4,50 (Betfair). Porto-Sieg als Anker dazu (7 Heimsiege aus 7, 18:4 Tore). Quellen: TipsKick, calcioxg, Odds API.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 20,
+        "id": 30,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "mix",
         "varianteName": "Bunter Mix",
         "einsatz": 5,
-        "gesamtquote": 4.42,
+        "gesamtquote": 5.08,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:00:00+01:00",
-            "markt": "Über Tore",
-            "tipp": "Über 2,5 Tore",
-            "quote": 1.86,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "spiel": "Club Tijuana – Puebla FC",
+            "liga": "Vereins-Freundschaftsspiel",
+            "anstoss": "2026-12-28T22:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg Club Tijuana",
+            "quote": 1.6,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           },
@@ -463,26 +474,26 @@ const FALLBACK = {
             "spiel": "Gil Vicente – FC Arouca",
             "liga": "Primeira Liga",
             "anstoss": "2026-12-28T19:45:00+01:00",
-            "markt": "Sieg",
-            "tipp": "Sieg Gil Vicente",
-            "quote": 2.14,
-            "quoteQuelle": "Markt-Quote (Betfair)",
+            "markt": "Beide Teams treffen",
+            "tipp": "Beide Teams treffen: Ja",
+            "quote": 1.9,
+            "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
           },
           {
-            "spiel": "FC Porto – CD Nacional",
+            "spiel": "CS Marítimo – SC Braga",
             "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T21:45:00+01:00",
+            "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Sieg",
-            "tipp": "Sieg FC Porto",
-            "quote": 1.11,
-            "quoteQuelle": "Markt-Quote (Ladbrokes)",
+            "tipp": "Sieg SC Braga",
+            "quote": 1.67,
+            "quoteQuelle": "Markt-Quote (Smarkets)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Der Mix aus den stärksten Signalen: Tore in Funchal (Braga-Form 13 Tore in 6 Spielen, Marítimo 15 Gegentore in 6), Gil Vicente als Formteam zu Hause (10 Punkte aus den letzten 6, Arouca sieglos seit 5) und Porto als Anker (7 Heimsiege aus 7). Quellen: Sportmetrics, DeepPreviews.",
+        "begruendung": "Der Mix aus den stärksten Signalen des Tages: Bragas Form (13 Tore in den letzten 6 Spielen, Sieg beim Tabellen-17. in Funchal), Beide Teams treffen im ausgeglichensten Portugal-Spiel (beide trafen in den letzten 5 direkten Duellen, BTTS-Modellwert 59 %) und Club Tijuana als Favorit des späten Freundschaftsspiels – dessen Sieg-Quote ist eine Markt-Schätzung (eigene Berechnung) aus den Modell-Wahrscheinlichkeiten von 6 Prognose-Portalen (Tijuana-Sieg 42–66 %), weil nachweislich kein Buchmacher dieses Freundschaftsspiel führt. Ehrlich: Bei Freundschaftsspielen sind Aufstellungen und Rotation unbekannt. Quellen: Sportmetrics, Sportytrader, Modell-Portale (u. a. getressq, scoreprob, soccersfinest).",
         "auszahlung": null,
         "gewinn": null
       }
@@ -814,7 +825,7 @@ const FALLBACK = {
       "variante": "risiko",
       "varianteName": "Risiko-Variante",
       "einsatz": 10,
-      "gesamtquote": 5.0,
+      "gesamtquote": 5,
       "status": "gewonnen",
       "spiele": [
         {
@@ -823,7 +834,7 @@ const FALLBACK = {
           "anstoss": "2026-12-27T20:00:00+01:00",
           "markt": "Unentschieden",
           "tipp": "Unentschieden",
-          "quote": 5.0,
+          "quote": 5,
           "quoteQuelle": "Markt-Quote (Unibet)",
           "status": "gewonnen",
           "ergebnis": "1:1"
