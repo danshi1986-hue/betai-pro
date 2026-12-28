@@ -20,7 +20,7 @@
   "heute": {
     "datum": "2026-12-28",
     "testtag": 2,
-    "hinweis": "Testtag 2 (Montag) – um 15:56 Uhr NEU GEBAUT nach Chanties Quoten-Regel vom 28.12.2026: Alle Quoten noch einmal über alle auffindbaren Quellen geprüft, Spiele ohne Quote werden nicht mehr aussortiert. Spielpool heute (kompletter Scan über Flashscore-Tagesfeed, ESPN, Odds API und football-data.org): 111 Spiele am 28.12. – davon waren um 15:51 Uhr 26 schon beendet oder liefen, 85 standen noch aus, aber 60 davon mit Anstoß um 16:00 Uhr (vor der Veröffentlichung schon angepfiffen, nicht bespielbar). Ab 16:30 Uhr blieben 25 Spiele in 11 Ligen. Ergebnis des Quoten-Checks: Die Odds API führt heute nur die 3 Primeira-Liga-Spiele. Die beiden ägyptischen Abendspiele (Al Ahly – Al Ittihad Alexandria und Olympic El Qanah – Petrojet, je 19:00 Uhr) fehlen dort komplett, haben aber echte Quoten auf Wettvergleichs-Portalen (TipsKick, verdict.football, TipSavanna – Buchmacher-Preise u. a. von Bet365, Pinnacle, Betano, Betfair) und sind jetzt dabei. Für das Freundschaftsspiel Club Tijuana – Puebla FC (22:00 Uhr) führt nachweislich KEIN Buchmacher Quoten (mehrere Portale: „keine Quoten“) – dort gilt die neue Schätz-Regel: Markt-Schätzung (eigene Berechnung) aus den Modell-Wahrscheinlichkeiten mehrerer Prognose-Portale; insgesamt 3 Schätz-Quoten in 3 Scheinen, jeweils gekennzeichnet. Eine weitere Schätzung (Petrojet, Remis-Schutz) wurde aus den echten 1X2-Marktpreisen desselben Spiels abgeleitet. Für die übrigen Kleinstligen (u. a. Israel Liga Alef, Mali, Gambia, Sudan, Katar-Pokal, Elfenbeinküste, englische Amateurligen ab der 6. Liga) waren weder Quoten noch belastbare Fakten (Tabellen/Form) auffindbar – sie bleiben ehrlich außen vor, weil eine Schätzung ohne Faktenbasis erfunden wäre. Genutzt werden 6 Spiele aus 3 Wettbewerben, alle 10 Varianten sind bespielt, kein Schein hat mehr als 3 Spiele. Einsatz ab heute: 5,00 € je Schein. Keine Aussortierung heute: Die erste Wochen-Auswertung ist erst am Montag, 04.01.2027. Auswahl nach Fakten (Tabelle, Form, xG/Modell-xG, direkte Duelle) – steht in der Begründung je Schein.",
+    "hinweis": "Testtag 2 (Montag) – um 15:56 Uhr NEU GEBAUT nach Chanties Quoten-Regel vom 28.12.2026: Alle Quoten noch einmal über alle auffindbaren Quellen geprüft, Spiele ohne Quote werden nicht mehr aussortiert. Spielpool heute (kompletter Scan über Flashscore-Tagesfeed, ESPN, Odds API und football-data.org): 111 Spiele am 28.12. – davon waren um 15:51 Uhr 26 schon beendet oder liefen, 85 standen noch aus, aber 60 davon mit Anstoß um 16:00 Uhr (vor der Veröffentlichung schon angepfiffen, nicht bespielbar). Ab 16:30 Uhr blieben 25 Spiele in 11 Ligen. Ergebnis des Quoten-Checks: Die Odds API führt heute nur die 3 Primeira-Liga-Spiele. Die beiden ägyptischen Abendspiele (Al Ahly – Al Ittihad Alexandria und Olympic El Qanah – Petrojet, je 19:00 Uhr) fehlen dort komplett, haben aber echte Quoten auf Wettvergleichs-Portalen (TipsKick, verdict.football, TipSavanna – Buchmacher-Preise u. a. von Bet365, Pinnacle, Betano, Betfair) und sind jetzt dabei. Für das Freundschaftsspiel Club Tijuana – Puebla FC (22:00 Uhr) führt nachweislich KEIN Buchmacher Quoten (mehrere Portale: „keine Quoten“) – dort gilt die neue Schätz-Regel: Markt-Schätzung (eigene Berechnung) aus den Modell-Wahrscheinlichkeiten mehrerer Prognose-Portale (2 Schätz-Quoten: Tijuana Über 2,5 Tore und Tijuana-Sieg). Dazu eine dritte Schätzung im Remis-Schutz-Schein: Die Petrojet-Quote (Sieg bei Remis Geld zurück) wurde aus den echten 1X2-Marktpreisen desselben Spiels abgeleitet. Insgesamt also 3 Schätz-Quoten in 3 Scheinen, jeweils gekennzeichnet. Für die übrigen Kleinstligen (u. a. Israel Liga Alef, Mali, Gambia, Sudan, Katar-Pokal, Elfenbeinküste, englische Amateurligen ab der 6. Liga) waren weder Quoten noch belastbare Fakten (Tabellen/Form) auffindbar – sie bleiben ehrlich außen vor, weil eine Schätzung ohne Faktenbasis erfunden wäre. Genutzt werden 6 Spiele aus 3 Wettbewerben, alle 10 Varianten sind bespielt, kein Schein hat mehr als 3 Spiele. Einsatz ab heute: 5,00 € je Schein. Keine Aussortierung heute: Die erste Wochen-Auswertung ist erst am Montag, 04.01.2027. Auswahl nach Fakten (Tabelle, Form, xG/Modell-xG, direkte Duelle) – steht in der Begründung je Schein. Nachprüfung um 16:05 Uhr auf Chanties Anweisung: Alle 10 Scheine einzeln nachgeprüft (Anstoßzeiten noch alle in der Zukunft, Gesamtquoten als Produkte nachgerechnet, Regeln 2–5 Spiele/Einsatz 5,00 €/Quellenangaben, Quoten-Stichproben gegen Vergleichsportale) – außer dieser Klarstellung zur Schätz-Zählung war keine Änderung nötig.",
     "scheine": [
       {
         "id": 21,
@@ -819,7 +819,7 @@
       "variante": "risiko",
       "varianteName": "Risiko-Variante",
       "einsatz": 10,
-      "gesamtquote": 5.0,
+      "gesamtquote": 5,
       "status": "gewonnen",
       "spiele": [
         {
@@ -828,7 +828,7 @@
           "anstoss": "2026-12-27T20:00:00+01:00",
           "markt": "Unentschieden",
           "tipp": "Unentschieden",
-          "quote": 5.0,
+          "quote": 5,
           "quoteQuelle": "Markt-Quote (Unibet)",
           "status": "gewonnen",
           "ergebnis": "1:1"
