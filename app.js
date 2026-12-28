@@ -26,26 +26,26 @@ const FALLBACK = {
   "heute": {
     "datum": "2026-12-28",
     "testtag": 2,
-    "hinweis": "Testtag 2 (Montag) – um 15:56 Uhr NEU GEBAUT nach Chanties Quoten-Regel vom 28.12.2026: Alle Quoten noch einmal über alle auffindbaren Quellen geprüft, Spiele ohne Quote werden nicht mehr aussortiert. Spielpool heute (kompletter Scan über Flashscore-Tagesfeed, ESPN, Odds API und football-data.org): 111 Spiele am 28.12. – davon waren um 15:51 Uhr 26 schon beendet oder liefen, 85 standen noch aus, aber 60 davon mit Anstoß um 16:00 Uhr (vor der Veröffentlichung schon angepfiffen, nicht bespielbar). Ab 16:30 Uhr blieben 25 Spiele in 11 Ligen. Ergebnis des Quoten-Checks: Die Odds API führt heute nur die 3 Primeira-Liga-Spiele. Die beiden ägyptischen Abendspiele (Al Ahly – Al Ittihad Alexandria und Olympic El Qanah – Petrojet, je 19:00 Uhr) fehlen dort komplett, haben aber echte Quoten auf Wettvergleichs-Portalen (TipsKick, verdict.football, TipSavanna – Buchmacher-Preise u. a. von Bet365, Pinnacle, Betano, Betfair) und sind jetzt dabei. Für das Freundschaftsspiel Club Tijuana – Puebla FC (22:00 Uhr) führt nachweislich KEIN Buchmacher Quoten (mehrere Portale: „keine Quoten“) – dort gilt die neue Schätz-Regel: Markt-Schätzung (eigene Berechnung) aus den Modell-Wahrscheinlichkeiten mehrerer Prognose-Portale (2 Schätz-Quoten: Tijuana Über 2,5 Tore und Tijuana-Sieg). Dazu eine dritte Schätzung im Remis-Schutz-Schein: Die Petrojet-Quote (Sieg bei Remis Geld zurück) wurde aus den echten 1X2-Marktpreisen desselben Spiels abgeleitet. Insgesamt also 3 Schätz-Quoten in 3 Scheinen, jeweils gekennzeichnet. Für die übrigen Kleinstligen (u. a. Israel Liga Alef, Mali, Gambia, Sudan, Katar-Pokal, Elfenbeinküste, englische Amateurligen ab der 6. Liga) waren weder Quoten noch belastbare Fakten (Tabellen/Form) auffindbar – sie bleiben ehrlich außen vor, weil eine Schätzung ohne Faktenbasis erfunden wäre. Genutzt werden 6 Spiele aus 3 Wettbewerben, alle 10 Varianten sind bespielt, kein Schein hat mehr als 3 Spiele. Einsatz ab heute: 5,00 € je Schein. Keine Aussortierung heute: Die erste Wochen-Auswertung ist erst am Montag, 04.01.2027. Auswahl nach Fakten (Tabelle, Form, xG/Modell-xG, direkte Duelle) – steht in der Begründung je Schein. Nachprüfung um 16:05 Uhr auf Chanties Anweisung: Alle 10 Scheine einzeln nachgeprüft (Anstoßzeiten noch alle in der Zukunft, Gesamtquoten als Produkte nachgerechnet, Regeln 2–5 Spiele/Einsatz 5,00 €/Quellenangaben, Quoten-Stichproben gegen Vergleichsportale) – außer dieser Klarstellung zur Schätz-Zählung war keine Änderung nötig.",
+    "hinweis": "Testtag 2 (Montag) – um 16:20 Uhr ERNEUT NEU GEBAUT nach Chanties Streuungs-Regel vom 28.12.2026 (16:10 Uhr): verschiedene Varianten UND verschiedene Spiele, nicht auf wenige Spiele konzentrieren. Kompletter Neu-Scan (Flashscore-Tagesfeed und ESPN): 120 Spiele am 28.12. weltweit, davon 25 mit Anstoß nach 16:10 Uhr in 12 Wettbewerben. Genutzt werden jetzt 17 verschiedene Spiele aus 7 Wettbewerben (Primeira Liga 3, Ägypten Premier League 2, Première Division Mali 3, GFA League Gambia 4, Liga Alef North 1, Liga Alef South 2, dazu 2 mexikanische Vereins-Freundschaftsspiele) – kein Spiel kommt in mehr als 2 der 10 Scheine vor, kein Schein hat mehr als 4 Spiele. Ehrlich zu den Ausnahmen: Die fünf 16:30-Spiele (Elfenbeinküste Ligue 1 ×2, Katar QSL Cup ×2, Liga Alef South ×1) waren vor der Veröffentlichung bereits angepfiffen bzw. nicht mehr rechtzeitig vor Anstoß veröffentlichbar und bleiben deshalb außen vor – nicht wegen fehlender Fakten, die Tabellen lagen vor. Das Sudan-Spiel Al Taqadom – Al Merreikh Port Sudan (angeblich 17:00 Uhr) wurde nicht bespielt, weil die Anstoßzeit widersprüchlich gemeldet war (14:00 Uhr UTC bei zwei Portalen gegen 16:00 Uhr UTC bei Flashscore) – ein möglicherweise schon laufendes Spiel wird nicht gesetzt. Die englische Baller League (2 Spiele) ist kein normaler Ligafußball und bleibt wie bisher außen vor. Quoten: 10 der 31 Einzelquoten sind echte Markt-Quoten (Primeira Liga und Ägypten, u. a. Bet365, GTbets, Matchbook, Smarkets). Die übrigen 21 Quoten sind Markt-Schätzungen (eigene Berechnung) aus Tabellen, Form und Modell-Wahrscheinlichkeiten der Prognose-Portale, weil für Mali, Gambia, die Liga Alef und die Freundschaftsspiele keine Buchmacher-Quoten auffindbar sind – jede Schätzung ist am Spiel gekennzeichnet und in der Begründung je Schein erklärt. Die Anstoßzeiten aller 17 genutzten Spiele wurden vor der Veröffentlichung erneut geprüft und lagen alle noch in der Zukunft (17:00 bis 22:00 Uhr). Einsatz 5,00 € je Schein. Keine Aussortierung heute: Die erste Wochen-Auswertung ist erst am Montag, 04.01.2027.",
     "scheine": [
       {
-        "id": 21,
+        "id": 31,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "tor",
         "varianteName": "Tor-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.13,
+        "gesamtquote": 5.26,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:00:00+01:00",
+            "spiel": "Maccabi Ironi Ashdod – Hapoel Azor",
+            "liga": "Liga Alef South (Israel)",
+            "anstoss": "2026-12-28T19:45:00+01:00",
             "markt": "Über Tore",
             "tipp": "Über 2,5 Tore",
-            "quote": 1.9,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "quote": 1.95,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           },
@@ -72,28 +72,50 @@ const FALLBACK = {
             "ergebnis": null
           }
         ],
-        "begruendung": "Tor-Signale in allen drei Spielen aus drei Wettbewerben: Braga erzielte 13 Tore in den letzten 6 Spielen gegen Marítimos löchrige Abwehr (15 Gegentore in 6 Spielen, Modell-xG gesamt rund 3,2). Al Ahly kommt mit Modell-xG 1,93 (verdict.football), Al Ittihad traf in der Liga regelmäßig, der Markt sieht Über 2,5 Tore bei 48–58 %. In Tijuana erwarten die Modelle im Schnitt rund 3,2 Tore (Über-2,5-Modellwerte 53–72 %) – diese Quote ist eine Markt-Schätzung (eigene Berechnung), weil kein Buchmacher das Freundschaftsspiel führt. Quellen: Sportmetrics, verdict.football, TipsKick, Modell-Portale.",
+        "begruendung": "Tor-Signale aus drei Wettbewerben: Maccabi Ironi Ashdod war in der Vorsaison mit 37:35 Toren in 21 Spielen die torreichste Mannschaft der Liga Alef South, Hapoel Azor steht laufend bei 23:18 Toren – Über 2,5 als Markt-Schätzung. Al Ahly kommt mit Modell-xG 1,93, der Markt sieht Über 2,5 Tore bei 1,90 (Bet365). In Tijuana erwarten die Prognose-Modelle rund 3,2 Tore – Markt-Schätzung, weil kein Buchmacher das Freundschaftsspiel führt. Quellen: Flashscore, verdict.football, TipsKick, Liga-Alef-Tabellen (xgoalspro, golmetro).",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 22,
+        "id": 32,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "favoriten",
         "varianteName": "Favoriten-Mix",
         "einsatz": 5,
-        "gesamtquote": 5.22,
+        "gesamtquote": 5.87,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:00:00+01:00",
+            "spiel": "Djoliba AC – AS Bakaridjan",
+            "liga": "Première Division (Mali)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
             "markt": "Sieg",
-            "tipp": "Sieg SC Braga",
-            "quote": 1.67,
-            "quoteQuelle": "Markt-Quote (Smarkets)",
+            "tipp": "Sieg Djoliba AC",
+            "quote": 1.5,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Stade Malien – AS Kayes",
+            "liga": "Première Division (Mali)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg Stade Malien",
+            "quote": 1.45,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Bombada FC – Hawks FC",
+            "liga": "GFA League (Gambia)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg Bombada FC",
+            "quote": 1.9,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           },
@@ -107,73 +129,62 @@ const FALLBACK = {
             "quoteQuelle": "Markt-Quote (Bet365, Vergleich TipsKick)",
             "status": "offen",
             "ergebnis": null
-          },
-          {
-            "spiel": "Gil Vicente – FC Arouca",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:45:00+01:00",
-            "markt": "Sieg",
-            "tipp": "Sieg Gil Vicente",
-            "quote": 2.2,
-            "quoteQuelle": "Markt-Quote (Smarkets)",
-            "status": "offen",
-            "ergebnis": null
           }
         ],
-        "begruendung": "Die drei klarsten Sieg-Favoriten des Abends nach Tabelle und Form: Braga (5. gegen den 17., 13 Punkte aus den letzten 6 Spielen), Al Ahly (2. mit 27 Punkten, Modell-xG 1,93 zu 0,69, Markt-Wahrscheinlichkeit 66 %) und Gil Vicente (6., Formteam zu Hause gegen das seit 5 Ligaspielen sieglose Arouca). Porto (Sieg-Quote nur 1,12) wurde bewusst weggelassen – der Baustein trägt kaum etwas zur Gesamtquote bei. Quellen: Sportmetrics, DeepPreviews, verdict.football, TipsKick.",
+        "begruendung": "Vier Favoriten aus vier Wettbewerben: Djoliba (2. in Mali, 17 Punkte, zu Hause 4-1-0 mit 9:2 Toren, Prognose-Modell 63 % Heimsieg) gegen Bakaridjan (9., 9 Punkte). Stade Malien ist Tabellenführer und ungeschlagen (5-3-0, 13:4 Tore) gegen AS Kayes aus der unteren Tabellenhälfte. Bombada war Vorsaison-Vierter in Gambia (44 Punkte) gegen die Hawks (13., 33 Punkte), ein Modell-Portal sieht Bombada bei 1,91. Al Ahly ist klarer Markt-Favorit (Bet365 1,42). Drei der vier Quoten sind Markt-Schätzungen (eigene Berechnung), weil für Mali und Gambia keine Buchmacher-Quoten auffindbar sind. Quellen: Flashscore, scoreprob, Winning Arena, Global Sports Archive, TipsKick.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 23,
+        "id": 33,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "btts",
         "varianteName": "Beide-treffen-Variante",
         "einsatz": 5,
-        "gesamtquote": 6.08,
+        "gesamtquote": 5.83,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:00:00+01:00",
+            "spiel": "Maccabi Ironi Ashdod – Hapoel Azor",
+            "liga": "Liga Alef South (Israel)",
+            "anstoss": "2026-12-28T19:45:00+01:00",
             "markt": "Beide Teams treffen",
             "tipp": "Beide Teams treffen: Ja",
-            "quote": 1.92,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "quote": 1.85,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           },
           {
-            "spiel": "Olympic El Qanah – Petrojet",
-            "liga": "Ägypten Premier League",
-            "anstoss": "2026-12-28T19:00:00+01:00",
-            "markt": "Beide Teams treffen",
-            "tipp": "Beide Teams treffen: Ja",
-            "quote": 1.93,
-            "quoteQuelle": "Markt-Quote (Gamdom, Vergleich verdict.football)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
-            "spiel": "FC Porto – CD Nacional",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T21:45:00+01:00",
+            "spiel": "Stade Malien – AS Kayes",
+            "liga": "Première Division (Mali)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
             "markt": "Beide Teams treffen",
             "tipp": "Beide Teams treffen: Nein",
-            "quote": 1.64,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "quote": 1.8,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "CS Bamako – Afrique Football Élite",
+            "liga": "Première Division (Mali)",
+            "anstoss": "2026-12-28T19:30:00+01:00",
+            "markt": "Beide Teams treffen",
+            "tipp": "Beide Teams treffen: Nein",
+            "quote": 1.75,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Beide Teams treffen in Funchal (Marítimo traf zuletzt regelmäßig selbst, u. a. mit xG 1,80 bei Estrela; Braga kassiert auswärts Tore) und in Ismailia (El Qanah und Petrojet mit schwachen Abwehrreihen, 13 bzw. 23 Gegentore; BTTS-Modellwerte 49–57 %). Dazu das Gegen-Signal in Porto: Nacional kommt auswärts nur auf xG 0,73 und blieb in den letzten 3 direkten Duellen mit Porto ohne Tor – deshalb dort „Nein“. Quellen: Sportmetrics, DeepPreviews, verdict.football.",
+        "begruendung": "Ashdod traf in der Vorsaison selbst fast immer und kassierte fast immer (37:35 Tore in 21 Spielen) – Beide Teams treffen: Ja. Stade Malien kassierte in 8 Spielen nur 4 Gegentore und AS Kayes ist offensiv schwach – Nein. CS Bamako erzielte nur 5 Tore in 7 Spielen, Foot Élite steht bei 9:9 Toren – auch hier Nein. Alle drei Quoten sind Markt-Schätzungen (eigene Berechnung), für diese Ligen sind keine Buchmacher-Quoten auffindbar. Quellen: Flashscore, Tabellen Mali und Liga Alef (Winning Arena, golmetro, live4sport).",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 24,
+        "id": 34,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "halbzeit",
@@ -216,39 +227,28 @@ const FALLBACK = {
             "ergebnis": null
           }
         ],
-        "begruendung": "Halbzeit-Märkte aus der Odds API (Einzelspiel-Abruf, EU-/UK-Buchmacher): Braga soll seine Formstärke (13 Tore in den letzten 6 Spielen) gegen Marítimo auch früh zeigen. Porto startet zu Hause fast immer druckvoll (7 Heimsiege aus 7, 18:4 Tore) – Über 1,5 Tore schon zur Halbzeit wird mit 1,85 bezahlt. Gil Vicente gegen Arouca ist das engste Spiel des Abends, aber torlos zur Pause ist bei der Duell-Historie (beide Teams trafen in den letzten 5 direkten Duellen) nicht der Erwartungswert – Über 0,5 Tore zur Halbzeit als Baustein. Quellen: Odds API (GTbets), Sportmetrics.",
+        "begruendung": "Halbzeit-Märkte aus der Primeira Liga mit echten Quoten (GTbets über die Odds API): Braga führt gegen Marítimo regelmäßig schon zur Pause, Porto startet gegen Nacional druckvoll (über 1,5 Tore in der 1. Halbzeit), und bei Gil Vicente – Arouca fällt fast immer ein früher Treffer (über 0,5 Tore in der 1. Halbzeit). Quellen: Odds API (GTbets), Flashscore.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 25,
+        "id": 35,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "doppelte-chance",
         "varianteName": "Doppelte-Chance-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.73,
+        "gesamtquote": 4.77,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:00:00+01:00",
+            "spiel": "CS Bamako – Afrique Football Élite",
+            "liga": "Première Division (Mali)",
+            "anstoss": "2026-12-28T19:30:00+01:00",
             "markt": "Doppelte Chance",
-            "tipp": "CS Marítimo oder Unentschieden",
-            "quote": 2.3,
-            "quoteQuelle": "Markt-Quote (William Hill)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
-            "spiel": "Gil Vicente – FC Arouca",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:45:00+01:00",
-            "markt": "Doppelte Chance",
-            "tipp": "FC Arouca oder Unentschieden",
-            "quote": 1.73,
-            "quoteQuelle": "Markt-Quote (William Hill)",
+            "tipp": "Afrique Football Élite oder Unentschieden",
+            "quote": 1.55,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           },
@@ -262,30 +262,52 @@ const FALLBACK = {
             "quoteQuelle": "Markt-Quote (Bet365, Vergleich TipSavanna)",
             "status": "offen",
             "ergebnis": null
+          },
+          {
+            "spiel": "Ironi Nesher – Hapoel Beit Shean",
+            "liga": "Liga Alef North (Israel)",
+            "anstoss": "2026-12-28T19:35:00+01:00",
+            "markt": "Doppelte Chance",
+            "tipp": "Ironi Nesher oder Unentschieden",
+            "quote": 1.38,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Hart Academy – Dutch Lions",
+            "liga": "GFA League (Gambia)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
+            "markt": "Doppelte Chance",
+            "tipp": "Dutch Lions oder Unentschieden",
+            "quote": 1.55,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
           }
         ],
-        "begruendung": "Bewusst gegen die Favoriten abgesichert: Marítimo zeigte beim 1:1 bei Estrela mit xG 1,80 zu 0,77 seine beste Leistung seit Wochen. Arouca ist Gil Vicentes Angstgegner – kein Gil-Vicente-Sieg in den letzten 10 Liga-Duellen (4 Arouca-Siege, 6 Unentschieden). Und Petrojet-oder-Unentschieden stützen mehrere Modelle mit 62–74 %, obwohl Petrojet Tabellen-18. ist: Gastgeber El Qanah ist selbst seit 5 Spielen sieglos, das Spiel ist laut Markt und Modellen völlig offen (wahrscheinlichstes Ergebnis 1:1). Quellen: Sportmetrics, Scoutpicks, verdict.football, TipSavanna.",
+        "begruendung": "Vier doppelte Chancen aus vier Wettbewerben: Foot Élite (8., 9 Punkte, Form W D L D D) ist beim Zwölften CS Bamako (6 Punkte, nur 1 Sieg) mindestens gleichauf. Petrojet ist in Ägypten auswärts stabil (echte Markt-Quote, Bet365 1,44). Ironi Nesher ist in der laufenden Liga-Alef-North-Saison Vierter (9-2-3, 40:17 Tore) und heimstark. Die Dutch Lions starteten in Gambia mit einem 3:0-Sieg, Hart Academy war Vorsaison nur Achter. Drei der vier Quoten sind Markt-Schätzungen (eigene Berechnung). Die Gesamtquote bleibt ehrlich unter 5,00, weil doppelte Chancen in den Kleinstligen niedrig quotiert sind. Quellen: Flashscore, nerdytips, Global Sports Archive, TipSavanna.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 26,
+        "id": 36,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "sieg-tore",
         "varianteName": "Sieg-und-Tore-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.45,
+        "gesamtquote": 5.4,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "Al Ahly – Al Ittihad Alexandria",
-            "liga": "Ägypten Premier League",
+            "spiel": "CS Marítimo – SC Braga",
+            "liga": "Primeira Liga",
             "anstoss": "2026-12-28T19:00:00+01:00",
             "markt": "Sieg",
-            "tipp": "Sieg Al Ahly",
-            "quote": 1.42,
-            "quoteQuelle": "Markt-Quote (Bet365, Vergleich TipsKick)",
+            "tipp": "Sieg SC Braga",
+            "quote": 1.67,
+            "quoteQuelle": "Markt-Quote (Smarkets)",
             "status": "offen",
             "ergebnis": null
           },
@@ -301,29 +323,29 @@ const FALLBACK = {
             "ergebnis": null
           },
           {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:00:00+01:00",
-            "markt": "Über Tore",
-            "tipp": "Über 2,5 Tore",
-            "quote": 1.9,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
+            "spiel": "Club Tijuana – Puebla FC",
+            "liga": "Vereins-Freundschaftsspiel",
+            "anstoss": "2026-12-28T22:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg Club Tijuana",
+            "quote": 1.6,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Al Ahly als Sieg-Anker (Markt-Wahrscheinlichkeit 66 %, Modell-xG 1,93 zu 0,69 gegen den Liga-Vierten Al Ittihad), dazu Tore in den beiden torreichsten Spielen des Abends: Porto erwartet der Markt mit rund 3,5 Toren (Modell-xG Porto allein 1,97, zuletzt 4:3 bei Famalicão), und in Funchal trifft Bragas Form (13 Tore in 6 Spielen) auf Marítimos Abwehr (15 Gegentore in 6 Spielen). Quellen: Sportmetrics, DeepPreviews, verdict.football.",
+        "begruendung": "Braga ist bei Marítimo klarer Favorit (Smarkets 1,67; 13 Tore in den letzten 6 Spielen gegen Marítimos löchrige Abwehr). Porto zerlegt Nacional regelmäßig – über 3,5 Tore (Matchbook 2,02). Tijuana ist im Freundschaftsspiel gegen Puebla laut mehreren Prognose-Modellen der klare Favorit; die Sieg-Quote ist eine Markt-Schätzung (eigene Berechnung), weil kein Buchmacher das Spiel führt. Quellen: Odds API, Matchbook, Modell-Portale, Flashscore.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 27,
+        "id": 37,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "unter",
         "varianteName": "Unter-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.42,
+        "gesamtquote": 4.81,
         "status": "offen",
         "spiele": [
           {
@@ -338,17 +360,6 @@ const FALLBACK = {
             "ergebnis": null
           },
           {
-            "spiel": "Al Ahly – Al Ittihad Alexandria",
-            "liga": "Ägypten Premier League",
-            "anstoss": "2026-12-28T19:00:00+01:00",
-            "markt": "Unter Tore",
-            "tipp": "Unter 2,5 Tore",
-            "quote": 1.86,
-            "quoteQuelle": "Markt-Quote (1Win, Vergleich verdict.football)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
             "spiel": "Gil Vicente – FC Arouca",
             "liga": "Primeira Liga",
             "anstoss": "2026-12-28T19:45:00+01:00",
@@ -358,142 +369,153 @@ const FALLBACK = {
             "quoteQuelle": "Markt-Quote (Matchbook)",
             "status": "offen",
             "ergebnis": null
+          },
+          {
+            "spiel": "Hart Academy – Dutch Lions",
+            "liga": "GFA League (Gambia)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
+            "markt": "Unter Tore",
+            "tipp": "Unter 2,5 Tore",
+            "quote": 1.65,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
           }
         ],
-        "begruendung": "Die drei torärmsten Profile des Abends: El Qanah–Petrojet ist das klarste Unter-Spiel (Modell-Tore gesamt 2,34, Markt zahlt für Unter 2,5 nur 1,56–1,62, wahrscheinlichstes Ergebnis 1:1, beide Teams sieglos und offensiv schwach). Al Ittihad kommt auswärts nur auf Modell-xG 0,69, und Al Ahly kontrolliert seine Heimspiele (zuletzt 1:0, 2:0, 2:2) – auch ein Wettportal-Tipp des Tages war Unter 2,5 in Kairo. Gil Vicente (15:14 Tore) und Arouca (17:13) spielen die torärmste Partie in Portugal. Quellen: verdict.football, FCwager, Sportmetrics.",
+        "begruendung": "Drei torarme Paarungen: El Qanah – Petrojet ist in Ägypten ein klassisches Unter-Spiel (Bet365 1,62). Gil Vicente – Arouca endete zuletzt fast immer knapp (Matchbook 1,80). Die GFA League in Gambia ist extrem torarm (in der Vorsaison hatten die meisten Teams 10 bis 15 Unentschieden in 30 Spielen, viele 0:0 und 1:0) – Unter 2,5 Tore als Markt-Schätzung (eigene Berechnung). Quellen: Flashscore, TipSavanna, Matchbook, Global Sports Archive.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 28,
+        "id": 38,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "remis-schutz",
         "varianteName": "Remis-Schutz-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.59,
+        "gesamtquote": 4.97,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "Gil Vicente – FC Arouca",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:45:00+01:00",
+            "spiel": "Necaxa – Atlético Morelia",
+            "liga": "Vereins-Freundschaftsspiel",
+            "anstoss": "2026-12-28T17:00:00+01:00",
             "markt": "Sieg (bei Remis Geld zurück)",
-            "tipp": "Sieg FC Arouca",
-            "quote": 2.55,
-            "quoteQuelle": "Markt-Quote (LiveScore Bet)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
-            "spiel": "Olympic El Qanah – Petrojet",
-            "liga": "Ägypten Premier League",
-            "anstoss": "2026-12-28T19:00:00+01:00",
-            "markt": "Sieg (bei Remis Geld zurück)",
-            "tipp": "Sieg Petrojet",
-            "quote": 2.15,
+            "tipp": "Sieg Necaxa",
+            "quote": 1.7,
             "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           },
           {
-            "spiel": "FC Porto – CD Nacional",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T21:45:00+01:00",
+            "spiel": "Colley Stars – BST Galaxy",
+            "liga": "GFA League (Gambia)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
             "markt": "Sieg (bei Remis Geld zurück)",
-            "tipp": "Sieg FC Porto",
-            "quote": 1.02,
-            "quoteQuelle": "Markt-Quote (William Hill)",
+            "tipp": "Sieg BST Galaxy",
+            "quote": 1.5,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Maccabi Yavne – Hapoel Mahane Yehuda",
+            "liga": "Liga Alef South (Israel)",
+            "anstoss": "2026-12-28T19:40:00+01:00",
+            "markt": "Sieg (bei Remis Geld zurück)",
+            "tipp": "Sieg Maccabi Yavne",
+            "quote": 1.95,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Alle drei Spiele per „Sieg (bei Remis Geld zurück)“ abgesichert – bei Unentschieden zählt das Spiel mit Quote 1,00 statt zu verlieren: Arouca wegen der direkten Bilanz (Gil Vicente ohne Sieg in 10 Liga-Duellen), Porto als Anker (in der Liga noch ungeschlagen). Für Petrojet führt keiner der geprüften Wettvergleiche einen Draw-No-Bet-Preis – die Quote 2,15 ist eine Markt-Schätzung (eigene Berechnung), abgeleitet aus den echten 1X2-Marktpreisen desselben Spiels (Pinnacle/Betano 2,56/3,05/3,14 ergibt eine faire DNB-Quote von 2,23, abzüglich üblicher Marge). Quellen: Odds API, TipsKick, TipSavanna.",
+        "begruendung": "Drei Sieg-Tipps mit Remis-Schutz (bei Unentschieden Geld zurück): Necaxa (Liga MX, erste Liga) ist gegen den Zweitliga-Meister Atlético Morelia laut Power-Ratings Favorit (Modell 49 % Heimsieg) – Freundschaftsspiel, daher mit Schutz. BST Galaxy startete in Gambia mit einem 2:0-Sieg und war Vorsaison Siebter, Colley Stars ist Aufsteiger und begann mit 0:0. Maccabi Yavne war Vorsaison-Vierter der Liga Alef South (36 Punkte, 42:28 Tore) und spielt zu Hause. Alle drei Quoten sind Markt-Schätzungen (eigene Berechnung), für diese Spiele führt kein Buchmacher Quoten. Quellen: Flashscore, ESPN, Footy Ferret, Global Sports Archive, xgoalspro.",
         "auszahlung": null,
         "gewinn": null
       },
       {
-        "id": 29,
+        "id": 39,
         "datum": "2026-12-28",
         "testtag": 2,
         "variante": "risiko",
         "varianteName": "Risiko-Variante",
         "einsatz": 5,
-        "gesamtquote": 5.04,
+        "gesamtquote": 5.79,
         "status": "offen",
         "spiele": [
           {
-            "spiel": "Al Ahly – Al Ittihad Alexandria",
-            "liga": "Ägypten Premier League",
-            "anstoss": "2026-12-28T19:00:00+01:00",
+            "spiel": "Ironi Nesher – Hapoel Beit Shean",
+            "liga": "Liga Alef North (Israel)",
+            "anstoss": "2026-12-28T19:35:00+01:00",
             "markt": "Unentschieden",
             "tipp": "Unentschieden",
-            "quote": 4.5,
-            "quoteQuelle": "Markt-Quote (Betfair, Vergleich TipsKick)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
-            "spiel": "FC Porto – CD Nacional",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T21:45:00+01:00",
-            "markt": "Sieg",
-            "tipp": "Sieg FC Porto",
-            "quote": 1.12,
-            "quoteQuelle": "Markt-Quote (Coral)",
-            "status": "offen",
-            "ergebnis": null
-          }
-        ],
-        "begruendung": "Bewusst mutig: Al Ittihad ist als 4. der ägyptischen Liga kein Kanonenfutter, Al Ahly spielte in 12 Ligaspielen dreimal Unentschieden (zuletzt 2:2 gegen Ceramica Cleopatra am 24.12.) und hat nur eines seiner letzten Heimspiele mit mehr als einem Tor Vorsprung gewonnen – der Markt zahlt für das Remis bis 4,50 (Betfair). Porto-Sieg als Anker dazu (7 Heimsiege aus 7, 18:4 Tore). Quellen: TipsKick, calcioxg, Odds API.",
-        "auszahlung": null,
-        "gewinn": null
-      },
-      {
-        "id": 30,
-        "datum": "2026-12-28",
-        "testtag": 2,
-        "variante": "mix",
-        "varianteName": "Bunter Mix",
-        "einsatz": 5,
-        "gesamtquote": 5.08,
-        "status": "offen",
-        "spiele": [
-          {
-            "spiel": "Club Tijuana – Puebla FC",
-            "liga": "Vereins-Freundschaftsspiel",
-            "anstoss": "2026-12-28T22:00:00+01:00",
-            "markt": "Sieg",
-            "tipp": "Sieg Club Tijuana",
-            "quote": 1.6,
+            "quote": 3.05,
             "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           },
           {
-            "spiel": "Gil Vicente – FC Arouca",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:45:00+01:00",
-            "markt": "Beide Teams treffen",
-            "tipp": "Beide Teams treffen: Ja",
-            "quote": 1.9,
-            "quoteQuelle": "Markt-Quote (Matchbook)",
-            "status": "offen",
-            "ergebnis": null
-          },
-          {
-            "spiel": "CS Marítimo – SC Braga",
-            "liga": "Primeira Liga",
-            "anstoss": "2026-12-28T19:00:00+01:00",
+            "spiel": "Bombada FC – Hawks FC",
+            "liga": "GFA League (Gambia)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
             "markt": "Sieg",
-            "tipp": "Sieg SC Braga",
-            "quote": 1.67,
-            "quoteQuelle": "Markt-Quote (Smarkets)",
+            "tipp": "Sieg Bombada FC",
+            "quote": 1.9,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
             "status": "offen",
             "ergebnis": null
           }
         ],
-        "begruendung": "Der Mix aus den stärksten Signalen des Tages: Bragas Form (13 Tore in den letzten 6 Spielen, Sieg beim Tabellen-17. in Funchal), Beide Teams treffen im ausgeglichensten Portugal-Spiel (beide trafen in den letzten 5 direkten Duellen, BTTS-Modellwert 59 %) und Club Tijuana als Favorit des späten Freundschaftsspiels – dessen Sieg-Quote ist eine Markt-Schätzung (eigene Berechnung) aus den Modell-Wahrscheinlichkeiten von 6 Prognose-Portalen (Tijuana-Sieg 42–66 %), weil nachweislich kein Buchmacher dieses Freundschaftsspiel führt. Ehrlich: Bei Freundschaftsspielen sind Aufstellungen und Rotation unbekannt. Quellen: Sportmetrics, Sportytrader, Modell-Portale (u. a. getressq, scoreprob, soccersfinest).",
+        "begruendung": "Risiko-Schein mit zwei Schätz-Quoten: Hapoel Beit Shean ist defensivstark (laufend nur 10 Gegentore in 14 Spielen) und remislastig (5 Unentschieden), Ironi Nesher zu Hause zwar stark, aber Beit Shean ist schwer zu schlagen – das Unentschieden ist hier der Wert-Tipp. Dazu Bombada als Favorit in Gambia (Vorsaison-Vierter gegen den Dreizehnten, Modell-Portal 1,91). Beide Quoten sind Markt-Schätzungen (eigene Berechnung). Quellen: nerdytips, Flashscore, Global Sports Archive, soccerprob.",
+        "auszahlung": null,
+        "gewinn": null
+      },
+      {
+        "id": 40,
+        "datum": "2026-12-28",
+        "testtag": 2,
+        "variante": "mix",
+        "varianteName": "Bunter Mix",
+        "einsatz": 5,
+        "gesamtquote": 5.65,
+        "status": "offen",
+        "spiele": [
+          {
+            "spiel": "Necaxa – Atlético Morelia",
+            "liga": "Vereins-Freundschaftsspiel",
+            "anstoss": "2026-12-28T17:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg Necaxa",
+            "quote": 1.95,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Maccabi Yavne – Hapoel Mahane Yehuda",
+            "liga": "Liga Alef South (Israel)",
+            "anstoss": "2026-12-28T19:40:00+01:00",
+            "markt": "Doppelte Chance",
+            "tipp": "Maccabi Yavne oder Unentschieden",
+            "quote": 1.45,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
+          },
+          {
+            "spiel": "Kanifing East – Brikama United",
+            "liga": "GFA League (Gambia)",
+            "anstoss": "2026-12-28T17:00:00+01:00",
+            "markt": "Sieg",
+            "tipp": "Sieg Brikama United",
+            "quote": 2.0,
+            "quoteQuelle": "Markt-Schätzung (eigene Berechnung)",
+            "status": "offen",
+            "ergebnis": null
+          }
+        ],
+        "begruendung": "Mix aus drei Wettbewerben, alle Quoten als Markt-Schätzungen (eigene Berechnung): Necaxa als Erstligist gegen Morelia (Modell 49 % Heimsieg). Maccabi Yavne verliert zu Hause selten (Vorsaison 10-6-6, Platz 4) – doppelte Chance 1X. Brikama United startete in Gambia mit einem 3:1-Sieg und war Vorsaison Fünfter, Kanifing East ist neu in der ersten Liga. Quellen: Footy Ferret, Flashscore, xgoalspro, Global Sports Archive.",
         "auszahlung": null,
         "gewinn": null
       }
